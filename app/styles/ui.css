@@ -1,0 +1,472 @@
+/* UI primitives. Class names are stable API for components in components/ui. */
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+  --btn-fg: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  min-inline-size: var(--tap);
+  padding-inline: var(--s-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--btn-fg);
+  font-family: var(--font-label);
+  font-size: calc(12px + var(--label-boost));
+  letter-spacing: var(--track-label);
+  text-transform: var(--tt);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+/* Narrow screens: long labels wrap instead of pushing the page sideways. */
+@media (max-width: 480px) {
+  .btn {
+    white-space: normal;
+    max-inline-size: 100%;
+    text-align: center;
+    padding-block: var(--s-2);
+  }
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.btn-solid {
+  background: var(--paper-bg);
+  --btn-fg: var(--paper-text);
+}
+.btn-solid:hover:not(:disabled) {
+  background: var(--white);
+}
+.paper .btn-solid {
+  background: var(--ink-0);
+  --btn-fg: var(--white);
+}
+.paper .btn-solid:hover:not(:disabled) {
+  background: var(--navy);
+}
+.btn-line {
+  border-color: var(--line-strong);
+}
+.btn-line:hover:not(:disabled) {
+  border-color: var(--text-3);
+  background: var(--line-soft);
+}
+.btn-quiet {
+  padding-inline: var(--s-2);
+  color: var(--text-2);
+  position: relative;
+}
+.btn-quiet::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--s-2);
+  inset-block-end: 10px;
+  height: 1px;
+  background: var(--underline);
+  transform: scaleX(0);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.btn-quiet:hover:not(:disabled) {
+  color: var(--text);
+}
+.btn-quiet:hover:not(:disabled)::after {
+  transform: scaleX(0.6);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    color var(--dur-1) var(--ease-out);
+}
+.icon-btn:hover {
+  background: var(--line-soft);
+  color: var(--text);
+}
+.icon {
+  inline-size: 20px;
+  block-size: 20px;
+  flex: none;
+}
+[dir="rtl"] .icon-flip {
+  transform: scaleX(-1);
+}
+
+/* ── Fields (editorial: hairline baseline, no boxes) ─────── */
+.field {
+  display: grid;
+  gap: var(--s-2);
+}
+.field-control {
+  inline-size: 100%;
+  min-height: var(--tap);
+  padding: var(--s-2) 0;
+  border: 0;
+  /* The baseline is the field's only boundary: --text-3 keeps it ≥ 3:1 (WCAG 1.4.11) on ink and paper. */
+  border-block-end: 1px solid var(--text-3);
+  border-radius: 0;
+  background: none;
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+/* Empty dir="auto" fields resolve to LTR (no strong characters yet): follow the page direction
+   until the user types, so placeholder and caret sit on the reading side in Arabic. */
+[dir="auto"]:is(input, textarea):placeholder-shown {
+  direction: inherit;
+  unicode-bidi: isolate;
+  text-align: start;
+}
+.field-control::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+.field-control:hover {
+  border-block-end-color: var(--text-2);
+}
+.field-control:focus-visible {
+  outline: none;
+  border-block-end-color: var(--focus);
+  box-shadow: 0 1px 0 0 var(--focus);
+}
+textarea.field-control {
+  resize: vertical;
+  min-height: 7.5em;
+  line-height: var(--lh-body);
+}
+.field-hint {
+  font-size: var(--text-sm);
+  color: var(--text-3);
+}
+.field-day:empty {
+  display: none;
+}
+.field-error {
+  font-size: var(--text-sm);
+  color: var(--ev-conflict);
+}
+
+/* ── Drawers (native <dialog>: focus trap, Esc, inert page) ─ */
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inset-inline-start: auto;
+  inline-size: min(440px, 100vw);
+  max-inline-size: 100vw;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: var(--hairline);
+  background: var(--ink-1);
+  color: var(--text);
+  box-shadow: var(--shadow-float);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.drawer[data-side="start"] {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  inline-size: min(320px, 86vw);
+  border-inline-start: 0;
+  border-inline-end: var(--hairline);
+}
+.drawer::backdrop {
+  background: rgb(5 7 10 / 0.6);
+  backdrop-filter: blur(4px);
+}
+.drawer[open] {
+  animation: drawer-in var(--dur-3) var(--ease-out);
+}
+.drawer[open]::backdrop {
+  animation: fade-in var(--dur-3) var(--ease-out);
+}
+@keyframes drawer-in {
+  from {
+    translate: var(--drawer-from, 100%) 0;
+  }
+}
+[dir="rtl"] .drawer {
+  --drawer-from: -100%;
+}
+.drawer[data-side="start"] {
+  --drawer-from: -100%;
+}
+[dir="rtl"] .drawer[data-side="start"] {
+  --drawer-from: 100%;
+}
+.drawer-head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: var(--nav-h);
+  padding-inline: var(--s-5) var(--s-3);
+  border-block-end: 1px solid var(--line-soft);
+  background: var(--ink-1);
+}
+.drawer-body {
+  padding: var(--s-5);
+  display: grid;
+  gap: var(--s-6);
+}
+
+/* ── Section heading: brass index + mono label ───────────── */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding-block-end: var(--s-3);
+  border-block-end: var(--hairline);
+}
+.section-head .label {
+  color: var(--text-2);
+}
+
+/* ── States ───────────────────────────────────────────────── */
+.state {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+  padding-block: var(--s-5);
+}
+.state-mark {
+  font-family: var(--font-label);
+  font-size: 13px;
+  color: var(--text-3);
+  letter-spacing: 0.2em;
+}
+.state-title {
+  font-family: var(--font-display);
+  font-size: var(--display-sm);
+  line-height: var(--lh-display);
+  font-weight: 400;
+}
+.state-text {
+  color: var(--text-2);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+.state-compact {
+  gap: var(--s-1);
+  padding-block: var(--s-3);
+}
+.state-line {
+  color: var(--text-3);
+}
+.state[data-tone="error"] .state-mark {
+  color: var(--ev-conflict);
+}
+.skeleton {
+  display: grid;
+  gap: var(--s-3);
+}
+.skeleton > span[aria-hidden] {
+  display: block;
+  block-size: 12px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--line-soft) 0%,
+    var(--line) 50%,
+    var(--line-soft) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s var(--ease-inout) infinite;
+}
+.skeleton > span[aria-hidden]:nth-child(3n + 1) {
+  inline-size: 92%;
+}
+.skeleton > span[aria-hidden]:nth-child(3n + 2) {
+  inline-size: 74%;
+}
+.skeleton > span[aria-hidden]:nth-child(3n) {
+  inline-size: 56%;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* ── Evidence state glyphs (shape + color, never color alone) ─ */
+.ev {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.ev::before {
+  content: "";
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.ev[data-kind="fact"]::before {
+  background: var(--ev-fact);
+}
+.ev[data-kind="inference"]::before {
+  border: 1.5px solid var(--ev-inference);
+}
+.ev[data-kind="assumption"]::before {
+  border: 1.5px dashed var(--ev-assumption);
+}
+.ev[data-kind="conflict"]::before {
+  background: linear-gradient(90deg, var(--ev-conflict) 50%, transparent 50%);
+  border: 1.5px solid var(--ev-conflict);
+}
+.ev[data-kind="outdated"]::before {
+  border-radius: 1px;
+  block-size: 1.5px;
+  inline-size: 10px;
+  background: var(--ev-outdated);
+}
+.ev[data-kind="missing"]::before {
+  border: 1.5px dotted var(--ev-missing);
+}
+.ev[data-kind="estimate"]::before {
+  border: 1.5px solid var(--ev-estimate);
+  background: linear-gradient(0deg, var(--ev-estimate) 50%, transparent 50%);
+}
+.ev[data-kind="recommendation"]::before {
+  border: 1.5px solid var(--ev-recommendation);
+  border-radius: 1px;
+}
+.ev[data-kind="uncertain"]::before {
+  background: none;
+  border: 1.5px solid var(--ev-uncertain);
+  border-radius: 2px;
+  transform: rotate(45deg);
+  inline-size: 8px;
+  block-size: 8px;
+}
+
+/* ── Destructive actions (shared: memory, Council, settings) ─ */
+.btn-danger {
+  border-color: var(--ev-conflict);
+  color: var(--ev-conflict);
+}
+.btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--rose) 12%, transparent);
+}
+
+/* Destructive confirmation (native <dialog>) */
+.confirm {
+  inline-size: min(520px, calc(100vw - 2 * var(--gutter)));
+  margin: auto;
+  padding: 0;
+  border: var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--ink-1);
+  color: var(--text);
+  box-shadow: var(--shadow-float);
+}
+.confirm::backdrop {
+  background: var(--bg-glass);
+  backdrop-filter: blur(4px);
+}
+.confirm[open] {
+  animation: fade-in var(--dur-2) var(--ease-out);
+}
+.confirm-body {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-6);
+}
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-3);
+}
+
+/* Touch devices: stand-alone list links (titles in feeds and logs) get a full ≥ 44 px target
+  . Desktop keeps the denser editorial rhythm; links inside running text keep
+   their inline flow (WCAG 2.5.8 inline exception). */
+@media (pointer: coarse), (max-width: 760px) {
+  /* `html` raises specificity above the page-scoped sheets, which load after this one. */
+  html .evx-snap-title,
+  html .conf-title,
+  html .cr-log-decision,
+  html .cmp-list .mem-link,
+  html .cmp-changed .mem-link,
+  html .cr-evidence-link,
+  html .skip-link {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--tap);
+    min-inline-size: var(--tap);
+  }
+}
+
+/* Fold: secondary explanation one tap away, never in the reading path. */
+.fold {
+  border-block-start: var(--hairline);
+}
+.fold > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-block-size: var(--tap);
+  padding-block: var(--s-3);
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--track-label);
+  text-transform: var(--tt);
+  color: var(--text-2);
+  transition: color var(--dur-2) var(--ease-out);
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary::after {
+  content: "+";
+  margin-inline-start: auto;
+  font-family: var(--font-mono, var(--font-label));
+  color: var(--index);
+}
+.fold[open] > summary::after {
+  content: "−";
+}
+.fold > summary:hover,
+.fold[open] > summary {
+  color: var(--text);
+}
+.fold > summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.fold[open] > :not(summary):first-of-type {
+  margin-block-start: var(--s-3);
+}

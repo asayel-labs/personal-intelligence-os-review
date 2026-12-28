@@ -1,0 +1,19 @@
+{
+  "$comment": "RH — held-out retrieval questions (written 2026-12-02 BEFORE the provenance-expansion change was measured; never used for tuning). Same format and metric as R: evidence = fixture keys, @v:<memory>.vN counts any version of that memory, @c:<source>#<chunk>. Mixed Arabic/English, including cross-language questions.",
+  "questions": [
+    { "q": "Who supervises my graduation project?", "evidence": ["@v:hessa.v1"] },
+    { "q": "What is the bakery app project?", "evidence": ["@v:bakery.v1"] },
+    { "q": "Did I decide anything about applying for a PhD?", "evidence": ["@v:phd.v1"] },
+    { "q": "When does the Talla Digital job offer require me to start?", "evidence": ["@v:offer-terms.v1", "@c:offer#1"] },
+    { "q": "Who is Mona?", "evidence": ["@v:mona.v1"] },
+    { "q": "When is the rehearsal for the final presentation?", "evidence": ["@c:call-1128#0"] },
+    { "q": "Which Arabic tokenizers did I evaluate?", "evidence": ["@v:tokenizers.v1"] },
+    { "q": "ما هدفي للدخل الشهري؟", "evidence": ["@v:income.v1"] },
+    { "q": "هل سأقبل مشاريع عمل حر جديدة في ديسمبر؟", "evidence": ["@v:no-december.v1"] },
+    { "q": "ماذا يريد المخبز في ديسمبر؟", "evidence": ["@v:bakery-phase2.v1", "@c:bakery-msg#0"] },
+    { "q": "من هي سارة؟", "evidence": ["@v:sara.v1"] },
+    { "q": "ما مستواي في Next.js؟", "evidence": ["@v:nextjs.v1"] },
+    { "q": "من سينضم إلى لجنة المناقشة؟", "evidence": ["@c:call-1128#1"] },
+    { "q": "لماذا لا أستخدم Webflow لموقعي الشخصي؟", "evidence": ["@c:journal-oct#1", "@v:portfolio.v1"] }
+  ]
+}

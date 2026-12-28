@@ -1,0 +1,859 @@
+/* ── Council Room (roadmap 3.1) ────────────────────────────────────────────────
+   A calm editorial sequence: ink canvas for the deliberation, a paper reading surface for
+   the synthesis and the decision. Tokens only; logical properties; Arabic-safe labels
+   (tracking/uppercase come from .label, which zeroes both for Arabic). */
+
+.cr-session {
+  gap: var(--s-7);
+}
+.cr-head {
+  padding-block-end: 0;
+}
+.cr-question {
+  max-inline-size: 30ch;
+  font-size: clamp(26px, 2vw + 16px, 40px);
+}
+.cr-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--tap);
+  color: var(--text-2);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  text-decoration: none;
+}
+.cr-back:hover {
+  color: var(--text);
+}
+html[dir="ltr"] .cr-back .icon {
+  transform: scaleX(-1);
+}
+.cr-back:focus-visible,
+.cr-log a:focus-visible,
+.cr-pack a:focus-visible,
+.cr-refs a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cr-date {
+  color: var(--text-3);
+}
+
+.cr-muted {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+.cr-muted[data-tone="error"] {
+  color: var(--ev-conflict);
+}
+.cr-note {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  border-inline-start: 2px solid var(--line-strong);
+  padding-inline-start: var(--s-3);
+}
+.cr-wait {
+  color: var(--text-3);
+}
+
+/* ── Advisors on the index page ─────────────────────────────── */
+.cr-advisors {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: var(--hairline);
+}
+.cr-advisors li {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  border-inline-start: var(--hairline);
+}
+.cr-advisors li:first-child {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+}
+.cr-advisor-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+/* ── Runner: progress, bounds, live status ──────────────────── */
+.cr-runner {
+  display: grid;
+  gap: var(--s-4);
+  padding-block: var(--s-5);
+  border-block: var(--hairline);
+}
+.cr-progress {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.cr-progress li {
+  display: grid;
+  gap: var(--s-1);
+  padding-inline: var(--s-3);
+  padding-block-start: var(--s-3);
+  border-block-start: 2px solid var(--line);
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+.cr-progress li[data-state="done"] {
+  border-block-start-color: var(--brass-line);
+}
+.cr-progress li[data-state="active"],
+.cr-progress li[data-state="running"] {
+  border-block-start-color: var(--accent);
+}
+.cr-progress li[data-state="halted"] {
+  border-block-start-color: var(--ev-conflict);
+  border-block-start-style: dashed;
+}
+.cr-progress li[data-state="pending"] .cr-progress-name {
+  color: var(--text-3);
+}
+.cr-progress-name {
+  font-size: var(--text-sm);
+}
+.cr-progress-state {
+  color: var(--text-3);
+}
+.cr-progress li[data-state="running"] .cr-progress-state {
+  color: var(--accent);
+  animation: cr-breathe 1.8s var(--ease-inout) infinite alternate;
+}
+@keyframes cr-breathe {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.cr-runner-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.cr-notice {
+  color: var(--text-2);
+  border-inline-start: 2px solid var(--brass);
+  padding-inline-start: var(--s-3);
+  max-inline-size: var(--reading-max);
+}
+.cr-live:empty {
+  display: none;
+}
+.cr-live {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+.cr-restart {
+  margin-block-start: calc(-1 * var(--s-4));
+}
+
+/* ── Sections ───────────────────────────────────────────────── */
+.cr-section {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+.cr-section h3.label {
+  margin-block-start: var(--s-3);
+}
+/* Permanent deletion: separated by a rose hairline, trigger aligned to the start edge. */
+.cr-danger {
+  padding-block-start: var(--s-5);
+  border-block-start: 1px solid color-mix(in srgb, var(--rose) 35%, transparent);
+}
+.cr-danger .field-hint {
+  max-inline-size: var(--reading-max);
+}
+.cr-danger .mem-danger-trigger {
+  justify-self: start;
+}
+.cr-frame {
+  display: grid;
+  gap: var(--s-2);
+  max-inline-size: var(--reading-max);
+}
+.cr-frame-text {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: var(--lh-body);
+  white-space: pre-line;
+}
+.cr-evidence {
+  display: grid;
+  gap: var(--s-3);
+}
+.cr-pack,
+.cr-log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+}
+.cr-pack li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  min-block-size: var(--tap);
+  padding-block: var(--s-2);
+  border-block-end: 1px solid var(--line-soft);
+}
+.cr-pack a,
+.cr-refs a,
+.cr-log a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 4px;
+}
+
+/* Four seats side by side, hairline-separated (stacked on small screens). */
+.cr-seat {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-5) var(--s-4);
+  border-inline-start: var(--hairline);
+  min-inline-size: 0;
+}
+.cr-seat:first-child {
+  border-inline-start: 0;
+}
+.cr-seat-q {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+.cr-field {
+  display: grid;
+  gap: var(--s-1);
+}
+.cr-field p:not(.label),
+.cr-seat > p {
+  line-height: var(--lh-body);
+  overflow-wrap: anywhere;
+}
+.cr-args {
+  margin: 0;
+  padding-inline-start: var(--s-4);
+  display: grid;
+  gap: var(--s-3);
+}
+.cr-args li::marker {
+  color: var(--index);
+  font-family: var(--font-label);
+}
+.cr-refs {
+  list-style: none;
+  padding: 0;
+  margin: var(--s-1) 0 0;
+  display: grid;
+  gap: var(--s-1);
+  font-size: var(--text-sm);
+}
+.cr-refs li {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: var(--s-3);
+  border-inline-start: 1px solid var(--ev-fact);
+}
+.cr-refs li[data-ok="0"] {
+  border-inline-start-style: dashed;
+  border-inline-start-color: var(--line-strong);
+}
+.cr-quote {
+  color: var(--text-2);
+}
+.cr-inputs {
+  margin-block-start: auto;
+  padding-block-start: var(--s-3);
+  border-block-start: 1px solid var(--line-soft);
+  color: var(--text-3);
+  font-size: var(--text-label);
+  font-family: var(--font-label);
+  overflow-wrap: anywhere;
+}
+.cr-peer {
+  color: var(--index);
+}
+.cr-verdict {
+  justify-self: start;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  padding: 2px var(--s-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+}
+.cr-verdict[data-response="concede"] {
+  color: var(--ev-inference);
+  border-color: var(--ev-inference);
+}
+.cr-verdict[data-response="rebut"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Disagreement map: four quiet columns. */
+.cr-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+.cr-map > div {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  min-inline-size: 0;
+}
+.cr-list {
+  margin: 0;
+  padding-inline-start: var(--s-4);
+  display: grid;
+  gap: var(--s-2);
+  line-height: var(--lh-body);
+}
+
+/* Synthesis + decision: the paper reading surface. */
+.cr-synthesis {
+  padding: var(--s-6) var(--gutter);
+  margin-inline: calc(-1 * var(--gutter));
+  box-shadow: var(--shadow-paper);
+}
+.cr-synthesis > * {
+  max-inline-size: 860px;
+}
+/* The recommendation as a headline, then at most two lines; the full text is one fold away. */
+.cr-headline {
+  margin: var(--s-1) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--display-sm);
+  font-weight: 400;
+  line-height: var(--lh-display);
+  text-wrap: balance;
+}
+.cr-explain {
+  margin: var(--s-2) 0 0;
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.cr-synthesis > h3.label {
+  margin-block-start: var(--s-5);
+}
+.cr-fold-inline,
+.cr-analysis {
+  margin-block-start: var(--s-3);
+}
+.cr-gaps .cr-list {
+  margin: 0;
+}
+/* The decision closes the same surface: a hairline, the actions, and the text to edit in a fold. */
+.cr-decision {
+  margin-block-start: var(--s-6);
+  padding-block-start: var(--s-5);
+  border-block-start: 1px solid var(--line);
+}
+.cr-synthesis .claim {
+  border-block-end-color: var(--line);
+}
+.cr-decide {
+  display: grid;
+  gap: var(--s-3);
+  max-inline-size: 860px;
+}
+.cr-decide-edit[open] {
+  display: grid;
+  gap: var(--s-4);
+}
+.cr-decide .lede {
+  color: var(--text-2);
+}
+.cr-decide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.cr-outcome {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+  max-inline-size: var(--reading-max);
+  padding-inline-start: var(--s-3);
+  border-inline-start: 2px solid var(--brass-line);
+}
+.cr-outcome[data-outcome="rejected"] {
+  border-inline-start-color: var(--line-strong);
+}
+
+/* ── Decision log ──────────────────────────────────────────── */
+.cr-log li {
+  display: flex;
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+  border-block-end: var(--hairline);
+}
+.cr-log-body {
+  display: grid;
+  gap: var(--s-1);
+  min-inline-size: 0;
+}
+.cr-log-q {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  min-block-size: var(--tap);
+  display: inline-flex;
+  align-items: center;
+}
+.cr-log-meta {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+.cr-log-decision {
+  justify-self: start;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .cr-map,
+  .cr-advisors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cr-seat:nth-child(3),
+  .cr-advisors li:nth-child(3) {
+    border-inline-start: 0;
+  }
+  .cr-seat:nth-child(n + 3),
+  .cr-advisors li:nth-child(n + 3) {
+    border-block-start: var(--hairline);
+  }
+  .cr-progress {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--s-3);
+  }
+}
+@media (max-width: 640px) {
+  .cr-map,
+  .cr-advisors,
+  .cr-progress {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cr-seat,
+  .cr-advisors li {
+    border-inline-start: 0;
+    padding-inline: 0;
+  }
+  .cr-seat + .cr-seat,
+  .cr-advisors li + li {
+    border-block-start: var(--hairline);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-progress li[data-state="running"] .cr-progress-state {
+    animation: none;
+  }
+}
+/* Council type */
+.council-modes {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.council-mode {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  min-height: 44px;
+  cursor: pointer;
+}
+.council-mode input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.2rem;
+  accent-color: var(--signal);
+}
+.council-mode > span {
+  display: grid;
+  gap: var(--s-1);
+}
+.cr-mode {
+  color: var(--brass);
+}
+.cr-notice .cr-restart {
+  margin-block-start: var(--s-3);
+}
+
+/* ── The room: one lit table, plates in the DOM, one panel at a time ── */
+.cr-room {
+  display: grid;
+  gap: var(--s-3);
+}
+.cr-room-stage {
+  position: relative;
+  /* Full-bleed: the room spans the viewport, not the reading column. */
+  margin-inline: calc(50% - 50vw);
+  block-size: clamp(440px, 68vh, 780px);
+  overflow: hidden;
+  background: var(--bg);
+  border-block: var(--hairline);
+}
+.cr-room-canvas {
+  position: absolute;
+  inset: 0;
+}
+.cr-plates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* With WebGL, plates float at the projected seat positions (x/y are canvas pixels, hence left/top). */
+.cr-room[data-three="1"] .cr-plates {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cr-room[data-three="1"] .cr-plate-slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.cr-room[data-three="1"] .cr-plate {
+  pointer-events: auto;
+  will-change: transform;
+}
+.cr-plate {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-block-size: var(--tap);
+  min-inline-size: var(--tap);
+  padding: var(--s-2) var(--s-3);
+  margin: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-align: center;
+  text-shadow: 0 0 14px var(--bg), 0 0 4px var(--bg);
+  cursor: pointer;
+  transition: color var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out);
+}
+.cr-plate:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cr-plate-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.1;
+}
+.cr-plate-role,
+.cr-plate-state {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.cr-plate-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--text-3);
+}
+.cr-plate-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.cr-plate[data-state="done"] .cr-plate-dot {
+  background: var(--brass);
+}
+.cr-plate[data-state="thinking"] .cr-plate-dot {
+  background: var(--accent);
+  animation: cr-breathe 1.2s var(--ease-inout) infinite alternate;
+}
+.cr-plate[data-state="thinking"] .cr-plate-state {
+  color: var(--accent);
+}
+.cr-plate[data-state="failed"] .cr-plate-dot,
+.cr-plate[data-state="redacted"] .cr-plate-dot {
+  background: var(--ev-conflict);
+}
+.cr-plate[data-state="failed"] .cr-plate-state {
+  color: var(--ev-conflict);
+}
+.cr-plate[data-open="1"] .cr-plate-name {
+  color: var(--accent);
+}
+.cr-room[data-open="1"] .cr-plate:not([data-open="1"]):not(.cr-plate-centre) {
+  opacity: 0.6;
+}
+.cr-plate-centre {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  color: var(--text-2);
+  text-decoration: none;
+  max-inline-size: 26ch;
+}
+a.cr-plate-centre {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 5px;
+}
+.cr-plate-centre[data-centre="failed"],
+.cr-plate-centre[data-centre="rejected"],
+.cr-plate-centre[data-centre="removed"] {
+  color: var(--ev-conflict);
+}
+/* Without WebGL: the same plates, seated in a calm ring of text. */
+.cr-room[data-three="0"] .cr-room-stage {
+  block-size: auto;
+  padding: var(--s-6) var(--gutter);
+}
+.cr-room[data-three="0"] .cr-plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--s-4);
+}
+.cr-room[data-three="0"] .cr-plate-slot[data-seat="centre"] {
+  grid-column: 1 / -1;
+  order: -1;
+  justify-self: center;
+}
+.cr-room[data-three="0"] .cr-plate {
+  inline-size: 100%;
+  border-block-start: var(--hairline);
+  border-radius: 0;
+}
+.cr-room-note {
+  margin-block-start: var(--s-4);
+  color: var(--text-3);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.cr-room-hint {
+  margin: 0;
+}
+
+/* The advisor's panel: one opinion with its evidence, beside the room. */
+.cr-drawer {
+  position: fixed;
+  z-index: 40;
+  inset-block: var(--nav-h) 0;
+  inset-inline-end: 0;
+  inline-size: min(460px, 100vw);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ink-2);
+  border-inline-start: var(--hairline);
+  padding: var(--s-5);
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  animation: cr-drawer-in var(--dur-3, 420ms) var(--ease-out);
+}
+.cr-drawer[hidden] {
+  display: none;
+}
+.cr-drawer:focus {
+  outline: none;
+}
+.cr-drawer:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+@keyframes cr-drawer-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+.cr-drawer-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--s-3);
+  position: sticky;
+  inset-block-start: calc(-1 * var(--s-5));
+  margin: calc(-1 * var(--s-5)) calc(-1 * var(--s-5)) 0;
+  padding: var(--s-5) var(--s-5) var(--s-3);
+  background: var(--ink-2);
+  border-block-end: var(--hairline);
+}
+.cr-drawer-head h2 {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+}
+.cr-drawer-role {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  color: var(--text-3);
+}
+.cr-drawer-body,
+.cr-panel {
+  display: grid;
+  gap: var(--s-4);
+}
+.cr-panel-review {
+  display: grid;
+  gap: var(--s-3);
+  padding-block-start: var(--s-4);
+  border-block-start: var(--hairline);
+}
+@media (max-width: 720px) {
+  .cr-drawer {
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: auto;
+    max-block-size: 78vh;
+    border-inline-start: 0;
+    border-block-start: var(--hairline);
+    border-start-start-radius: var(--radius-md);
+    border-start-end-radius: var(--radius-md);
+  }
+  .cr-room-stage {
+    block-size: clamp(420px, 62vh, 620px);
+  }
+  .cr-plate-name {
+    font-size: var(--text-base);
+  }
+  .cr-plate-role {
+    display: none;
+  }
+  .cr-progress {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--s-3);
+  }
+}
+
+/* A stopped session: where, why, what is kept, and the one honest way on. */
+.cr-failed {
+  display: grid;
+  gap: var(--s-3);
+  max-inline-size: var(--reading-max);
+  padding-inline-start: var(--s-4);
+  border-inline-start: 2px solid var(--ev-conflict);
+}
+.cr-failed h2 {
+  margin: 0;
+  color: var(--ev-conflict);
+}
+.cr-failed p {
+  margin: 0;
+}
+.cr-failed .cr-restart,
+.cr-resume {
+  margin-block-start: var(--s-2);
+}
+.cr-session details.fold > summary .cr-muted {
+  font-size: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cr-drawer {
+    animation: none;
+  }
+  .cr-plate[data-state="thinking"] .cr-plate-dot {
+    animation: none;
+  }
+}
+.cr-room[data-three="0"] .cr-room-stage {
+  margin-inline: 0;
+}
+
+/* ── Entry: the room first, the question in front of it ── */
+.cr-entry {
+  position: relative;
+  margin-inline: calc(50% - 50vw);
+  block-size: clamp(360px, 56vh, 640px);
+  overflow: hidden;
+  background: var(--bg);
+}
+.cr-entry[data-three="0"] {
+  block-size: auto;
+  padding: var(--s-5) var(--gutter);
+}
+.cr-entry[data-three="1"] .cr-entry-plates {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cr-entry[data-three="1"] .cr-plate-slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.cr-entry[data-three="0"] .cr-entry-plates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-3) var(--s-5);
+}
+.cr-plate-static {
+  pointer-events: none;
+}
+.council-entry .council-ask {
+  position: relative;
+  margin-block-start: calc(var(--s-7) * -1);
+  padding: var(--s-5);
+  background: color-mix(in srgb, var(--ink-0) 88%, transparent);
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(6px);
+}
+@media (max-width: 720px) {
+  .council-entry .council-ask {
+    margin-block-start: 0;
+  }
+}
+/* The key agreement and disagreement, read in one glance. */
+.cr-key {
+  margin: 0 0 var(--s-3);
+  display: grid;
+  gap: var(--s-3);
+}
+.cr-key > div {
+  padding-inline-start: var(--s-3);
+  border-inline-start: 2px solid var(--paper-index);
+}
+.cr-key > div[data-tone="differ"] {
+  border-inline-start-color: var(--rose-deep);
+}
+.cr-key dt {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  color: var(--paper-label);
+}
+.cr-key dd {
+  margin: 2px 0 0;
+}
+/* Session details: mode and spend, folded. */
+.cr-details {
+  margin: var(--s-3) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-6);
+}
+.cr-details dd {
+  margin: 2px 0 0;
+}

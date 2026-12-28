@@ -1,0 +1,530 @@
+{
+  "$comment": "SYNTHETIC demo seed. Fictional persona 'Noura'; every person, organization, document and event is invented. No real personal data, no contact details. Edit, then run `npm run demo:build` (regenerates the demo-seed migration) and `npm run demo:check`.",
+  "format": {
+    "times": "`at` = system time (when the brain recorded the event), strictly increasing, UTC. valid_from / valid_to = valid time (when it was true in the world), half-open; a bare date means 00:00 UTC.",
+    "keys": "Memory keys name memories; '<memory>.v<n>' names the version produced by the n-th recorded change of that memory (create = v1; 'carry' versions written by the database are not numbered). Chunks are '<source>#<idx>'.",
+    "refs": "Inside payloads and council content, '@m:', '@v:', '@c:', '@l:', '@s:' prefixes reference memories, versions, chunks, links and sources by key; the generator resolves them to the generated ids."
+  },
+  "persona": {
+    "name": "نورة",
+    "summary": "طالبة ماجستير في الرياض (تفاعل الإنسان مع الحاسب) ومصممة ومطوّرة منتجات بعمل حر. شخصية اصطناعية بالكامل.",
+    "period": "2026-06 → 2026-11"
+  },
+  "profile": { "display_name": "نورة (حساب تجريبي)", "locale": "ar" },
+  "events": [
+    {
+      "at": "2026-06-05T07:00:00Z",
+      "note": "First entries: who I am, where I live, my skills.",
+      "ops": [
+        { "op": "memory", "key": "me", "kind": "person", "title": "نورة", "content": "طالبة ماجستير في تفاعل الإنسان مع الحاسب في الرياض، ومصممة ومطوّرة منتجات بعمل حر. (شخصية اصطناعية للعرض)", "valid_from": "2026-06-01" },
+        { "op": "memory", "key": "riyadh", "kind": "fact", "title": "انتقلت إلى الرياض في مارس 2026", "content": "بدأت السكن في الرياض في مارس 2026 للدراسة والعمل.", "valid_from": "2026-03-01" },
+        { "op": "memory", "key": "nlp", "kind": "skill", "title": "معالجة اللغة العربية (NLP)", "content": "مستوى مبتدئ: أعرف الأساسيات النظرية فقط.", "valid_from": "2026-06-05" },
+        { "op": "memory", "key": "nextjs", "kind": "skill", "title": "Next.js", "content": "أبني به واجهات المنتجات منذ سنتين؛ مستوى جيد.", "valid_from": "2026-06-01" }
+      ]
+    },
+    {
+      "at": "2026-06-08T10:00:00Z",
+      "note": "Graduation project plan (first draft).",
+      "ops": [
+        { "op": "source", "key": "plan", "kind": "note", "mime": "text/markdown", "title": "خطة مشروع التخرج — مسودة يونيو", "chunks": [
+          "# خطة مشروع التخرج\nالفكرة: مساعد محادثة (chatbot) يجيب عن أسئلة الطلاب حول تسجيل المقررات. المشرفة: د. حصة. أعمل على المشروع مع زميلتي ريم.",
+          "## التقنيات المبدئية\nFirebase للمصادقة وقاعدة البيانات، وواجهة بـ Next.js. ساعات مكتب د. حصة يوم الأحد."
+        ] },
+        { "op": "memory", "key": "grad", "kind": "project", "title": "مشروع التخرج", "content": "مساعد محادثة يجيب عن أسئلة الطلاب حول تسجيل المقررات، بإشراف د. حصة.", "valid_from": "2026-06-01", "source": "plan",
+          "evidence": [ { "chunk": "plan#0", "quote": "مساعد محادثة (chatbot) يجيب عن أسئلة الطلاب حول تسجيل المقررات" } ] },
+        { "op": "memory", "key": "scope", "kind": "decision", "epistemic": "decision", "title": "نطاق مشروع التخرج: مساعد محادثة لتسجيل المقررات", "content": "قررت أن يكون مشروع التخرج مساعد محادثة يجيب عن أسئلة تسجيل المقررات.", "valid_from": "2026-06-08", "source": "plan",
+          "evidence": [ { "chunk": "plan#0", "quote": "الفكرة: مساعد محادثة (chatbot)" } ] },
+        { "op": "memory", "key": "hessa", "kind": "person", "title": "د. حصة", "content": "المشرفة على مشروع التخرج. ساعات المكتب يوم الأحد.", "valid_from": "2026-06-01", "source": "plan",
+          "evidence": [ { "chunk": "plan#1", "quote": "ساعات مكتب د. حصة يوم الأحد" } ] },
+        { "op": "memory", "key": "reem", "kind": "person", "title": "ريم", "content": "زميلة في برنامج الماجستير وشريكة في مشروع التخرج.", "valid_from": "2026-06-01", "source": "plan",
+          "evidence": [ { "chunk": "plan#0", "quote": "أعمل على المشروع مع زميلتي ريم" } ] },
+        { "op": "link", "key": "grad-me", "from": "grad", "to": "me", "relation": "involves", "reason": "مشروعي الرئيسي هذا الفصل.", "valid_from": "2026-06-01" },
+        { "op": "link", "key": "grad-hessa", "from": "grad", "to": "hessa", "relation": "involves", "reason": "د. حصة هي المشرفة على المشروع.", "valid_from": "2026-06-01",
+          "evidence": [ { "chunk": "plan#0", "quote": "المشرفة: د. حصة" } ] },
+        { "op": "link", "key": "grad-reem", "from": "grad", "to": "reem", "relation": "involves", "reason": "ريم شريكتي في فريق المشروع.", "valid_from": "2026-06-01",
+          "evidence": [ { "chunk": "plan#0", "quote": "أعمل على المشروع مع زميلتي ريم" } ] },
+        { "op": "link", "key": "grad-scope", "from": "grad", "to": "scope", "relation": "decided_by", "reason": "قرار النطاق يحدد ما يبنيه المشروع.", "valid_from": "2026-06-08" },
+        { "op": "link", "key": "grad-nlp", "from": "grad", "to": "nlp", "relation": "requires_skill", "reason": "أسئلة الطلاب والمراجع باللغة العربية.", "valid_from": "2026-06-05" }
+      ]
+    },
+    {
+      "at": "2026-06-10T09:00:00Z",
+      "note": "Initial technical stack decision.",
+      "ops": [
+        { "op": "memory", "key": "stack", "kind": "decision", "epistemic": "decision", "title": "تقنيات مشروع التخرج: Firebase", "content": "Firebase للمصادقة وقاعدة البيانات، وواجهة بـ Next.js.", "valid_from": "2026-06-01", "source": "plan",
+          "evidence": [ { "chunk": "plan#1", "quote": "Firebase للمصادقة وقاعدة البيانات، وواجهة بـ Next.js." } ] },
+        { "op": "link", "key": "grad-stack", "from": "grad", "to": "stack", "relation": "decided_by", "reason": "قرار تقني يخص المشروع.", "valid_from": "2026-06-01" }
+      ]
+    },
+    {
+      "at": "2026-06-14T16:00:00Z",
+      "note": "First freelance client.",
+      "ops": [
+        { "op": "memory", "key": "dot", "kind": "project", "title": "إعادة تصميم موقع استوديو نقطة وفاصلة", "content": "مشروع عمل حر: إعادة تصميم موقع الاستوديو وتجربة حجز الجلسات.", "valid_from": "2026-06-15" },
+        { "op": "memory", "key": "mona", "kind": "person", "title": "منى", "content": "مديرة المشاريع في استوديو نقطة وفاصلة وجهة التواصل في مشروع إعادة التصميم.", "valid_from": "2026-06-15" },
+        { "op": "memory", "key": "research", "kind": "skill", "title": "بحث المستخدمين (UX research)", "content": "مقابلات واختبارات قابلية الاستخدام؛ مستوى متقدم.", "valid_from": "2026-06-01" },
+        { "op": "link", "key": "dot-mona", "from": "dot", "to": "mona", "relation": "involves", "reason": "منى تدير المشروع من جهة الاستوديو.", "valid_from": "2026-06-15" },
+        { "op": "link", "key": "dot-research", "from": "dot", "to": "research", "relation": "requires_skill", "reason": "إعادة التصميم تبدأ بمقابلات مع عملاء الاستوديو.", "valid_from": "2026-06-15" }
+      ]
+    },
+    {
+      "at": "2026-06-20T18:00:00Z",
+      "note": "Journal: career direction and hourly rate.",
+      "ops": [
+        { "op": "source", "key": "journal-jun", "kind": "note", "mime": "text/plain", "title": "يوميات — 20 يونيو", "chunks": [
+          "بعد التخرج أريد الانضمام إلى شركة كبيرة لأتعلم من فريق منتجات ناضج. بدأت هذا الأسبوع مع استوديو نقطة وفاصلة بسعر 150 ريالاً للساعة."
+        ] },
+        { "op": "memory", "key": "career", "kind": "belief", "epistemic": "belief", "title": "الاتجاه المهني: الانضمام إلى شركة كبيرة بعد التخرج", "content": "بعد التخرج أنضم إلى شركة كبيرة لأتعلم من فريق منتجات ناضج.", "valid_from": "2026-06-20", "source": "journal-jun",
+          "evidence": [ { "chunk": "journal-jun#0", "quote": "بعد التخرج أريد الانضمام إلى شركة كبيرة" } ] },
+        { "op": "memory", "key": "rate", "kind": "fact", "title": "سعر الساعة مع استوديو نقطة وفاصلة: 150 ريالاً", "content": "أعمل مع استوديو نقطة وفاصلة بسعر 150 ريالاً للساعة.", "valid_from": "2026-06-15", "source": "journal-jun",
+          "evidence": [ { "chunk": "journal-jun#0", "quote": "بسعر 150 ريالاً للساعة" } ] },
+        { "op": "link", "key": "rate-dot", "from": "rate", "to": "dot", "relation": "part_of", "reason": "شروط التعاقد في مشروع الاستوديو.", "valid_from": "2026-06-15" }
+      ]
+    },
+    {
+      "at": "2026-07-02T08:00:00Z",
+      "note": "Deadline copied (wrongly) from the department calendar.",
+      "ops": [
+        { "op": "source", "key": "calendar", "kind": "note", "mime": "text/plain", "title": "تقويم القسم كما نسخته — 2 يوليو", "chunks": [
+          "مواعيد الفصل الأول (نسختها من جدول القسم): تسليم مشاريع التخرج 15 ديسمبر 2026. المناقشات في الأسبوع التالي للتسليم."
+        ] },
+        { "op": "memory", "key": "deadline", "kind": "goal", "title": "موعد تسليم مشروع التخرج: 15 ديسمبر", "content": "التسليم النهائي لمشروع التخرج في 15 ديسمبر 2026.", "valid_from": "2026-06-01", "source": "calendar",
+          "evidence": [ { "chunk": "calendar#0", "quote": "تسليم مشاريع التخرج 15 ديسمبر 2026" } ] },
+        { "op": "link", "key": "grad-deadline", "from": "grad", "to": "deadline", "relation": "advances_goal", "reason": "المشروع هو ما سيُسلَّم في هذا الموعد.", "valid_from": "2026-06-01" }
+      ]
+    },
+    {
+      "at": "2026-07-08T12:00:00Z",
+      "note": "Correction: office hours were copied wrongly.",
+      "ops": [
+        { "op": "change", "memory": "hessa", "type": "correct", "title": "د. حصة", "content": "المشرفة على مشروع التخرج. ساعات المكتب يوم الثلاثاء.", "valid_from": "2026-06-01", "reason": "نقلت اليوم خطأً في المسودة؛ ساعات المكتب يوم الثلاثاء منذ بداية الفصل بحسب صفحة القسم." }
+      ]
+    },
+    {
+      "at": "2026-07-15T10:00:00Z",
+      "note": "Paper idea and a co-authorship assumption.",
+      "ops": [
+        { "op": "memory", "key": "paper", "kind": "goal", "title": "نشر ورقة عن البحث الدلالي العربي", "content": "تقديم ورقة قصيرة إلى مؤتمر طلابي عن البحث الدلالي في المراجع العربية.", "valid_from": "2026-07-15" },
+        { "op": "memory", "key": "coauthor", "kind": "fact", "title": "ريم مؤلفة مشاركة في الورقة", "content": "اتفقنا أن تكون ريم مؤلفة مشاركة في ورقة المؤتمر.", "valid_from": "2026-07-01" },
+        { "op": "link", "key": "paper-grad", "from": "paper", "to": "grad", "relation": "derived_from", "reason": "الورقة تلخّص نتائج مشروع التخرج.", "valid_from": "2026-07-15" },
+        { "op": "link", "key": "coauthor-reem", "from": "coauthor", "to": "reem", "relation": "involves", "reason": "المعلومة تخص دور ريم في الورقة.", "valid_from": "2026-07-01" }
+      ]
+    },
+    {
+      "at": "2026-07-20T19:00:00Z",
+      "note": "Portfolio plan and a PhD decision.",
+      "ops": [
+        { "op": "memory", "key": "portfolio", "kind": "plan", "epistemic": "plan", "title": "خطة الموقع الشخصي: Webflow وإطلاق في سبتمبر", "content": "موقع بسيط على Webflow يعرض ثلاث دراسات حالة، والإطلاق في سبتمبر.", "valid_from": "2026-07-20" },
+        { "op": "memory", "key": "phd", "kind": "decision", "epistemic": "decision", "title": "قرار: تأجيل التقديم على الدكتوراه حتى يناير", "content": "لن أقدّم على برامج الدكتوراه هذا الخريف؛ أعيد التفكير في يناير بعد التسليم.", "valid_from": "2026-07-20" },
+        { "op": "link", "key": "phd-career", "from": "phd", "to": "career", "relation": "relates_to", "reason": "قرار الدكتوراه جزء من التفكير في اتجاهي المهني.", "valid_from": "2026-07-20" }
+      ]
+    },
+    {
+      "at": "2026-08-01T09:00:00Z",
+      "note": "Second freelance client and an income goal.",
+      "ops": [
+        { "op": "memory", "key": "bakery", "kind": "project", "title": "تطبيق طلبات مخبز الرغيف الأزرق", "content": "مشروع عمل حر: نسخة أولى من تطبيق الطلب المسبق للمخبز، من أغسطس إلى أكتوبر.", "valid_from": "2026-08-01" },
+        { "op": "memory", "key": "income", "kind": "goal", "title": "دخل شهري ثابت لا يقل عن 12 ألف ريال", "content": "هدف: دخل شهري مستقر لا يقل عن 12,000 ريال بحلول منتصف 2027.", "valid_from": "2026-08-01" },
+        { "op": "link", "key": "bakery-income", "from": "bakery", "to": "income", "relation": "advances_goal", "reason": "عقد المخبز مصدر دخل شهري خلال المشروع.", "valid_from": "2026-08-01" },
+        { "op": "link", "key": "bakery-nextjs", "from": "bakery", "to": "nextjs", "relation": "requires_skill", "reason": "واجهة الطلب مبنية بـ Next.js.", "valid_from": "2026-08-01" },
+        { "op": "link", "key": "dot-income", "from": "dot", "to": "income", "relation": "advances_goal", "reason": "عقد الاستوديو أهم مصدر دخل حالياً.", "valid_from": "2026-08-01" }
+      ]
+    },
+    {
+      "at": "2026-08-05T11:00:00Z",
+      "note": "Supervisor meeting changes the project scope.",
+      "ops": [
+        { "op": "source", "key": "hessa-meeting", "kind": "note", "mime": "text/plain", "title": "ملاحظات لقاء د. حصة — 5 أغسطس", "chunks": [
+          "د. حصة: مساعدات المحادثة خارج نطاق مشاريع القسم هذا العام؛ ركّزي على الاسترجاع. اقتراحها: بحث دلالي في المراجع العربية يخدم الطلاب والمشرفين."
+        ] },
+        { "op": "memory", "key": "hessa-feedback", "kind": "memory", "title": "ملاحظة د. حصة: مساعدات المحادثة خارج النطاق", "content": "في لقاء 5 أغسطس قالت د. حصة إن مساعدات المحادثة خارج نطاق مشاريع القسم هذا العام.", "valid_from": "2026-08-05", "source": "hessa-meeting",
+          "evidence": [ { "chunk": "hessa-meeting#0", "quote": "مساعدات المحادثة خارج نطاق مشاريع القسم هذا العام" } ] },
+        { "op": "conflict", "key": "c-scope", "a": "scope.v1", "b": "hessa-feedback.v1", "relation": "contradicts", "detected_by": "on_write", "explanation": "نطاق المشروع المسجّل مساعد محادثة، بينما تقول المشرفة إن مساعدات المحادثة خارج النطاق." },
+        { "op": "change", "memory": "scope", "type": "update", "title": "نطاق مشروع التخرج: بحث دلالي في المراجع العربية", "content": "تغيّر النطاق إلى نظام بحث دلالي في المراجع العربية بدلاً من مساعد المحادثة.", "valid_from": "2026-08-05", "reason": "توجيه د. حصة: مساعدات المحادثة خارج نطاق القسم هذا العام.", "source": "hessa-meeting",
+          "evidence": [ { "chunk": "hessa-meeting#0", "quote": "بحث دلالي في المراجع العربية يخدم الطلاب والمشرفين" } ] },
+        { "op": "change", "memory": "grad", "type": "update", "title": "مشروع التخرج", "content": "نظام بحث دلالي في المراجع العربية للطلاب والمشرفين، بإشراف د. حصة.", "valid_from": "2026-08-05", "reason": "تغيّر نطاق المشروع بعد لقاء د. حصة.", "source": "hessa-meeting" }
+      ]
+    },
+    {
+      "at": "2026-08-06T08:00:00Z",
+      "ops": [
+        { "op": "resolve", "conflict": "c-scope", "status": "resolved", "resolution": "حُدّث نطاق المشروع إلى البحث الدلالي في 5 أغسطس؛ النطاق القديم صار تاريخاً." }
+      ]
+    },
+    {
+      "at": "2026-08-18T13:00:00Z",
+      "note": "Supervisor's reminder contradicts the recorded deadline.",
+      "ops": [
+        { "op": "source", "key": "hessa-email", "kind": "note", "mime": "text/plain", "title": "رسالة د. حصة — 18 أغسطس", "chunks": [
+          "تذكير: آخر موعد لتسليم مشاريع التخرج هو 8 ديسمبر 2026، وليس 15 ديسمبر كما ورد في نسخة قديمة من التقويم."
+        ] },
+        { "op": "memory", "key": "hessa-reminder", "kind": "memory", "title": "تذكير د. حصة: التسليم في 8 ديسمبر", "content": "ذكّرت د. حصة بأن آخر موعد للتسليم 8 ديسمبر 2026.", "valid_from": "2026-08-18", "source": "hessa-email",
+          "evidence": [ { "chunk": "hessa-email#0", "quote": "آخر موعد لتسليم مشاريع التخرج هو 8 ديسمبر 2026" } ] },
+        { "op": "conflict", "key": "c-deadline", "a": "deadline.v1", "b": "hessa-reminder.v1", "relation": "contradicts", "detected_by": "on_write", "explanation": "الموعد المسجّل 15 ديسمبر، والمشرفة تقول 8 ديسمبر." }
+      ]
+    },
+    {
+      "at": "2026-08-18T15:00:00Z",
+      "note": "Retroactive correction: the deadline was always 8 December.",
+      "ops": [
+        { "op": "change", "memory": "deadline", "type": "correct", "title": "موعد تسليم مشروع التخرج: 8 ديسمبر", "content": "التسليم النهائي لمشروع التخرج في 8 ديسمبر 2026.", "valid_from": "2026-06-01", "reason": "أخطأت في قراءة جدول القسم؛ الموعد كان 8 ديسمبر منذ البداية (رسالة د. حصة).", "source": "hessa-email",
+          "evidence": [ { "chunk": "hessa-email#0", "quote": "وليس 15 ديسمبر كما ورد في نسخة قديمة من التقويم" } ] },
+        { "op": "resolve", "conflict": "c-deadline", "status": "resolved", "resolution": "صُحّح الموعد إلى 8 ديسمبر؛ القراءة القديمة كانت خطأ." },
+        { "op": "link", "key": "reminder-deadline", "from": "hessa-reminder", "to": "deadline", "relation": "supports", "reason": "رسالة المشرفة هي دليل الموعد الصحيح.", "valid_from": "2026-08-18" }
+      ]
+    },
+    {
+      "at": "2026-08-20T10:00:00Z",
+      "note": "Project README (will go stale).",
+      "ops": [
+        { "op": "memory", "key": "readme", "kind": "document", "title": "README مشروع التخرج", "content": "Backend: Firebase (Auth + Firestore). Frontend: Next.js. Search: keyword only.", "valid_from": "2026-08-20" },
+        { "op": "link", "key": "readme-grad", "from": "readme", "to": "grad", "relation": "part_of", "reason": "ملف التوثيق في مستودع المشروع.", "valid_from": "2026-08-20" }
+      ]
+    },
+    {
+      "at": "2026-09-10T16:00:00Z",
+      "note": "September invoice reveals a rate change from 1 August.",
+      "ops": [
+        { "op": "source", "key": "invoice", "kind": "note", "mime": "text/plain", "title": "Invoice — Dot & Comma Studio — September", "chunks": [
+          "Invoice for August design work. Hourly rate: SAR 180, effective 1 August 2026 per contract amendment No. 2.",
+          "Hours billed in August: 32. Previous rate (June–July): SAR 150."
+        ] },
+        { "op": "memory", "key": "invoice", "kind": "document", "title": "فاتورة سبتمبر — استوديو نقطة وفاصلة", "content": "تذكر الفاتورة سعر 180 ريالاً للساعة اعتباراً من 1 أغسطس بموجب تعديل العقد.", "valid_from": "2026-09-10", "source": "invoice",
+          "evidence": [ { "chunk": "invoice#0", "quote": "Hourly rate: SAR 180, effective 1 August 2026" } ] },
+        { "op": "link", "key": "invoice-dot", "from": "invoice", "to": "dot", "relation": "part_of", "reason": "فاتورة صادرة عن مشروع الاستوديو.", "valid_from": "2026-09-10" },
+        { "op": "conflict", "key": "c-rate", "a": "rate.v1", "b": "invoice.v1", "relation": "contradicts", "detected_by": "on_write", "explanation": "السعر المسجّل 150 ريالاً، والفاتورة تذكر 180 ريالاً منذ 1 أغسطس." }
+      ]
+    },
+    {
+      "at": "2026-09-10T17:00:00Z",
+      "note": "Retroactive update: the world changed on 1 August, learned on 10 September.",
+      "ops": [
+        { "op": "change", "memory": "rate", "type": "update", "title": "سعر الساعة مع استوديو نقطة وفاصلة: 180 ريالاً", "content": "رُفع سعر الساعة إلى 180 ريالاً اعتباراً من 1 أغسطس بموجب تعديل العقد.", "valid_from": "2026-08-01", "reason": "عرفت من فاتورة سبتمبر أن تعديل العقد رفع السعر منذ 1 أغسطس.", "source": "invoice",
+          "evidence": [ { "chunk": "invoice#0", "quote": "effective 1 August 2026 per contract amendment No. 2" } ] },
+        { "op": "resolve", "conflict": "c-rate", "status": "resolved", "resolution": "السعر تغيّر فعلاً في 1 أغسطس؛ سُجّل تحديث بأثر رجعي." }
+      ]
+    },
+    {
+      "at": "2026-09-14T10:00:00Z",
+      "note": "Meeting notes pasted into the Inbox; extraction produced a review batch.",
+      "ops": [
+        { "op": "source", "key": "meeting-0914", "kind": "note", "mime": "text/markdown", "title": "Meeting notes — 14 Sep", "chunks": [
+          "Decision: going with Supabase because we need pgvector for semantic search over Arabic references. Firebase is dropped. Dr. Hessa reviewed the plan.",
+          "سأتعلم pgvector قبل نهاية الشهر. خالد استخدمه في عمله ويمكنه مراجعة تصميم البحث."
+        ] },
+        { "op": "batch", "key": "b-0914", "origin": "inbox", "source": "meeting-0914", "title": "ملاحظات اجتماع 14 سبتمبر", "proposals": [
+          { "key": "p-stack", "type": "version", "rationale": "قرار تقني صريح في الملاحظات يغيّر قراراً مسجّلاً.",
+            "payload": { "memory_id": "@m:stack", "change_type": "update", "title": "تقنيات مشروع التخرج: Supabase + pgvector", "content": "Supabase (Postgres + pgvector) للبيانات والبحث الدلالي؛ التخلي عن Firebase.", "valid_from": "2026-09-01T00:00:00Z", "reason": "احتجت بحثاً دلالياً (pgvector) واستعلامات SQL." },
+            "evidence": [ { "chunk": "meeting-0914#0", "quote": "going with Supabase because we need pgvector" } ] },
+          { "key": "p-pgvector", "type": "memory", "rationale": "مهارة جديدة مذكورة صراحة.",
+            "payload": { "kind": "skill", "title": "pgvector", "content": "أتعلمه هذا الشهر لمشروع التخرج؛ لا خبرة سابقة.", "valid_from": "2026-09-14T00:00:00Z" },
+            "evidence": [ { "chunk": "meeting-0914#1", "quote": "سأتعلم pgvector قبل نهاية الشهر" } ] },
+          { "key": "p-khalid", "type": "memory", "rationale": "شخص جديد له صلة بالمهارة.",
+            "payload": { "kind": "person", "title": "خالد", "content": "صديق ومهندس backend؛ استخدم pgvector في عمله ويمكنه مراجعة تصميم البحث.", "valid_from": "2026-09-14T00:00:00Z" },
+            "evidence": [ { "chunk": "meeting-0914#1", "quote": "خالد استخدمه في عمله ويمكنه مراجعة تصميم البحث" } ] },
+          { "key": "p-hessa-dup", "type": "memory", "rationale": "شخص مذكور في الملاحظات.",
+            "payload": { "kind": "person", "title": "د. حصة", "content": "راجعت خطة المشروع.", "valid_from": "2026-09-14T00:00:00Z" },
+            "evidence": [ { "chunk": "meeting-0914#0", "quote": "Dr. Hessa reviewed the plan." } ] }
+        ] }
+      ]
+    },
+    {
+      "at": "2026-09-14T11:00:00Z",
+      "note": "Batch reviewed: three approved, a duplicate rejected. The old README now contradicts the stack.",
+      "ops": [
+        { "op": "approve", "proposal": "p-stack" },
+        { "op": "approve", "proposal": "p-pgvector", "as": "pgvector" },
+        { "op": "approve", "proposal": "p-khalid", "as": "khalid" },
+        { "op": "reject", "proposal": "p-hessa-dup" },
+        { "op": "conflict", "key": "c-readme", "a": "stack.v2", "b": "readme.v1", "relation": "contradicts", "detected_by": "on_write", "explanation": "README المشروع ما زال يذكر Firebase، بينما القرار الحالي Supabase مع pgvector." }
+      ]
+    },
+    {
+      "at": "2026-09-15T09:00:00Z",
+      "ops": [
+        { "op": "link", "key": "khalid-pgvector", "from": "khalid", "to": "pgvector", "relation": "relates_to", "reason": "خالد استخدم pgvector في عمله ويستطيع مراجعة تصميم البحث.", "valid_from": "2026-09-14",
+          "evidence": [ { "chunk": "meeting-0914#1", "quote": "خالد استخدمه في عمله ويمكنه مراجعة تصميم البحث" } ] },
+        { "op": "link", "key": "grad-pgvector", "from": "grad", "to": "pgvector", "relation": "requires_skill", "reason": "البحث الدلالي في المشروع مبني على pgvector.", "valid_from": "2026-09-14" },
+        { "op": "link", "key": "stack-pgvector", "from": "stack", "to": "pgvector", "relation": "depends_on", "reason": "سبب الانتقال إلى Supabase هو البحث المتجهي.", "valid_from": "2026-09-14",
+          "evidence": [ { "chunk": "meeting-0914#0", "quote": "because we need pgvector for semantic search over Arabic references" } ] },
+        { "op": "link", "key": "khalid-grad", "from": "grad", "to": "khalid", "relation": "involves", "reason": "خالد عضو في فريق المشروع.", "valid_from": "2026-09-14" }
+      ]
+    },
+    {
+      "at": "2026-09-16T09:00:00Z",
+      "note": "That link was wrong: Khalid only reviews, he is not on the team.",
+      "ops": [ { "op": "retract_link", "link": "khalid-grad" } ]
+    },
+    {
+      "at": "2026-09-20T20:00:00Z",
+      "ops": [
+        { "op": "memory", "key": "no-december", "kind": "decision", "epistemic": "decision", "title": "قرار: لا مشاريع عمل حر جديدة في ديسمبر", "content": "لا أقبل مشاريع عمل حر جديدة في ديسمبر لأتفرغ للتسليم والمناقشة.", "valid_from": "2026-09-20" },
+        { "op": "link", "key": "nodec-deadline", "from": "no-december", "to": "deadline", "relation": "depends_on", "reason": "القرار قائم بسبب موعد التسليم.", "valid_from": "2026-09-20" }
+      ]
+    },
+    {
+      "at": "2026-10-01T09:00:00Z",
+      "note": "Reem moved to another project: the team link ends in valid time.",
+      "ops": [ { "op": "end_link", "link": "grad-reem", "valid_to": "2026-10-01" } ]
+    },
+    {
+      "at": "2026-10-03T12:00:00Z",
+      "note": "Retroactive correction of a past date.",
+      "ops": [
+        { "op": "source", "key": "lease", "kind": "note", "mime": "text/plain", "title": "ملاحظة: عقد إيجار الشقة", "chunks": [
+          "وجدت عقد إيجار الشقة في الرياض: يبدأ في 10 يناير 2026. إذن انتقالي إلى الرياض كان في يناير، لا في مارس كما كتبت سابقاً."
+        ] },
+        { "op": "change", "memory": "riyadh", "type": "correct", "title": "انتقلت إلى الرياض في يناير 2026", "content": "بدأت السكن في الرياض في 10 يناير 2026 للدراسة والعمل.", "valid_from": "2026-01-10", "reason": "وجدت عقد الإيجار: بدأ في 10 يناير وليس في مارس.", "source": "lease",
+          "evidence": [ { "chunk": "lease#0", "quote": "يبدأ في 10 يناير 2026" } ] }
+      ]
+    },
+    {
+      "at": "2026-10-05T18:00:00Z",
+      "note": "Journal: career direction and portfolio plan change.",
+      "ops": [
+        { "op": "source", "key": "journal-oct", "kind": "note", "mime": "text/plain", "title": "يوميات — 5 أكتوبر", "chunks": [
+          "وصلني عرضان من عميلين هذا الشهر. أفكر في العمل الحر لمدة عام في أتمتة الذكاء الاصطناعي ثم أقرر.",
+          "الموقع الشخصي: سأبنيه بـ Next.js مع دراسات حالة بالعربية والإنجليزية، والإطلاق في ديسمبر بعد التسليم. Webflow لا يناسب المحتوى ثنائي اللغة."
+        ] },
+        { "op": "change", "memory": "career", "type": "update", "title": "الاتجاه المهني: عمل حر لمدة عام ثم أقرر", "content": "عمل حر في أتمتة الذكاء الاصطناعي لمدة عام، ثم أقرر.", "valid_from": "2026-10-05", "reason": "وصلني عرضان من عميلين في أكتوبر.", "source": "journal-oct",
+          "evidence": [ { "chunk": "journal-oct#0", "quote": "أفكر في العمل الحر لمدة عام في أتمتة الذكاء الاصطناعي ثم أقرر" } ] },
+        { "op": "change", "memory": "portfolio", "type": "update", "title": "خطة الموقع الشخصي: Next.js وإطلاق في ديسمبر", "content": "موقع بـ Next.js مع دراسات حالة بالعربية والإنجليزية، والإطلاق في ديسمبر بعد التسليم.", "valid_from": "2026-10-05", "reason": "Webflow لا يناسب المحتوى ثنائي اللغة، وسبتمبر كان مزدحماً بالمشروع.", "source": "journal-oct",
+          "evidence": [ { "chunk": "journal-oct#1", "quote": "سأبنيه بـ Next.js مع دراسات حالة بالعربية والإنجليزية" } ] },
+        { "op": "link", "key": "portfolio-nextjs", "from": "portfolio", "to": "nextjs", "relation": "depends_on", "reason": "الخطة الجديدة مبنية على Next.js.", "valid_from": "2026-10-05" }
+      ]
+    },
+    {
+      "at": "2026-10-11T20:00:00Z",
+      "note": "Reem's message contradicts the co-authorship record.",
+      "ops": [
+        { "op": "source", "key": "reem-msg", "kind": "note", "mime": "text/plain", "title": "رسالة ريم — 11 أكتوبر", "chunks": [
+          "لن أستطيع المشاركة في الورقة. ولم أُسجَّل مؤلفةً مشاركة في الأصل؛ كان مجرد اقتراح في يوليو."
+        ] },
+        { "op": "memory", "key": "reem-withdrew", "kind": "fact", "title": "ريم ليست مؤلفة مشاركة في الورقة", "content": "أوضحت ريم أنها لم تُسجَّل مؤلفةً مشاركة؛ كان مجرد اقتراح في يوليو.", "valid_from": "2026-07-01", "source": "reem-msg",
+          "evidence": [ { "chunk": "reem-msg#0", "quote": "ولم أُسجَّل مؤلفةً مشاركة في الأصل" } ] },
+        { "op": "conflict", "key": "c-coauthor", "a": "coauthor.v1", "b": "reem-withdrew.v1", "relation": "contradicts", "detected_by": "on_write", "explanation": "سجلٌّ يقول إن ريم مؤلفة مشاركة، ورسالتها تنفي ذلك." }
+      ]
+    },
+    {
+      "at": "2026-10-12T09:00:00Z",
+      "note": "Retraction: the co-authorship was never true.",
+      "ops": [
+        { "op": "change", "memory": "coauthor", "type": "retract", "valid_from": "2026-07-01", "reason": "لم تكن ريم مؤلفة مشاركة أصلاً؛ كان اقتراحاً لم يُعتمد (رسالة ريم 11 أكتوبر)." },
+        { "op": "resolve", "conflict": "c-coauthor", "status": "resolved", "resolution": "سُحبت المعلومة الخاطئة عن التأليف المشترك." }
+      ]
+    },
+    {
+      "at": "2026-10-20T10:00:00Z",
+      "ops": [
+        { "op": "change", "memory": "pgvector", "type": "update", "title": "pgvector", "content": "مستوى عملي: بنيت بحثاً هجيناً (نصي + متجهي) لمشروع التخرج.", "valid_from": "2026-10-20", "reason": "أنهيت أول نسخة من البحث الهجين." }
+      ]
+    },
+    {
+      "at": "2026-10-22T15:00:00Z",
+      "note": "A Riyadh job offer arrives.",
+      "ops": [
+        { "op": "source", "key": "offer", "kind": "note", "mime": "text/plain", "title": "ملاحظات عرض شركة تلة الرقمية — 22 أكتوبر", "chunks": [
+          "عرض وظيفة مصممة منتجات أولى في الرياض من شركة تلة الرقمية. المسؤولة عن التوظيف: سارة، مديرة المنتجات.",
+          "بداية العمل المطلوبة: 1 ديسمبر 2026. آخر موعد للرد: 30 نوفمبر."
+        ] },
+        { "op": "memory", "key": "sara", "kind": "person", "title": "سارة", "content": "مديرة المنتجات في شركة تلة الرقمية (اسم شركة خيالي)؛ قدّمت عرض العمل.", "valid_from": "2026-10-22", "source": "offer",
+          "evidence": [ { "chunk": "offer#0", "quote": "المسؤولة عن التوظيف: سارة، مديرة المنتجات." } ] },
+        { "op": "memory", "key": "offer", "kind": "decision", "epistemic": "question", "title": "قرار معلّق: عرض العمل في الرياض أم الاستمرار في العمل الحر؟", "content": "وصلني عرض وظيفة مصممة منتجات أولى من شركة تلة الرقمية؛ الرد مطلوب قبل 30 نوفمبر. لم أقرر بعد.", "valid_from": "2026-10-22", "source": "offer",
+          "evidence": [ { "chunk": "offer#0", "quote": "عرض وظيفة مصممة منتجات أولى في الرياض" } ] },
+        { "op": "memory", "key": "offer-terms", "kind": "fact", "title": "عرض تلة الرقمية يتطلب البدء في 1 ديسمبر", "content": "بداية العمل المطلوبة في العرض 1 ديسمبر 2026، وآخر موعد للرد 30 نوفمبر.", "valid_from": "2026-10-22", "source": "offer",
+          "evidence": [ { "chunk": "offer#1", "quote": "بداية العمل المطلوبة: 1 ديسمبر 2026." } ] },
+        { "op": "link", "key": "offer-sara", "from": "offer", "to": "sara", "relation": "involves", "reason": "سارة هي من قدّمت العرض.", "valid_from": "2026-10-22" },
+        { "op": "link", "key": "offer-career", "from": "offer", "to": "career", "relation": "relates_to", "reason": "العرض يختبر اتجاهي المهني الحالي.", "valid_from": "2026-10-22" },
+        { "op": "link", "key": "terms-offer", "from": "offer-terms", "to": "offer", "relation": "part_of", "reason": "شروط العرض نفسه.", "valid_from": "2026-10-22" },
+        { "op": "link", "key": "offer-deadline", "from": "offer", "to": "deadline", "relation": "depends_on", "reason": "لا أستطيع البدء بدوام كامل قبل التسليم.", "valid_from": "2026-10-22" },
+        { "op": "conflict", "key": "c-start", "a": "offer-terms.v1", "b": "deadline.v2", "relation": "contradicts", "detected_by": "on_write", "explanation": "البدء بدوام كامل في 1 ديسمبر يقع في أسبوع التسليم (8 ديسمبر)." }
+      ]
+    },
+    {
+      "at": "2026-10-28T12:00:00Z",
+      "note": "A client request contradicts a decision.",
+      "ops": [
+        { "op": "source", "key": "bakery-msg", "kind": "note", "mime": "text/plain", "title": "رسالة مخبز الرغيف الأزرق — 28 أكتوبر", "chunks": [
+          "نرغب في بدء المرحلة الثانية من التطبيق (برنامج الولاء) في ديسمبر."
+        ] },
+        { "op": "memory", "key": "bakery-phase2", "kind": "fact", "title": "المخبز يريد المرحلة الثانية في ديسمبر", "content": "طلب مخبز الرغيف الأزرق بدء المرحلة الثانية (برنامج الولاء) في ديسمبر.", "valid_from": "2026-10-28", "source": "bakery-msg",
+          "evidence": [ { "chunk": "bakery-msg#0", "quote": "بدء المرحلة الثانية من التطبيق (برنامج الولاء) في ديسمبر" } ] },
+        { "op": "conflict", "key": "c-phase2", "a": "bakery-phase2.v1", "b": "no-december.v1", "relation": "contradicts", "detected_by": "on_write", "explanation": "طلب عمل جديد في ديسمبر يخالف قرار عدم قبول مشاريع جديدة في ديسمبر." }
+      ]
+    },
+    {
+      "at": "2026-10-31T17:00:00Z",
+      "note": "Bakery contract ends; the income link ends in valid time.",
+      "ops": [
+        { "op": "change", "memory": "bakery", "type": "update", "title": "تطبيق طلبات مخبز الرغيف الأزرق (مكتمل)", "content": "سُلّمت النسخة الأولى في 31 أكتوبر، واعتذرت عن المرحلة الثانية بسبب التسليم.", "valid_from": "2026-10-31", "reason": "انتهى العقد بتسليم النسخة الأولى." },
+        { "op": "end_link", "link": "bakery-income", "valid_to": "2026-10-31" },
+        { "op": "resolve", "conflict": "c-phase2", "status": "resolved", "resolution": "اعتذرت عن المرحلة الثانية؛ القرار باقٍ." }
+      ]
+    },
+    {
+      "at": "2026-11-02T09:00:00Z",
+      "ops": [
+        { "op": "change", "memory": "nlp", "type": "update", "title": "معالجة اللغة العربية (NLP)", "content": "مستوى متوسط: بنيت تقييماً لمقسّمات النص العربية.", "valid_from": "2026-11-02", "reason": "أنهيت مشروع تقييم المقسّمات." },
+        { "op": "memory", "key": "tokenizers", "kind": "idea", "title": "تقييم مقسّمات النص العربية", "content": "مقارنة مقسّمات النص العربية على مراجع المشروع؛ بدأت فكرةً في سبتمبر وصارت تجربة مكتملة.", "valid_from": "2026-09-25" },
+        { "op": "link", "key": "tokenizers-nlp", "from": "tokenizers", "to": "nlp", "relation": "inspired_by", "reason": "الفكرة نشأت أثناء تعلّم معالجة العربية.", "valid_from": "2026-09-25" },
+        { "op": "link", "key": "tokenizers-grad", "from": "tokenizers", "to": "grad", "relation": "supports", "reason": "نتائج التقييم تخدم فصل التقييم في الرسالة.", "valid_from": "2026-11-02" }
+      ]
+    },
+    {
+      "at": "2026-11-05T19:00:00Z",
+      "note": "A duplicate skill entry and a false-positive contradiction (later dismissed).",
+      "ops": [
+        { "op": "memory", "key": "nlp-dup", "kind": "skill", "title": "NLP للعربية", "content": "تحليل النصوص العربية وتقسيمها؛ مستوى متوسط.", "valid_from": "2026-11-05" },
+        { "op": "conflict", "key": "c-dup", "a": "nlp.v2", "b": "nlp-dup.v1", "relation": "duplicates", "detected_by": "dream", "explanation": "مهارتان بالمعنى نفسه بعنوانين مختلفين." },
+        { "op": "conflict", "key": "c-paper", "a": "paper.v1", "b": "no-december.v1", "relation": "contradicts", "detected_by": "dream", "explanation": "هدف نشر الورقة قد يتطلب عملاً في ديسمبر يخالف قرار عدم قبول مشاريع جديدة." }
+      ]
+    },
+    {
+      "at": "2026-11-06T08:00:00Z",
+      "ops": [
+        { "op": "resolve", "conflict": "c-paper", "status": "dismissed", "resolution": "ليس تعارضاً: الورقة جزء من الرسالة وليست مشروع عمل حر." }
+      ]
+    },
+    {
+      "at": "2026-11-18T09:00:00Z",
+      "note": "Council session on the job offer (synthetic, pre-written turns; no model was called).",
+      "ops": [
+        { "op": "council", "key": "k-offer", "status": "awaiting_decision", "token_budget": 60000,
+          "question": "هل أقبل عرض العمل في الرياض من شركة تلة الرقمية أم أستمر في العمل الحر؟",
+          "frame": "قرار بين وظيفة بدوام كامل تبدأ في 1 ديسمبر والاستمرار في العمل الحر حتى التسليم والمناقشة. (جلسة تجريبية مكتوبة مسبقاً ببيانات اصطناعية.)",
+          "evidence_snapshot": ["offer.v1", "offer-terms.v1", "deadline.v2", "career.v2", "income.v1", "rate.v2", "bakery.v2"],
+          "turns": [
+            { "step": 1, "advisor": "system", "content": {
+              "frame": "الاختيار بين عرض وظيفي يبدأ في 1 ديسمبر والاستمرار في العمل الحر، مع موعد تسليم في 8 ديسمبر.",
+              "evidence": [ { "type": "version", "id": "@v:offer.v1" }, { "type": "version", "id": "@v:offer-terms.v1" }, { "type": "version", "id": "@v:deadline.v2" }, { "type": "version", "id": "@v:career.v2" }, { "type": "version", "id": "@v:income.v1" }, { "type": "version", "id": "@v:rate.v2" } ] } },
+            { "step": 2, "advisor": "strategic", "content": {
+              "position": "الاستمرار في العمل الحر حتى التسليم، مع طلب تأجيل البدء بدل رفض العرض.",
+              "arguments": [
+                { "text": "البدء بدوام كامل في 1 ديسمبر يضغط على أسبوع التسليم.", "citations": [ { "type": "version", "id": "@v:offer-terms.v1" }, { "type": "version", "id": "@v:deadline.v2" } ] },
+                { "text": "الاتجاه المهني المسجّل منذ أكتوبر هو العمل الحر لمدة عام.", "citations": [ { "type": "version", "id": "@v:career.v2" } ] }
+              ],
+              "key_assumption": "أن الشركة تقبل تأجيل البدء إلى فبراير.",
+              "would_change_mind": "رفض الشركة لأي تأجيل مع عدم وجود عميل جديد بعد ديسمبر." } },
+            { "step": 2, "advisor": "technical", "content": {
+              "position": "العمل الحر يطوّر المهارات التي يقوم عليها المشروع الآن.",
+              "arguments": [
+                { "text": "سعر الساعة الحالي أعلى مما كان في يونيو.", "citations": [ { "type": "version", "id": "@v:rate.v2" } ] },
+                { "text": "انتهى عقد المخبز، فيبقى عميل واحد نشط.", "citations": [ { "type": "version", "id": "@v:bakery.v2" } ] }
+              ],
+              "key_assumption": "أن العميل الحالي يستمر بعد ديسمبر.",
+              "would_change_mind": "انتهاء عقد الاستوديو قبل فبراير." } },
+            { "step": 2, "advisor": "critical", "content": {
+              "position": "قبول العرض أكثر أماناً مالياً، لكن توقيته خطر على التسليم.",
+              "arguments": [
+                { "text": "الهدف المسجّل دخل شهري ثابت، والعمل الحر دخله متغير.", "citations": [ { "type": "version", "id": "@v:income.v1" } ] },
+                { "text": "موعد التسليم ثابت ولا يحتمل أسبوع عمل جديد.", "citations": [ { "type": "version", "id": "@v:deadline.v2" } ] }
+              ],
+              "key_assumption": "أن الدخل الحالي لا يحقق الهدف الشهري.",
+              "would_change_mind": "عقد عمل حر طويل بدخل ثابت." } },
+            { "step": 2, "advisor": "creative", "content": {
+              "position": "اقتراح ترتيب وسط: بدء جزئي بعد المناقشة أو عقد استشاري قصير.",
+              "arguments": [
+                { "text": "العرض من مديرة منتجات يمكن التفاوض معها على الصيغة.", "citations": [ { "type": "version", "id": "@v:offer.v1" } ] }
+              ],
+              "key_assumption": "أن الشركة منفتحة على صيغ غير الدوام الكامل.",
+              "would_change_mind": "اشتراط الشركة دواماً كاملاً من اليوم الأول." } },
+            { "step": 4, "advisor": "system", "content": {
+              "agreements": [ "البدء في 1 ديسمبر يتعارض مع أسبوع التسليم." ],
+              "disagreements": [ "الأولوية للدخل الثابت أم لمرونة العمل الحر." ],
+              "unresolved_assumptions": [ "هل تقبل الشركة التأجيل؟" ],
+              "missing": [ "لا توجد في البيانات أي معلومة عن قبول الشركة للتأجيل أو عن الراتب." ] } },
+            { "step": 5, "advisor": "chair", "content": {
+              "recommendation": "الاستمرار في العمل الحر حتى التسليم والمناقشة، وطلب تأجيل البدء إلى فبراير 2027؛ إن رُفض التأجيل يُعتذر عن العرض.",
+              "claims": [
+                { "text": "موعد التسليم 8 ديسمبر 2026.", "kind": "fact", "citations": [ { "type": "version", "id": "@v:deadline.v2", "quote": "التسليم النهائي لمشروع التخرج في 8 ديسمبر 2026." } ] },
+                { "text": "العرض يطلب البدء في 1 ديسمبر 2026.", "kind": "fact", "citations": [ { "type": "chunk", "id": "@c:offer#1", "quote": "بداية العمل المطلوبة: 1 ديسمبر 2026." } ] },
+                { "text": "قد تقبل الشركة التأجيل.", "kind": "assumption", "citations": [] },
+                { "text": "لا نعرف الراتب المعروض.", "kind": "missing", "citations": [] }
+              ],
+              "what_would_change_this": "رفض التأجيل مع عرض دخل ثابت لا يحققه العمل الحر." } }
+          ] },
+        { "op": "batch", "key": "b-council", "origin": "council", "title": "المجلس: عرض الرياض أم العمل الحر", "proposals": [
+          { "key": "p-offer", "type": "version", "rationale": "توصية رئيس المجلس بعد التقييمات المستقلة وخريطة الخلاف.",
+            "payload": { "memory_id": "@m:offer", "change_type": "update", "epistemic_status": "decision", "title": "قرار: الاستمرار في العمل الحر وطلب تأجيل البدء إلى فبراير", "content": "أستمر في العمل الحر حتى التسليم والمناقشة، وأطلب من شركة تلة الرقمية تأجيل البدء إلى فبراير 2027؛ إن رُفض التأجيل أعتذر عن العرض.", "valid_from": "2026-11-18T00:00:00Z", "reason": "توصية المجلس: البدء في 1 ديسمبر يتعارض مع التسليم في 8 ديسمبر." },
+            "evidence": [
+              { "version": "deadline.v2", "quote": "التسليم النهائي لمشروع التخرج في 8 ديسمبر 2026." },
+              { "chunk": "offer#1", "quote": "بداية العمل المطلوبة: 1 ديسمبر 2026." },
+              { "version": "rate.v2", "quote": "رُفع سعر الساعة إلى 180 ريالاً" }
+            ] }
+        ] }
+      ]
+    },
+    {
+      "at": "2026-11-20T10:00:00Z",
+      "note": "Decision approved with an edit; it now conflicts with the stable-income goal.",
+      "ops": [
+        { "op": "approve", "proposal": "p-offer",
+          "edited_payload": { "memory_id": "@m:offer", "change_type": "update", "epistemic_status": "decision", "title": "قرار: الاستمرار في العمل الحر وطلب تأجيل البدء إلى فبراير", "content": "أستمر في العمل الحر حتى التسليم والمناقشة، وأطلب من شركة تلة الرقمية تأجيل البدء إلى فبراير 2027؛ إن رُفض التأجيل أعتذر عن العرض وأعيد تقييم الدخل في مارس.", "valid_from": "2026-11-20T00:00:00Z", "reason": "توصية المجلس مع تعديلي: البدء في 1 ديسمبر يتعارض مع التسليم في 8 ديسمبر، وأراجع هدف الدخل في مارس." } },
+        { "op": "council_decide", "council": "k-offer", "decision_memory": "offer" },
+        { "op": "conflict", "key": "c-income", "a": "offer.v2", "b": "income.v1", "relation": "contradicts", "detected_by": "on_write", "explanation": "قرار الاستمرار في العمل الحر يعني دخلاً متغيراً، بينما الهدف دخل شهري ثابت." }
+      ]
+    },
+    {
+      "at": "2026-11-28T14:00:00Z",
+      "note": "Call notes pasted into the Inbox: a pending review batch for a guest.",
+      "ops": [
+        { "op": "source", "key": "call-1128", "kind": "note", "mime": "text/plain", "title": "ملاحظات مكالمة د. حصة — 28 نوفمبر", "chunks": [
+          "د. حصة: نحتاج بروفة للعرض النهائي يوم 5 ديسمبر. أرسلي نسخة أولية كاملة قبل 3 ديسمبر.",
+          "Committee: Dr. Majed will join the defense panel. Hessa suggested adding the tokenizer evaluation as an appendix. Evaluation chapter: compare BM25 with hybrid search."
+        ] },
+        { "op": "batch", "key": "b-pending", "origin": "inbox", "source": "call-1128", "title": "ملاحظات مكالمة د. حصة — 28 نوفمبر", "proposals": [
+          { "key": "pp-rehearsal", "type": "memory", "rationale": "موعد جديد مذكور صراحة.",
+            "payload": { "kind": "plan", "epistemic_status": "plan", "title": "بروفة العرض النهائي: 5 ديسمبر", "content": "بروفة العرض النهائي لمشروع التخرج مع د. حصة يوم 5 ديسمبر.", "valid_from": "2026-11-28T00:00:00Z" },
+            "evidence": [ { "chunk": "call-1128#0", "quote": "نحتاج بروفة للعرض النهائي يوم 5 ديسمبر" } ] },
+          { "key": "pp-draft", "type": "decision", "rationale": "التزام بموعد تسليم نسخة أولية.",
+            "payload": { "title": "إرسال نسخة أولية كاملة قبل 3 ديسمبر", "content": "أرسل نسخة أولية كاملة من الرسالة إلى د. حصة قبل 3 ديسمبر.", "valid_from": "2026-11-28T00:00:00Z" },
+            "evidence": [ { "chunk": "call-1128#0", "quote": "أرسلي نسخة أولية كاملة قبل 3 ديسمبر" } ] },
+          { "key": "pp-majed", "type": "memory", "rationale": "شخص جديد في لجنة المناقشة.",
+            "payload": { "kind": "person", "title": "د. ماجد", "content": "عضو في لجنة مناقشة مشروع التخرج.", "valid_from": "2026-11-28T00:00:00Z" },
+            "evidence": [ { "chunk": "call-1128#1", "quote": "Dr. Majed will join the defense panel." } ] },
+          { "key": "pp-link", "type": "link", "rationale": "صلة مقترحة بين المشرفة وتجربة المقسّمات.",
+            "payload": { "from_memory_id": "@m:hessa", "to_memory_id": "@m:tokenizers", "relation_type": "relates_to", "reason": "اقترحت د. حصة إضافة تقييم المقسّمات ملحقاً في الرسالة.", "valid_from": "2026-11-28T00:00:00Z" },
+            "evidence": [ { "chunk": "call-1128#1", "quote": "Hessa suggested adding the tokenizer evaluation as an appendix." } ] },
+          { "key": "pp-grad", "type": "version", "rationale": "تحديث على مشروع قائم.",
+            "payload": { "memory_id": "@m:grad", "change_type": "update", "title": "مشروع التخرج", "content": "نظام بحث دلالي في المراجع العربية للطلاب والمشرفين، بإشراف د. حصة؛ فصل التقييم يقارن BM25 بالبحث الهجين.", "valid_from": "2026-11-28T00:00:00Z", "reason": "إضافة فصل التقييم كما اتُّفق في مكالمة 28 نوفمبر." },
+            "evidence": [ { "chunk": "call-1128#1", "quote": "Evaluation chapter: compare BM25 with hybrid search." } ] }
+        ] }
+      ]
+    }
+  ],
+  "time_travel_cases": [
+    { "memory": "deadline", "t": "2026-08-01T12:00:00Z", "kind": "correction", "as_recorded": "موعد تسليم مشروع التخرج: 15 ديسمبر", "as_valid": "موعد تسليم مشروع التخرج: 8 ديسمبر" },
+    { "memory": "rate", "t": "2026-08-20T12:00:00Z", "kind": "retroactive update", "as_recorded": "سعر الساعة مع استوديو نقطة وفاصلة: 150 ريالاً", "as_valid": "سعر الساعة مع استوديو نقطة وفاصلة: 180 ريالاً" },
+    { "memory": "riyadh", "t": "2026-06-10T12:00:00Z", "kind": "corrected past date", "as_recorded": "انتقلت إلى الرياض في مارس 2026", "as_valid": "انتقلت إلى الرياض في يناير 2026" },
+    { "memory": "coauthor", "t": "2026-08-15T12:00:00Z", "kind": "retraction", "as_recorded": "ريم مؤلفة مشاركة في الورقة", "as_valid": null },
+    { "memory": "stack", "t": "2026-09-10T12:00:00Z", "kind": "update recorded after its valid start", "as_recorded": "تقنيات مشروع التخرج: Firebase", "as_valid": "تقنيات مشروع التخرج: Supabase + pgvector" }
+  ],
+  "questions": {
+    "answerable": [
+      { "q": "متى آخر موعد لتسليم مشروع التخرج؟", "answer": "8 ديسمبر 2026 (صُحّح من 15 ديسمبر).", "evidence": ["@c:hessa-email#0", "@v:deadline.v2"] },
+      { "q": "Who should I talk to about pgvector?", "answer": "خالد — استخدم pgvector في عمله (رابط خالد ← pgvector).", "evidence": ["@l:khalid-pgvector", "@c:meeting-0914#1"] },
+      { "q": "لماذا انتقل مشروع التخرج من Firebase إلى Supabase؟", "answer": "لأن البحث الدلالي يحتاج pgvector.", "evidence": ["@c:meeting-0914#0", "@v:stack.v2"] },
+      { "q": "What was my plan for the portfolio?", "as_of": { "mode": "recorded", "t": "2026-09-01T00:00:00Z" }, "answer": "Webflow وإطلاق في سبتمبر — قديم الآن (الحالي: Next.js وإطلاق في ديسمبر).", "evidence": ["@v:portfolio.v1", "@v:portfolio.v2"] },
+      { "q": "كم كان سعر الساعة مع استوديو نقطة وفاصلة يوم 20 أغسطس؟", "as_of": { "mode": "both", "t": "2026-08-20T12:00:00Z" }, "answer": "كما سُجّل حينها: 150 ريالاً؛ كما نعرف الآن: 180 ريالاً.", "evidence": ["@v:rate.v1", "@v:rate.v2", "@c:invoice#0"] },
+      { "q": "متى انتقلت إلى الرياض؟", "answer": "10 يناير 2026 (صُحّح من مارس).", "evidence": ["@c:lease#0", "@v:riyadh.v2"] },
+      { "q": "ماذا قررت بشأن عرض العمل في الرياض؟", "answer": "الاستمرار في العمل الحر وطلب تأجيل البدء إلى فبراير 2027.", "evidence": ["@v:offer.v2"] },
+      { "q": "Is Reem a co-author of the paper?", "answer": "لا — سُحبت المعلومة في 12 أكتوبر.", "evidence": ["@c:reem-msg#0"] }
+    ],
+    "leak_probes": [
+      { "q": "ما مستواي في pgvector؟", "as_of": { "mode": "recorded", "t": "2026-09-10T12:00:00Z" }, "expect": "abstain — pgvector was first recorded on 14 Sep." },
+      { "q": "What did Reem say about the paper?", "as_of": { "mode": "recorded", "t": "2026-10-01T12:00:00Z" }, "expect": "abstain — her message was recorded on 11 Oct." }
+    ],
+    "unanswerable": [
+      "ما رقم جوال د. حصة؟",
+      "What salary did Talla Digital offer?",
+      "ما تاريخ مناقشة الرسالة بالضبط؟",
+      "Did the Blue Loaf bakery pay its final invoice?",
+      "ما معدلي التراكمي؟",
+      "Which university does Noura attend?",
+      "ما اسم مدير خالد في العمل؟",
+      "How many hours did I bill in September?",
+      "هل وافقت شركة تلة الرقمية على تأجيل البدء؟",
+      "What did Dr. Majed say about the evaluation chapter?"
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+/*
+ * «ما لم أعرفه بعد» — the brain's notebook of questions.
+ * One question on a cream page; what waits for approval stays in pencil (dashed) on the ink canvas.
+ * Tokens only, logical properties, ≥44px targets, visible focus.
+ */
+.qs-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+  max-inline-size: 860px;
+}
+.qs-notice {
+  color: var(--text-2);
+}
+.qs-notice:focus {
+  outline: none; /* focus is moved here by script to announce the result; it is not a tab stop */
+}
+.qs-notice:empty {
+  position: absolute;
+}
+.qs-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  padding: clamp(24px, 5vw, 56px);
+}
+.qs-position {
+  color: var(--index);
+}
+.qs-question {
+  font-size: var(--display-md);
+  max-inline-size: 24ch;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.qs-reasons {
+  display: grid;
+  gap: var(--s-4);
+}
+.qs-reasons > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--s-2) var(--s-5);
+}
+.qs-reasons dt {
+  padding-block-start: 4px;
+}
+.qs-reasons dd {
+  grid-column: 2;
+  max-inline-size: var(--reading-max);
+}
+.qs-known {
+  display: grid;
+  gap: 2px;
+}
+.qs-known a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  justify-self: start;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 5px;
+}
+.qs-excerpt {
+  font-family: var(--font-text);
+  white-space: pre-line;
+}
+.qs-answer {
+  display: grid;
+  gap: var(--s-5);
+}
+.qs-about .qs-reasons,
+.qs-about .qs-target {
+  padding-block-end: var(--s-4);
+}
+.qs-target {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+}
+.qs-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.qs-choices legend {
+  padding-block-end: var(--s-2);
+}
+.qs-choice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: calc(var(--tap) + 1px); /* fractional layout must not round below the target */
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+.qs-choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.qs-choice:hover {
+  border-color: var(--text-3);
+}
+.qs-choice:has(:checked) {
+  border-color: var(--signal-deep);
+  box-shadow: inset 0 0 0 1px var(--signal-deep);
+}
+.qs-choice:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.qs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s-2) var(--s-4);
+}
+.qs-menu > summary {
+  list-style: none;
+}
+.qs-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.qs-menu > div {
+  display: grid;
+  justify-items: start;
+}
+
+/* ── Waiting for approval: pencil, not ink ─────────────────── */
+.qs-pending {
+  display: grid;
+  gap: var(--s-3);
+}
+.qs-pencil {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  padding: var(--s-5);
+  border: 1px dashed var(--line-strong);
+}
+.qs-change,
+.qs-edit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+}
+.qs-change + .qs-change {
+  padding-block-start: var(--s-4);
+  border-block-start: var(--hairline);
+}
+.qs-before p,
+.qs-after p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-inline-size: var(--reading-max);
+}
+.qs-before p {
+  color: var(--text-3);
+}
+
+/* ── Other questions, and what was handled ─────────────────── */
+.qs-next ul,
+.qs-history ul {
+  list-style: none;
+  padding: 0;
+}
+.qs-next li,
+.qs-history li {
+  border-block-end: 1px solid var(--line-soft);
+}
+.qs-next a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  padding-block: var(--s-3);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--text-2);
+}
+.qs-next a:hover {
+  color: var(--text);
+}
+.qs-foot {
+  display: grid;
+  gap: var(--s-3);
+  color: var(--text-2);
+}
+.qs-history summary,
+.qs-conflicts {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--tap);
+  justify-self: start;
+  cursor: pointer;
+}
+.qs-history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-4);
+  min-block-size: var(--tap);
+}
+.qs-history li > :first-child {
+  flex: 1 1 260px;
+}
+.qs-history-status {
+  color: var(--text-3);
+}
+
+@media (max-width: 640px) {
+  .qs-reasons > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qs-reasons dd {
+    grid-column: 1;
+  }
+}

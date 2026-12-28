@@ -1,0 +1,34 @@
+-- Disconnecting a Google service removes the links read from it, and no others.
+begin;
+set search_path = public, extensions, tests;
+select plan(9);
+select tests.share_tap();
+select tests.create_user('noura');
+select tests.create_user('omar');
+create temp table ids (k text primary key, v uuid) on commit drop;
+grant all on ids to authenticated, anon;
+create function pg_temp.id(p text) returns uuid language sql as $$ select v from ids where k = p $$;
+insert into ids values ('cal', gen_random_uuid());
+select tests.as_user('noura');
+select public.save_connection(pg_temp.id('cal'), 'google_calendar', '7', 'x', '{}', repeat('c', 40), 'v1');
+insert into ids select 'a', memory_id from public.create_memory('goal', 'A', 'a', '2026-01-01');
+insert into ids select 'b', memory_id from public.create_memory('goal', 'B', 'b', '2026-01-01');
+select public.create_link(pg_temp.id('a'), pg_temp.id('b'), 'supports', 'the owner said so');
+insert into public.sources (kind, title, sha256, ai_access, provider, connection_id) values ('connected', 'calendar', repeat('3', 64), 'private', 'google_calendar', pg_temp.id('cal'));
+insert into public.proposals (type, payload, origin, source_id) values ('link', jsonb_build_object('from_memory_id', pg_temp.id('a'), 'to_memory_id', pg_temp.id('b'),
+  'relation_type', 'relates_to', 'reason', 'named in an event', 'classification', 'extracted', 'valid_from', null, 'valid_to', null), 'connector', (select id from public.sources));
+select lives_ok($$select public.approve_proposal((select id from public.proposals))$$, 'a link read from the calendar is approved');
+select throws_ok($$delete from public.memory_links$$, '42501', null, 'links cannot be deleted directly');
+select throws_ok($$select public.forget_connection_links(pg_temp.id('cal'))$$, 'P0002', null, 'nothing is removed while connected');
+select public.disconnect_connection(pg_temp.id('cal'));
+select tests.as_user('omar');
+select throws_ok($$select public.forget_connection_links(pg_temp.id('cal'))$$, 'P0002', null, 'another person cannot do it');
+select tests.as_anon();
+select throws_ok($$select public.forget_connection_links(pg_temp.id('cal'))$$, '42501', null, 'nor can someone signed out');
+select tests.as_user('noura');
+select is(public.forget_connection_links(pg_temp.id('cal')), 1, 'the link is removed');
+select is((select string_agg(reason, ',') from public.memory_links), 'the owner said so', 'the owner''s own link stays');
+select is((select payload::text from public.proposals), '{"redacted": true}', 'the proposal behind it loses its words');
+select is(public.forget_connection_links(pg_temp.id('cal')), 0, 'again: nothing left');
+select * from finish();
+rollback;

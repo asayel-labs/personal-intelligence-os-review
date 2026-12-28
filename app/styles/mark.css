@@ -1,0 +1,350 @@
+/* The paper brain engraving and the ways into the world from the written screens.
+   Tokens only; logical properties; the engraving draws itself once, then rests. */
+
+.brain-mark {
+  display: block;
+  overflow: visible;
+}
+.brain-mark path {
+  fill: none;
+  stroke: var(--line-strong);
+  /* In user units (the viewBox is ~24 wide): non-scaling strokes would break the dash draw-on. */
+  stroke-width: 0.06;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.brain-mark [data-lobe="frontal"] {
+  stroke: color-mix(in srgb, var(--paper-0) 46%, transparent);
+}
+.brain-mark [data-lobe="parietal"] {
+  stroke: color-mix(in srgb, var(--paper-1) 34%, transparent);
+}
+.brain-mark [data-lobe="occipital"] {
+  stroke: color-mix(in srgb, var(--paper-1) 24%, transparent);
+}
+.brain-mark [data-border] {
+  stroke: var(--brass);
+}
+.brain-mark-cb path {
+  stroke: color-mix(in srgb, var(--paper-1) 22%, transparent);
+}
+
+/* Drawn section by section, front to back: the stack being cut. */
+@media (prefers-reduced-motion: no-preference) {
+  .brain-mark path {
+    stroke-dashoffset: 1;
+    animation: mark-draw 1.6s var(--ease-out) forwards;
+    animation-delay: calc(var(--i, 0) * 28ms);
+  }
+}
+@keyframes mark-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Home: the mind as a room one walks into ─────────
+   The scene shares the first screen with the question field; the region names and the time rings
+   are DOM that follows the scene on wide screens, and line up beneath it on phones. */
+.home-mind {
+  margin-block: 0 var(--s-7);
+}
+.home-walk {
+  position: relative;
+}
+.home-walk-stage {
+  position: relative;
+}
+.home-walk[data-three] .home-walk-stage {
+  block-size: clamp(380px, calc(100svh - 360px), 720px);
+  /* The room has no walls: its edges dissolve into the page. */
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+.home-brain-mark {
+  inline-size: min(720px, 100%);
+  margin-inline: auto;
+  padding-block: var(--s-5);
+}
+.home-brain.skeleton {
+  block-size: clamp(380px, calc(100svh - 360px), 720px);
+}
+.home-walk-controls {
+  position: absolute;
+  inset-block-end: var(--s-3);
+  inset-inline-end: var(--s-4);
+  display: flex;
+  gap: var(--s-2);
+}
+.home-walk-controls .btn {
+  background: color-mix(in srgb, var(--ink-0) 70%, transparent);
+}
+.home-walk-rings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home-walk-ring {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  color: var(--brass-light);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+.home-walk-ring[data-placed="1"] {
+  opacity: 0.85;
+}
+.home-walk-card {
+  position: absolute;
+  z-index: 2;
+  inline-size: min(300px, 80vw);
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radius-sm);
+  display: grid;
+  gap: var(--s-1);
+  background: var(--paper-bg);
+  color: var(--paper-text);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+.home-walk-card[data-placed="1"] {
+  opacity: 1;
+}
+.home-walk-card .label {
+  color: var(--paper-label);
+}
+.home-walk-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+.home-walk-card-links {
+  margin: var(--s-1) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+.home-walk-card .btn {
+  color: var(--paper-label);
+}
+.home-walk-regions {
+  list-style: none;
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2) var(--s-5);
+}
+.home-walk-regions[data-floating] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: block;
+  pointer-events: none;
+}
+.home-walk-regions[data-floating] .home-brain-tag {
+  position: absolute;
+  inline-size: max-content;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+.home-walk-regions[data-floating] .home-brain-tag[data-placed="1"] {
+  opacity: 1;
+}
+.home-walk-regions[data-floating] .home-brain-tag[data-placed="0"] {
+  pointer-events: none;
+}
+.home-brain-tag a,
+.home-brain-tag > .home-brain-name {
+  display: grid;
+  gap: 2px;
+  min-block-size: var(--tap);
+  align-content: center;
+  padding: var(--s-1) var(--s-3);
+  border-inline-start: 1px solid var(--brass-line);
+  background: color-mix(in srgb, var(--ink-0) 78%, transparent);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+.home-brain-tag a:hover,
+.home-brain-tag a:focus-visible {
+  border-inline-start-color: var(--signal);
+}
+.home-brain-tag a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.home-brain-name {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  color: var(--text-2);
+}
+.home-brain-tag[data-empty] .home-brain-name {
+  color: var(--text-3);
+}
+.home-brain-latest {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  max-inline-size: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  /* Phones: names leave the scene and line up beneath it, so nothing covers the room. */
+  .home-walk[data-three] .home-walk-stage {
+    block-size: clamp(320px, 62svh, 520px);
+  }
+  .home-walk-regions[data-floating] {
+    position: static;
+    margin-block-start: var(--s-4);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-2);
+    pointer-events: auto;
+  }
+  .home-walk-regions[data-floating] .home-brain-tag,
+  .home-walk-regions[data-floating] .home-brain-tag[data-placed] {
+    inline-size: auto;
+    transform: none;
+    position: static !important;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .home-walk-ring {
+    display: none;
+  }
+}
+
+/* ── Home: brief signals, one line each ──────────────────────── */
+.home-signals {
+  list-style: none;
+  margin: 0 0 var(--s-8);
+  padding: 0;
+  display: grid;
+  border-block-start: var(--hairline);
+}
+.home-signals > li {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.7fr) minmax(0, 2fr) auto;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-5);
+  padding-block: var(--s-4);
+  border-block-end: 1px solid var(--line-soft);
+}
+/* The first question sits on top of the signals as one more line of the same list. */
+.home-question {
+  margin-block-end: 0;
+}
+.home-question > li {
+  border-block-end: 0;
+}
+.home-signal-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+  min-inline-size: 0;
+}
+.home-signal-body summary {
+  cursor: pointer;
+  min-block-size: var(--tap);
+}
+.home-signal-body ul {
+  list-style: none;
+  padding: 0;
+  margin: var(--s-2) 0 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.home-signal-meta {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+.home-signal-why {
+  flex-basis: 100%;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+.home-signal-go {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+/* Every way in is a full touch target (≥ 44px), including the titles inside a signal. */
+.home-signal-go,
+.home-signal-body a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+}
+.home-signals-quiet {
+  color: var(--text-2);
+  margin-block-end: var(--s-8);
+}
+@media (max-width: 720px) {
+  .home-signals > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Sign-in and loading: the mark alone, quiet ───────────── */
+.auth-mark {
+  inline-size: min(180px, 50%);
+  margin-block-end: var(--s-3);
+  opacity: 0.85;
+}
+.loading-mark {
+  inline-size: min(260px, 60%);
+  margin: var(--s-7) auto var(--s-5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loading-mark path {
+    animation:
+      mark-draw 1.6s var(--ease-out) forwards,
+      mark-breathe 2.6s var(--ease-inout) 1.6s infinite alternate;
+    animation-delay: calc(var(--i, 0) * 28ms), calc(1.6s + var(--i, 0) * 40ms);
+  }
+}
+@keyframes mark-breathe {
+  to {
+    opacity: 0.4;
+  }
+}
+
+/* ── Pencil → ink on the written screens (the world's one material rule) ──────
+   A proposal is pencil until a person approves it; approved knowledge is ink. Inference-type
+   claims in Evidence Mode carry a pencil line too: drawn from evidence, not shown to be true. */
+.ibx-item[data-status="pending"] .ibx-title {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: color-mix(in srgb, var(--text) 38%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+.ibx-item[data-status="approved"] .ibx-title {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+.claim[data-kind="inference"] .claim-text,
+.claim[data-kind="assumption"] .claim-text,
+.claim[data-kind="uncertain"] .claim-text {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: color-mix(in srgb, var(--text) 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}

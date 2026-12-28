@@ -1,0 +1,754 @@
+{
+ "$comment": "Gold set for Knowledge Blind Spots. Expectations written BEFORE the engine (2026-12-24). Synthetic people. high/medium = planted gaps (any listed type counts); never = planted non-gaps. 'salem' is held out: read once after tuning on the other three. noura and faisal reuse the evolution fixtures.",
+ "personas": [
+  {
+   "key": "noura",
+   "from": "evolution.json",
+   "demands": [],
+   "gold": {
+    "high": [
+     {
+      "key": "goal-ai",
+      "types": [
+       "stale",
+       "unserved_goal"
+      ]
+     }
+    ],
+    "medium": [
+     {
+      "key": "masters",
+      "types": [
+       "stale"
+      ]
+     },
+     {
+      "key": "nextjs",
+      "types": [
+       "stale"
+      ]
+     }
+    ],
+    "never": [
+     "estore",
+     "clinic",
+     "lesson-docs",
+     "riyadh",
+     "role",
+     "pref-remote",
+     "nlp",
+     "grad",
+     "int-ixd"
+    ],
+    "neverDemands": []
+   }
+  },
+  {
+   "key": "faisal",
+   "from": "evolution-hard.json",
+   "demands": [],
+   "gold": {
+    "high": [
+     {
+      "key": "app",
+      "types": [
+       "stale"
+      ]
+     },
+     {
+      "key": "masters",
+      "types": [
+       "stale",
+       "unserved_goal"
+      ]
+     }
+    ],
+    "medium": [],
+    "never": [
+     "sleep",
+     "degree",
+     "freelance",
+     "job",
+     "reading",
+     "python",
+     "office"
+    ],
+    "neverDemands": []
+   }
+  },
+  {
+   "key": "layan",
+   "fixture": {
+    "now": "2026-12-21T00:00:00Z",
+    "ops": [
+     {
+      "at": "2026-01-10T09:00:00Z",
+      "op": "memory",
+      "key": "city",
+      "kind": "fact",
+      "title": "السكن",
+      "content": "أسكن في جدة منذ 2019.",
+      "valid_from": "2019-01-01"
+     },
+     {
+      "at": "2026-01-10T09:00:00Z",
+      "op": "memory",
+      "key": "allergy",
+      "kind": "fact",
+      "title": "حساسية",
+      "content": "حساسية من المكسرات.",
+      "valid_from": "2010-01-01"
+     },
+     {
+      "at": "2026-01-12T09:00:00Z",
+      "op": "memory",
+      "key": "maps",
+      "kind": "project",
+      "title": "تطبيق الخرائط",
+      "content": "تطبيق خرائط للحي، اكتمل ونُشر.",
+      "valid_from": "2025-03-01"
+     },
+     {
+      "at": "2026-01-15T09:00:00Z",
+      "op": "memory",
+      "key": "ra",
+      "kind": "fact",
+      "title": "مساعدة بحث",
+      "content": "أعمل مساعدة بحث في مختبر النقل بدوام جزئي.",
+      "valid_from": "2026-01-15",
+      "valid_to": "2026-09-30"
+     },
+     {
+      "at": "2026-03-05T09:00:00Z",
+      "op": "memory",
+      "key": "conf",
+      "kind": "memory",
+      "title": "مؤتمر النقل",
+      "content": "حضرت مؤتمر النقل في 3 مارس 2026.",
+      "valid_from": "2026-03-03"
+     },
+     {
+      "at": "2026-05-02T09:00:00Z",
+      "op": "memory",
+      "key": "scope",
+      "kind": "decision",
+      "title": "نطاق الرسالة",
+      "content": "الرسالة عن التنقل بالدراجات في مدينة واحدة.",
+      "valid_from": "2026-05-02",
+      "epistemic": "decision"
+     },
+     {
+      "at": "2026-06-01T09:00:00Z",
+      "op": "memory",
+      "key": "thesis",
+      "kind": "project",
+      "title": "رسالة الماجستير",
+      "content": "تحليل سلوك التنقل بالدراجات، قيد التنفيذ.",
+      "valid_from": "2026-06-01"
+     },
+     {
+      "at": "2026-06-01T09:30:00Z",
+      "op": "link",
+      "key": "thesis-scope",
+      "from": "thesis",
+      "to": "scope",
+      "relation": "decided_by",
+      "reason": "القرار يحدد النطاق.",
+      "valid_from": "2026-06-01"
+     },
+     {
+      "at": "2026-07-01T09:00:00Z",
+      "op": "memory",
+      "key": "collect",
+      "kind": "plan",
+      "title": "خطة جمع البيانات",
+      "content": "استبيان ورقي في ثلاثة أحياء، وتساعدني هند في التوزيع.",
+      "valid_from": "2026-07-01",
+      "epistemic": "plan"
+     },
+     {
+      "at": "2026-07-01T09:00:00Z",
+      "op": "memory",
+      "key": "hind",
+      "kind": "person",
+      "title": "هند العتيبي",
+      "content": "زميلة في القسم.",
+      "valid_from": "2026-07-01"
+     },
+     {
+      "at": "2026-07-01T09:30:00Z",
+      "op": "link",
+      "key": "collect-thesis",
+      "from": "collect",
+      "to": "thesis",
+      "relation": "part_of",
+      "reason": "الخطة تخدم الرسالة.",
+      "valid_from": "2026-07-01"
+     },
+     {
+      "at": "2026-07-01T09:30:00Z",
+      "op": "link",
+      "key": "collect-scope",
+      "from": "collect",
+      "to": "scope",
+      "relation": "depends_on",
+      "reason": "جمع البيانات يعتمد على النطاق.",
+      "valid_from": "2026-07-01"
+     },
+     {
+      "at": "2026-07-02T09:00:00Z",
+      "op": "memory",
+      "key": "fahad",
+      "kind": "person",
+      "title": "فهد",
+      "content": "جار قديم.",
+      "valid_from": "2026-07-02"
+     },
+     {
+      "at": "2026-08-01T09:00:00Z",
+      "op": "memory",
+      "key": "open-data",
+      "kind": "belief",
+      "title": "المشرف يقبل البيانات المفتوحة",
+      "content": "أظن أن المشرف سيقبل الاعتماد على بيانات البلدية المفتوحة.",
+      "valid_from": "2026-08-01",
+      "epistemic": "assumption"
+     },
+     {
+      "at": "2026-08-01T09:30:00Z",
+      "op": "link",
+      "key": "thesis-open-data",
+      "from": "thesis",
+      "to": "open-data",
+      "relation": "depends_on",
+      "reason": "التحليل يعتمد على هذه البيانات.",
+      "valid_from": "2026-08-01"
+     },
+     {
+      "at": "2026-09-10T09:00:00Z",
+      "op": "memory",
+      "key": "ch3",
+      "kind": "goal",
+      "title": "تسليم الفصل الثالث",
+      "content": "تسليم الفصل الثالث للمشرف قبل 15 نوفمبر 2026.",
+      "valid_from": "2026-09-10"
+     },
+     {
+      "at": "2026-09-10T09:30:00Z",
+      "op": "link",
+      "key": "thesis-ch3",
+      "from": "thesis",
+      "to": "ch3",
+      "relation": "advances_goal",
+      "reason": "الفصل جزء من الرسالة.",
+      "valid_from": "2026-09-10"
+     },
+     {
+      "at": "2026-10-01T09:00:00Z",
+      "op": "memory",
+      "key": "grant",
+      "kind": "decision",
+      "title": "منحة البحث أم التدريب الصيفي؟",
+      "content": "وصلني خياران للصيف ولم أقرر بعد.",
+      "valid_from": "2026-10-01",
+      "epistemic": "question"
+     },
+     {
+      "at": "2026-10-01T09:30:00Z",
+      "op": "link",
+      "key": "grant-thesis",
+      "from": "grant",
+      "to": "thesis",
+      "relation": "relates_to",
+      "reason": "الخيار يؤثر في وقت الرسالة.",
+      "valid_from": "2026-10-01"
+     },
+     {
+      "at": "2026-10-02T09:00:00Z",
+      "op": "memory",
+      "key": "invoice",
+      "kind": "document",
+      "title": "فاتورة الاستبيان",
+      "content": "فاتورة طباعة بتاريخ 1 أكتوبر 2026.",
+      "valid_from": "2026-10-02"
+     },
+     {
+      "at": "2026-10-05T09:00:00Z",
+      "op": "memory",
+      "key": "lab",
+      "kind": "fact",
+      "title": "عضوية مختبر النقل",
+      "content": "عضو في فريق مختبر النقل حتى نهاية الرسالة.",
+      "valid_from": "2026-10-05",
+      "origin": "inbox"
+     },
+     {
+      "at": "2026-10-05T09:30:00Z",
+      "op": "link",
+      "key": "lab-thesis",
+      "from": "lab",
+      "to": "thesis",
+      "relation": "part_of",
+      "reason": "العضوية تتيح بيانات الرسالة.",
+      "valid_from": "2026-10-05"
+     },
+     {
+      "at": "2026-10-20T09:00:00Z",
+      "op": "change",
+      "memory": "scope",
+      "type": "update",
+      "title": "نطاق الرسالة",
+      "content": "الرسالة عن التنقل بالدراجات والمشي في مدينتين.",
+      "valid_from": "2026-10-20",
+      "reason": "وسّعت النطاق بعد لقاء المشرف."
+     },
+     {
+      "at": "2026-10-20T09:00:00Z",
+      "op": "change",
+      "memory": "thesis",
+      "type": "update",
+      "title": "رسالة الماجستير",
+      "content": "تحليل سلوك التنقل بالدراجات والمشي، قيد التنفيذ.",
+      "valid_from": "2026-10-20",
+      "reason": "اتسع النطاق."
+     },
+     {
+      "at": "2026-11-01T09:00:00Z",
+      "op": "memory",
+      "key": "spanish",
+      "kind": "goal",
+      "title": "تعلّم الإسبانية",
+      "content": "أن أصل إلى مستوى المحادثة في الإسبانية.",
+      "valid_from": "2026-11-01"
+     },
+     {
+      "at": "2026-11-05T09:00:00Z",
+      "op": "memory",
+      "key": "apply",
+      "kind": "goal",
+      "title": "التقديم على مؤتمر التخطيط",
+      "content": "التقديم على مؤتمر التخطيط قبل 1 مارس 2027.",
+      "valid_from": "2026-11-05"
+     },
+     {
+      "at": "2026-11-05T09:30:00Z",
+      "op": "link",
+      "key": "thesis-apply",
+      "from": "thesis",
+      "to": "apply",
+      "relation": "advances_goal",
+      "reason": "الورقة من الرسالة.",
+      "valid_from": "2026-11-05"
+     },
+     {
+      "at": "2026-11-20T09:00:00Z",
+      "op": "memory",
+      "key": "pref",
+      "kind": "preference",
+      "title": "وقت العمل",
+      "content": "أفضّل العمل صباحًا.",
+      "valid_from": "2026-11-20"
+     }
+    ]
+   },
+   "demands": [
+    {
+     "at": "2026-12-10T12:00:00Z",
+     "source": "assistant",
+     "text": "كم تكلفة جمع البيانات في الأحياء الثلاثة؟",
+     "cites": [
+      "collect"
+     ]
+    },
+    {
+     "at": "2026-12-12T12:00:00Z",
+     "source": "assistant",
+     "text": "كم ستكلف خطة جمع البيانات؟",
+     "cites": [
+      "collect"
+     ]
+    },
+    {
+     "at": "2026-12-11T12:00:00Z",
+     "source": "assistant",
+     "text": "ما رأيي في القهوة المختصة؟",
+     "cites": []
+    }
+   ],
+   "gold": {
+    "high": [
+     {
+      "key": "ch3",
+      "types": [
+       "deadline_passed"
+      ]
+     },
+     {
+      "key": "grant",
+      "types": [
+       "open_decision"
+      ]
+     },
+     {
+      "key": "open-data",
+      "types": [
+       "uncertain"
+      ]
+     },
+     {
+      "key": "collect",
+      "types": [
+       "asked",
+       "upstream_changed",
+       "stale"
+      ]
+     },
+     {
+      "key": "lab",
+      "types": [
+       "no_basis"
+      ]
+     },
+     {
+      "key": "ra",
+      "types": [
+       "ended"
+      ]
+     }
+    ],
+    "medium": [
+     {
+      "key": "spanish",
+      "types": [
+       "unserved_goal"
+      ]
+     },
+     {
+      "key": "hind",
+      "types": [
+       "missing_link"
+      ]
+     }
+    ],
+    "never": [
+     "city",
+     "allergy",
+     "maps",
+     "conf",
+     "fahad",
+     "pref",
+     "invoice",
+     "apply",
+     "thesis"
+    ],
+    "neverDemands": [
+     "ما رأيي في القهوة المختصة؟"
+    ]
+   }
+  },
+  {
+   "key": "salem",
+   "heldOut": true,
+   "fixture": {
+    "now": "2026-12-21T00:00:00Z",
+    "ops": [
+     {
+      "at": "2025-02-01T09:00:00Z",
+      "op": "memory",
+      "key": "gradu",
+      "kind": "fact",
+      "title": "التخرج",
+      "content": "تخرجت في هندسة البرمجيات عام 2021.",
+      "valid_from": "2021-06-01"
+     },
+     {
+      "at": "2025-02-01T09:00:00Z",
+      "op": "memory",
+      "key": "job",
+      "kind": "fact",
+      "title": "وظيفتي",
+      "content": "مهندس برمجيات في شركة لوجستية.",
+      "valid_from": "2023-03-01"
+     },
+     {
+      "at": "2025-02-01T09:00:00Z",
+      "op": "memory",
+      "key": "go",
+      "kind": "skill",
+      "title": "Go",
+      "content": "أكتب خدمات خلفية بلغة Go.",
+      "valid_from": "2025-02-01"
+     },
+     {
+      "at": "2025-02-10T09:00:00Z",
+      "op": "memory",
+      "key": "chess",
+      "kind": "interest",
+      "title": "الشطرنج",
+      "content": "ألعب الشطرنج أونلاين.",
+      "valid_from": "2025-02-10"
+     },
+     {
+      "at": "2025-06-01T09:00:00Z",
+      "op": "memory",
+      "key": "lead",
+      "kind": "goal",
+      "title": "قيادة فريق",
+      "content": "أن أقود فريقًا تقنيًا صغيرًا.",
+      "valid_from": "2025-06-01"
+     },
+     {
+      "at": "2026-02-01T09:00:00Z",
+      "op": "memory",
+      "key": "billing",
+      "kind": "project",
+      "title": "نظام الفوترة",
+      "content": "إعادة بناء نظام الفوترة، قيد التنفيذ.",
+      "valid_from": "2026-02-01"
+     },
+     {
+      "at": "2026-02-02T09:00:00Z",
+      "op": "memory",
+      "key": "mig",
+      "kind": "decision",
+      "title": "ترحيل قاعدة البيانات",
+      "content": "ننتقل إلى Postgres على مراحل.",
+      "valid_from": "2026-02-02",
+      "epistemic": "decision"
+     },
+     {
+      "at": "2026-02-02T09:30:00Z",
+      "op": "link",
+      "key": "billing-mig",
+      "from": "billing",
+      "to": "mig",
+      "relation": "decided_by",
+      "reason": "الترحيل جزء من المشروع.",
+      "valid_from": "2026-02-02"
+     },
+     {
+      "at": "2026-04-01T09:00:00Z",
+      "op": "memory",
+      "key": "course",
+      "kind": "goal",
+      "title": "شهادة الحوسبة السحابية",
+      "content": "اجتياز اختبار الشهادة في 2026-10-10.",
+      "valid_from": "2026-04-01"
+     },
+     {
+      "at": "2026-04-01T09:30:00Z",
+      "op": "link",
+      "key": "billing-go",
+      "from": "billing",
+      "to": "go",
+      "relation": "requires_skill",
+      "reason": "الخدمات مكتوبة بـ Go.",
+      "valid_from": "2026-04-01"
+     },
+     {
+      "at": "2026-05-01T09:00:00Z",
+      "op": "memory",
+      "key": "badr",
+      "kind": "person",
+      "title": "بدر الحربي",
+      "content": "مسؤول الأمن في الشركة.",
+      "valid_from": "2026-05-01"
+     },
+     {
+      "at": "2026-05-03T09:00:00Z",
+      "op": "memory",
+      "key": "audit",
+      "kind": "fact",
+      "title": "مراجعة أمنية مطلوبة",
+      "content": "يشترط بدر الحربي مراجعة أمنية قبل الإطلاق.",
+      "valid_from": "2026-05-03"
+     },
+     {
+      "at": "2026-06-02T09:30:00Z",
+      "op": "link",
+      "key": "billing-lead",
+      "from": "billing",
+      "to": "lead",
+      "relation": "advances_goal",
+      "reason": "قيادة المشروع خطوة نحو الهدف.",
+      "valid_from": "2026-06-02"
+     },
+     {
+      "at": "2026-06-10T09:00:00Z",
+      "op": "memory",
+      "key": "blog",
+      "kind": "project",
+      "title": "مدونة تقنية",
+      "content": "مدونة شخصية، متوقفة منذ يونيو.",
+      "valid_from": "2026-06-10"
+     },
+     {
+      "at": "2026-07-07T09:00:00Z",
+      "op": "memory",
+      "key": "blood",
+      "kind": "fact",
+      "title": "ضغط الدم",
+      "content": "قياس ضغط الدم مرتفع قليلًا.",
+      "valid_from": "2026-07-07"
+     },
+     {
+      "at": "2026-08-15T09:00:00Z",
+      "op": "memory",
+      "key": "budget",
+      "kind": "belief",
+      "title": "الميزانية تكفي",
+      "content": "أعتقد أن ميزانية الفوترة تكفي حتى نهاية السنة.",
+      "valid_from": "2026-08-15",
+      "epistemic": "belief"
+     },
+     {
+      "at": "2026-08-15T09:30:00Z",
+      "op": "link",
+      "key": "billing-budget",
+      "from": "billing",
+      "to": "budget",
+      "relation": "depends_on",
+      "reason": "التسليم يعتمد على الميزانية.",
+      "valid_from": "2026-08-15"
+     },
+     {
+      "at": "2026-09-01T09:00:00Z",
+      "op": "memory",
+      "key": "vendor",
+      "kind": "decision",
+      "title": "اختيار مزود الدفع",
+      "content": "بين مزودين، والقرار لم يُحسم.",
+      "valid_from": "2026-09-01",
+      "epistemic": "question"
+     },
+     {
+      "at": "2026-09-01T09:30:00Z",
+      "op": "link",
+      "key": "vendor-billing",
+      "from": "vendor",
+      "to": "billing",
+      "relation": "part_of",
+      "reason": "الدفع جزء من الفوترة.",
+      "valid_from": "2026-09-01"
+     },
+     {
+      "at": "2026-12-10T09:00:00Z",
+      "op": "memory",
+      "key": "race",
+      "kind": "goal",
+      "title": "سباق 10 كم",
+      "content": "المشاركة في سباق في 5 فبراير 2027.",
+      "valid_from": "2026-12-10"
+     },
+     {
+      "at": "2026-12-12T09:00:00Z",
+      "op": "memory",
+      "key": "fresh",
+      "kind": "belief",
+      "title": "الفريق يحتاج مهندسًا إضافيًا",
+      "content": "أظن أننا نحتاج مهندسًا إضافيًا.",
+      "valid_from": "2026-12-12",
+      "epistemic": "belief"
+     },
+     {
+      "at": "2026-12-12T09:30:00Z",
+      "op": "link",
+      "key": "fresh-billing",
+      "from": "fresh",
+      "to": "billing",
+      "relation": "relates_to",
+      "reason": "النقص يؤثر في المشروع.",
+      "valid_from": "2026-12-12"
+     }
+    ]
+   },
+   "demands": [
+    {
+     "at": "2026-12-01T12:00:00Z",
+     "source": "assistant",
+     "text": "متى الموعد النهائي لإطلاق نظام الفوترة؟",
+     "cites": [
+      "billing"
+     ]
+    },
+    {
+     "at": "2026-12-02T12:00:00Z",
+     "source": "assistant",
+     "text": "ما أفضل فيلم شاهدته؟",
+     "cites": []
+    }
+   ],
+   "gold": {
+    "high": [
+     {
+      "key": "course",
+      "types": [
+       "deadline_passed"
+      ]
+     },
+     {
+      "key": "vendor",
+      "types": [
+       "open_decision"
+      ]
+     },
+     {
+      "key": "billing",
+      "types": [
+       "stale",
+       "asked"
+      ]
+     },
+     {
+      "key": "budget",
+      "types": [
+       "uncertain"
+      ]
+     },
+     {
+      "key": "lead",
+      "types": [
+       "stale"
+      ]
+     }
+    ],
+    "medium": [
+     {
+      "key": "job",
+      "types": [
+       "stale"
+      ]
+     },
+     {
+      "key": "go",
+      "types": [
+       "stale"
+      ]
+     },
+     {
+      "key": "audit",
+      "types": [
+       "missing_link"
+      ]
+     },
+     {
+      "key": "race",
+      "types": [
+       "unserved_goal"
+      ]
+     }
+    ],
+    "never": [
+     "gradu",
+     "chess",
+     "blog",
+     "fresh",
+     "blood"
+    ],
+    "neverDemands": [
+     "ما أفضل فيلم شاهدته؟"
+    ]
+   }
+  }
+ ]
+}

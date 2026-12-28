@@ -1,0 +1,103 @@
+/*
+ * Outside access: consent page and the settings rows. Reuses the streams' lists, sheet and choices.
+ */
+.settings-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+.settings-wide > .st-desk,
+.settings-wide > .fold,
+.settings-wide > .ext-tools {
+  inline-size: 100%;
+}
+.st-map[data-plain] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ext-consent {
+  display: grid;
+  grid-template-columns: minmax(0, var(--reading-max));
+  justify-content: center;
+  justify-items: start;
+  align-content: start;
+  gap: var(--s-5);
+}
+.ext-consent h1 {
+  overflow-wrap: anywhere;
+}
+.ext-facts {
+  inline-size: 100%;
+  padding-block: var(--s-4);
+  border-block: var(--hairline);
+  overflow-wrap: anywhere;
+}
+.ext-form {
+  display: grid;
+  gap: var(--s-4);
+}
+.ext-apps {
+  display: grid;
+  list-style: none;
+  padding: 0;
+}
+.ext-apps > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--s-2);
+  padding-block: var(--s-4);
+  border-block-end: 1px solid var(--line-soft);
+}
+.ext-apps .fold {
+  inline-size: 100%;
+}
+.ext-address {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.ext-read {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-4);
+}
+.ext-read a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+}
+.ext-save {
+  position: sticky;
+  inset-block-end: 0;
+  padding-block: var(--s-3);
+  background: inherit;
+}
+@media (max-width: 860px) {
+  /* The stream's line belongs to the drawing. */
+  .st-map[data-plain] .st-row {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+.ext-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--s-3);
+}
+.ext-tools > .st-list,
+.ext-tools > .fold,
+.st-sheet .fold {
+  inline-size: 100%;
+}
+.ext-steps {
+  display: grid;
+  gap: var(--s-5);
+  padding-inline-start: var(--s-5);
+}
+.ext-steps > li > * + * {
+  margin-block-start: var(--s-2);
+}
+.ext-address {
+  display: block;
+}
+.ext-habits {
+  white-space: pre-line;
+}

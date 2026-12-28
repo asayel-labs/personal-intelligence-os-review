@@ -1,0 +1,145 @@
+/*
+ * Design tokens — the only place raw color values live.
+ * A small palette, and a semantic layer that maps it to product roles.
+ * Contrast of every text pair verified ≥ 4.5:1.
+ */
+:root {
+  /* ── Palette ───────────────────────── */
+  --ink-0: #05070a;
+  --ink-1: #06080c;
+  --ink-2: #0d1117;
+  --ink-text: #0b0d12;
+  --paper-0: #f2eee6;
+  --paper-1: #e4dfd4;
+  --white: #ffffff;
+  --navy: #1e2b4d;
+  --signal: #8fb4ff;
+  --signal-strong: #4f8cff;
+  --signal-deep: #2b3a8c;
+  --brass: #bfa15a;
+  --brass-line: #ab9e7e;
+  --brass-deep: #7a6127;
+  --brass-light: #d9c08a;
+  --violet: #c4b5fd; /* portfolio art family — used only for "inference" */
+  --rose: #e8a09a; /* product extension: conflict on dark */
+  --rose-deep: #9a3b32; /* product extension: conflict on paper */
+
+  /* ── Semantic: dark canvas (default) ─────────────────────── */
+  --bg: var(--ink-0);
+  --bg-raised: var(--ink-2);
+  --bg-glass: rgb(5 7 10 / 0.72);
+  --text: var(--white);
+  --text-2: rgb(255 255 255 / 0.72);
+  --text-3: rgb(255 255 255 / 0.56); /* minimum for text: ≥ .5 keeps AA */
+  --line: rgb(255 255 255 / 0.1);
+  --line-soft: rgb(255 255 255 / 0.06);
+  --line-strong: rgb(255 255 255 / 0.18);
+  --accent: var(--signal);
+  --index: var(--brass);
+  --underline: var(--brass-line);
+  --focus: var(--signal);
+  --selection: var(--signal-deep);
+
+  /* ── Semantic: paper (reading surfaces) ──────────────────── */
+  --paper-bg: var(--paper-0);
+  --paper-text: var(--ink-text);
+  --paper-text-2: rgb(11 13 18 / 0.7);
+  --paper-label: var(--navy);
+  --paper-index: var(--brass-deep);
+  --paper-line: rgb(11 13 18 / 0.12);
+
+  /* ── Evidence states — never color alone ─ */
+  --ev-fact: var(--signal);
+  --ev-inference: var(--violet);
+  --ev-assumption: var(--brass);
+  --ev-conflict: var(--rose);
+  --ev-outdated: rgb(255 255 255 / 0.56);
+  --ev-missing: rgb(255 255 255 / 0.56);
+  --ev-uncertain: var(--brass-light);
+  --ev-estimate: var(--brass); /* an estimate rests on stated assumptions */
+  --ev-recommendation: var(--signal-strong);
+
+  /* ── Typography ──────────────────────────────────────────── */
+  /* Arabic faces as fallbacks: user content in the English UI is often Arabic. Both are already
+     loaded by next/font on every page, and the browser only uses them for glyphs the Latin face lacks. */
+  --font-display: var(--font-instrument), var(--font-naskh), Georgia, serif;
+  --font-body: var(--font-archivo), var(--font-plex-ar), system-ui, sans-serif;
+  --font-label: var(--font-plex-mono), var(--font-plex-ar), ui-monospace, monospace;
+  --font-text: var(--font-naskh), Georgia, serif;
+  --lsk: 1; /* letter-spacing multiplier (0 for Arabic) */
+  --tt: uppercase; /* label transform (none for Arabic) */
+  --it: italic; /* display emphasis (normal for Arabic) */
+  --label-boost: 0px; /* Arabic labels +2px */
+  --lh-body: 1.6;
+  --lh-display: 1.08;
+
+  --text-label: calc(11px + var(--label-boost));
+  --text-sm: 13.5px;
+  --text-base: clamp(15px, 0.35vw + 13.8px, 16.5px);
+  --text-lg: clamp(17px, 0.5vw + 15px, 19px);
+  --display-sm: clamp(22px, 1.6vw + 15px, 30px);
+  --display-md: clamp(28px, 2.4vw + 17px, 44px);
+  --display-lg: clamp(34px, 3.4vw + 18px, 60px);
+  --track-label: calc(0.22em * var(--lsk));
+  --track-wide: calc(0.3em * var(--lsk));
+
+  /* ── Space (4px base) & layout ───────────────────────────── */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --gutter: clamp(20px, 3vw, 44px);
+  --content-max: 1200px;
+  --reading-max: 68ch;
+  --nav-h: 76px;
+  --tap: 44px;
+
+  /* ── Borders & radius (portfolio: hairlines, few rounded shapes) ─ */
+  --hairline: 1px solid var(--line);
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+
+  /* ── Elevation ───────────────────────────────────────────── */
+  --shadow-float: 0 18px 50px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --shadow-paper: 0 30px 70px rgb(11 13 18 / 0.28);
+  --glow: 0 0 24px rgb(79 140 255 / 0.15);
+
+  /* ── Motion (portfolio curves) ───────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 0.6, 0.2, 1);
+  --ease-inout: cubic-bezier(0.45, 0.05, 0.35, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --dur-1: 0.3s;
+  --dur-2: 0.45s;
+  --dur-3: 0.55s;
+  --dur-4: 0.9s;
+}
+
+/* Arabic typography principles: no tracking, no uppercase,
+   no italics, labels +2px, taller line-height. */
+html[lang="ar"] {
+  --font-display: var(--font-naskh), var(--font-instrument), serif;
+  --font-body: var(--font-plex-ar), var(--font-archivo), system-ui, sans-serif;
+  --font-label: var(--font-plex-ar), var(--font-plex-mono), ui-monospace, monospace;
+  --font-text: var(--font-naskh), serif;
+  --lsk: 0;
+  --tt: none;
+  --it: normal;
+  --label-boost: 2px;
+  --lh-body: 1.8;
+  --lh-display: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0.01ms;
+    --dur-2: 0.01ms;
+    --dur-3: 0.01ms;
+    --dur-4: 0.01ms;
+  }
+}

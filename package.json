@@ -1,0 +1,47 @@
+{
+  "name": "personal-intelligence-os",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "db:test": "bash scripts/db-test.sh",
+    "test": "node --conditions=react-server --test \"tests/unit/**/*.test.ts\"",
+    "test:remote": "node --env-file=.env.local --test \"tests/remote/*.test.mjs\"",
+    "test:e2e": "node tests/e2e/auth-smoke.cjs && node tests/e2e/brain-smoke.cjs && node tests/e2e/inbox-smoke.cjs && node tests/e2e/evolution-smoke.cjs && node tests/e2e/ai-smoke.cjs && NODE_USE_ENV_PROXY=1 node tests/e2e/council-smoke.cjs && node tests/e2e/dream-smoke.cjs",
+    "start:sandbox": "NODE_USE_ENV_PROXY=1 next start -p 3100",
+    "demo:build": "node scripts/demo/build-seed.mjs && node scripts/demo/check-fixture.mjs",
+    "demo:check": "node scripts/demo/build-seed.mjs --check && node scripts/demo/check-fixture.mjs",
+    "test:live": "NODE_USE_ENV_PROXY=1 node --env-file=.env.local --test \"tests/live/*.test.ts\"",
+    "eval": "node --env-file=.env.local eval/run.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "@react-three/fiber": "9.8.2",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "0.0.1",
+    "three": "0.187.0",
+    "unpdf": "2.2.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

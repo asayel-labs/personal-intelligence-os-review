@@ -1,0 +1,729 @@
+/* ── Dream Mode (roadmap 3.2) ──────────────────────────────────────────────────
+   A calm night sequence on the ink canvas: six numbered steps with brass indices and
+   hairlines, findings as quiet lists, and the digest on a paper reading surface.
+   Tokens only; logical properties; Arabic-safe labels (.label zeroes tracking/uppercase
+   for Arabic); ≥ 44px targets; visible focus; motion only when not reduced. */
+
+.dream {
+  gap: var(--s-7);
+}
+
+.dr-index {
+  display: grid;
+  gap: var(--s-8);
+}
+.dr-intro {
+  display: grid;
+  gap: var(--s-6);
+}
+
+/* Steps of the protocol (index page) */
+.dr-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.dr-steps li {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding-inline: var(--s-4);
+  border-inline-start: var(--hairline);
+}
+.dr-steps li:first-child {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+}
+.dr-step-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+.dr-step-text {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+
+.dr-start {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+  max-inline-size: var(--reading-max);
+}
+.dream-start {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+}
+.dream-start .field-error {
+  margin: 0;
+}
+.dr-notice {
+  margin: 0;
+  max-inline-size: var(--reading-max);
+  padding-inline-start: var(--s-3);
+  border-inline-start: 2px solid var(--brass-line);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+/* Earlier runs */
+.dr-recent {
+  display: grid;
+  gap: var(--s-4);
+}
+.dr-runs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.dr-run-link {
+  display: grid;
+  grid-template-columns: minmax(10rem, auto) minmax(7rem, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--s-2) var(--s-5);
+  min-block-size: var(--tap);
+  padding-block: var(--s-3);
+  border-block-end: var(--hairline);
+  color: var(--text);
+  text-decoration: none;
+  transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+}
+.dr-run-link:hover {
+  border-block-end-color: var(--underline);
+}
+.dr-run-date {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+.dr-run-counts {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+.dream .label[data-status="running"] {
+  color: var(--accent);
+}
+.dream .label[data-status="aborted"],
+.dream .label[data-status="failed"] {
+  color: var(--ev-conflict);
+}
+
+/* Focus: one visible ring for every interactive element of the screen */
+.dr-run-link:focus-visible,
+.dr-back:focus-visible,
+.dr-mem:focus-visible,
+.dr-inline-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ── One run ───────────────────────────────────────────────── */
+.dr-run-head {
+  display: grid;
+  gap: var(--s-3);
+}
+.dr-run-head h2 {
+  margin: 0;
+}
+.dr-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--tap);
+}
+html[dir="ltr"] .dr-back .icon {
+  transform: scaleX(-1);
+}
+
+/* Runner: progress along a hairline, bounds, live status */
+.dr-runner {
+  display: grid;
+  gap: var(--s-4);
+  padding-block: var(--s-5);
+  border-block: var(--hairline);
+}
+.dr-progress {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.dr-progress li {
+  display: grid;
+  gap: var(--s-1);
+  padding-inline: var(--s-3);
+  padding-block-start: var(--s-3);
+  border-block-start: 2px solid var(--line);
+  transition: border-color var(--dur-3) var(--ease-out);
+}
+.dr-progress li[data-state="done"] {
+  border-block-start-color: var(--brass-line);
+}
+.dr-progress li[data-state="skipped"] {
+  border-block-start-style: dotted;
+  border-block-start-color: var(--line-strong);
+}
+.dr-progress li[data-state="failed"] {
+  border-block-start-style: dashed;
+  border-block-start-color: var(--ev-conflict);
+}
+.dr-progress li[data-state="active"],
+.dr-progress li[data-state="running"] {
+  border-block-start-color: var(--accent);
+}
+.dr-progress li[data-state="pending"] .dr-progress-name {
+  color: var(--text-3);
+}
+.dr-progress-name {
+  font-size: var(--text-sm);
+}
+.dr-progress-state {
+  color: var(--text-3);
+}
+.dr-progress li[data-state="running"] .dr-progress-state {
+  color: var(--accent);
+  animation: dr-breathe 2.4s var(--ease-inout) infinite alternate;
+}
+@keyframes dr-breathe {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.dr-runner-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.dr-budget {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+.dr-live {
+  margin: 0;
+  min-block-size: 1.5em;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.dr-review-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+.dr-review-cta p {
+  margin: 0;
+  color: var(--text-2);
+}
+.dr-inline-link {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* Findings: six numbered sections, one column of reading width */
+.dr-findings {
+  display: grid;
+  gap: 0;
+}
+.dr-finding {
+  display: grid;
+  gap: var(--s-3);
+  max-inline-size: calc(var(--reading-max) + var(--s-9));
+}
+.dr-finding.paper {
+  max-inline-size: none;
+  padding: var(--s-6);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-paper);
+}
+.dr-finding[data-state="pending"] {
+  opacity: 0.72;
+}
+.dr-counts {
+  margin: 0;
+  margin-inline-start: var(--s-3);
+  color: var(--text-3);
+}
+.dr-finding[open] {
+  padding-block-end: var(--s-5);
+}
+.dr-finding > summary .index {
+  color: var(--brass);
+}
+.dr-note {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+.dr-note[data-tone="error"] {
+  color: var(--ev-conflict);
+}
+.dr-muted {
+  margin: 0;
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+.dr-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.dr-list > li {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-3);
+  border-block-end: var(--hairline);
+}
+.dr-list > li[data-status="rejected"],
+.dr-list > li[data-status="redacted"] {
+  opacity: 0.62;
+}
+.dr-list-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-5);
+}
+.dr-list-inline > li {
+  border-block-end: 0;
+  padding-block: 0;
+}
+.dr-pair {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+}
+.dr-mem {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: text-decoration-color var(--dur-2) var(--ease-out);
+}
+.dr-mem:hover {
+  text-decoration-color: var(--underline);
+}
+.dr-gone {
+  color: var(--text-3);
+  text-decoration: none;
+}
+.dr-rel {
+  color: var(--index);
+}
+.dr-reason {
+  margin: 0;
+  max-inline-size: var(--reading-max);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.dr-item-status {
+  margin: 0;
+}
+.dr-origin {
+  color: var(--index);
+}
+[data-origin="serendipity"] .dr-origin::before {
+  content: "◇ ";
+}
+.dr-gap {
+  display: grid;
+  gap: var(--s-1);
+}
+.dr-gap h3 {
+  margin: 0;
+}
+
+/* Review screen: merge proposals (BatchReview) */
+.ibx-merge {
+  margin: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.ibx-merge > div {
+  display: grid;
+  grid-template-columns: minmax(6rem, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--s-3);
+}
+.ibx-merge dd {
+  margin: 0;
+}
+.ibx-serendipity::before {
+  content: "◇ ";
+}
+
+@media (max-width: 960px) {
+  .dr-steps,
+  .dr-progress {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--s-5);
+  }
+  .dr-steps li:nth-child(4) {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+}
+@media (max-width: 640px) {
+  .dr-steps,
+  .dr-progress {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dr-steps li {
+    border-inline-start: 0;
+    padding-inline: 0;
+  }
+  .dr-run-link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dr-finding.paper {
+    padding: var(--s-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-progress li,
+  .dr-run-link,
+  .dr-mem {
+    transition: none;
+  }
+  .dr-progress li[data-state="running"] .dr-progress-state {
+    animation: none;
+  }
+}
+
+/* ── The night weave ──────────────────────────────────
+   The run's findings as threads on one ring. Tone carries meaning, never decoration:
+   brass dashed = proposed and waiting for the person; signal solid = approved; rose = conflict.
+   While a step is in flight the stage breathes; new threads draw in once. Reduced motion: still. */
+.dr-stage {
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse at 50% 50%, var(--ink-2), var(--ink-0) 70%);
+}
+.dr-scene {
+  margin: 0;
+  display: grid;
+  gap: var(--s-2);
+  padding-block-end: var(--s-3);
+}
+.dr-scene svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 380px;
+}
+.dr-orbit {
+  fill: none;
+  stroke: color-mix(in srgb, var(--paper-0) 16%, transparent);
+  stroke-width: 1;
+}
+.dr-orbit-far {
+  stroke: color-mix(in srgb, var(--signal) 14%, transparent);
+  stroke-dasharray: 1 7;
+}
+.dr-orbit-near {
+  stroke: color-mix(in srgb, var(--brass) 14%, transparent);
+}
+.dr-thread,
+.dr-orbit,
+.dr-point,
+.dr-glow {
+  vector-effect: non-scaling-stroke; /* hairlines stay hairlines when the scene shrinks on a phone */
+}
+
+/* The night's air: a moonlit pool, two mists that drift very slowly, nothing else. */
+.dr-pool-in {
+  stop-color: var(--navy);
+  stop-opacity: 0.5;
+}
+.dr-pool-mid {
+  stop-color: var(--ink-2);
+  stop-opacity: 0.35;
+}
+.dr-pool-out {
+  stop-color: var(--ink-0);
+  stop-opacity: 0;
+}
+.dr-mist-in {
+  stop-color: var(--white);
+  stop-opacity: 1;
+}
+.dr-mist-out {
+  stop-color: var(--white);
+  stop-opacity: 0;
+}
+.dr-mist[data-tone="brass"] {
+  opacity: 0.05;
+}
+.dr-mist[data-tone="signal"] {
+  opacity: 0.04;
+}
+.dr-drift {
+  animation: dr-drift 22s var(--ease-inout) infinite alternate;
+}
+.dr-drift[data-d="b"] {
+  animation-duration: 28s;
+  animation-delay: -9s;
+}
+.dr-drift[data-d="c"] {
+  animation-duration: 34s;
+  animation-delay: -17s;
+}
+@keyframes dr-drift {
+  from {
+    transform: translate(-6px, 3px);
+  }
+  to {
+    transform: translate(6px, -3px);
+  }
+}
+
+/* Threads. Tone carries meaning: a proposal keeps a slow forward flow (still forming, waiting for
+   the person); an approved thread is settled and glows; a conflict is a thin rose line. */
+.dr-thread {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  animation: dr-draw var(--dur-4) var(--ease-out) both;
+}
+.dr-thread[data-tone="proposed"] {
+  stroke: var(--brass);
+  stroke-dasharray: 7 6;
+  animation:
+    dr-draw var(--dur-4) var(--ease-out) both,
+    dr-forming 3.2s linear infinite;
+}
+.dr-thread[data-tone="approved"] {
+  stroke: var(--signal);
+  stroke-width: 2;
+}
+.dr-thread[data-tone="conflict"] {
+  stroke: var(--rose);
+  stroke-width: 1.2;
+  opacity: 0.85;
+}
+.dr-thread[data-merge="1"] {
+  stroke-width: 3;
+}
+.dr-thread:hover {
+  stroke-width: 3;
+}
+@keyframes dr-forming {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+.dr-glow {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: dr-glow 2.4s var(--ease-out) 0.4s both;
+}
+.dr-glow[data-tone="approved"] {
+  stroke: color-mix(in srgb, var(--signal) 22%, transparent);
+}
+.dr-glow[data-tone="proposed"] {
+  stroke: color-mix(in srgb, var(--brass) 12%, transparent);
+}
+@keyframes dr-glow {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dr-draw {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Memories as small sheets of paper, each with a soft shadow, floating a little out of step. */
+.dr-point {
+  fill: var(--paper-0);
+  stroke: color-mix(in srgb, var(--ink-0) 60%, transparent);
+  stroke-width: 1;
+}
+.dr-point[data-mark] {
+  fill: color-mix(in srgb, var(--ink-0) 50%, transparent);
+  stroke: var(--text-3);
+  stroke-width: 1.4;
+}
+.dr-point[data-mark="gap"] {
+  stroke-dasharray: 2 3;
+}
+.dr-sheet-shadow {
+  fill: var(--ink-0);
+  opacity: 0.55;
+}
+.dr-float {
+  animation: dr-float 9s var(--ease-inout) infinite alternate;
+  animation-delay: calc(var(--i, 0) * -1.3s);
+}
+@keyframes dr-float {
+  from {
+    transform: translateY(2.5px);
+  }
+  to {
+    transform: translateY(-3.5px);
+  }
+}
+.dr-sheet-body {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dr-stage[data-busy="1"] .dr-threads,
+.dr-stage[data-busy="1"] .dr-orbit {
+  animation: dr-breathe 2.4s var(--ease-inout) infinite alternate;
+}
+.dr-scene-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2) var(--s-5);
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.dr-scene[data-empty="1"] .dr-scene-cap {
+  color: var(--text-3);
+}
+.dr-key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.dr-key::before {
+  content: "";
+  inline-size: 22px;
+  block-size: 0;
+  border-block-start: 2px solid var(--brass);
+}
+.dr-key[data-tone="proposed"]::before {
+  border-block-start-style: dashed;
+}
+.dr-key[data-tone="approved"]::before {
+  border-block-start-color: var(--signal);
+}
+.dr-key[data-tone="stale"]::before,
+.dr-key[data-tone="gap"]::before {
+  inline-size: 9px;
+  block-size: 9px;
+  border: 1.4px solid var(--text-3);
+  border-radius: 50%;
+}
+.dr-key[data-tone="gap"]::before {
+  border-style: dotted;
+}
+.dr-key[data-tone="conflict"]::before {
+  border-block-start-color: var(--rose);
+  border-block-start-width: 1px;
+}
+@media (max-width: 640px) {
+  /* The scene shrinks to the column; the sheets keep a readable size. */
+  .dr-sheet-body {
+    transform: scale(2.1);
+  }
+  .dr-sheet-shadow {
+    transform: scale(2);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-thread,
+  .dr-thread[data-tone="proposed"],
+  .dr-glow,
+  .dr-drift,
+  .dr-float,
+  .dr-stage[data-busy="1"] .dr-threads,
+  .dr-stage[data-busy="1"] .dr-orbit {
+    animation: none;
+  }
+  .dr-glow {
+    opacity: 1;
+  }
+}
+
+/* Entry: the latest dream's own weave, before anything else. */
+.dr-entry {
+  margin: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.dr-entry .dr-scene svg {
+  max-block-size: 44svh;
+}
+.dr-entry-link {
+  display: block;
+  border-radius: var(--radius-md);
+}
+.dr-entry-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.dr-entry-cap {
+  color: var(--text-3);
+}
+
+/* What the dream found: counts first, the review button right after. */
+.dr-summary {
+  display: grid;
+  gap: var(--s-3);
+}
+.dr-summary dl {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  border-block: var(--hairline);
+}
+.dr-summary dl > div {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-4) var(--s-3);
+  border-inline-start: var(--hairline);
+}
+.dr-summary dl > div:first-child {
+  border-inline-start: 0;
+}
+.dr-summary dt {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.dr-summary dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--display-sm);
+  line-height: 1;
+}
+.dr-summary [data-zero="1"] dd {
+  color: var(--text-3);
+}
+@media (max-width: 720px) {
+  .dr-summary dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dr-summary dl > div:nth-child(4) {
+    border-inline-start: 0;
+  }
+}

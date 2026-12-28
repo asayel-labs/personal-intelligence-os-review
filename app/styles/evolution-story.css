@@ -1,0 +1,314 @@
+/*
+ * «تحوّلاتي» — Personal Evolution story.
+ * Chapters as an editorial book on the ink canvas; before/after on cream sheets; brass numerals.
+ * Tokens only, logical properties, ≥44px targets, visible focus, reduced motion.
+ */
+.evs {
+  display: grid;
+  gap: var(--s-8);
+}
+.evs-narrative {
+  font-family: var(--font-text);
+  font-size: var(--text-lg);
+  line-height: 1.75;
+  max-width: var(--reading-max);
+  text-wrap: pretty;
+  margin-block: var(--s-3);
+}
+.evs-method {
+  color: var(--text-3);
+}
+
+/* ── Chapter index: one tick per transition, not a chart ───── */
+.evs-index ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  list-style: none;
+  padding: 0;
+  border-block: var(--hairline);
+  padding-block: var(--s-3);
+}
+.evs-index-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  color: var(--text-2);
+  text-decoration: none;
+}
+.evs-index-link:hover,
+.evs-index-link:focus-visible {
+  color: var(--text);
+}
+.evs-index-range {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+}
+.evs-ticks {
+  display: inline-flex;
+  gap: 3px;
+}
+.evs-ticks i {
+  inline-size: 1px;
+  block-size: 14px;
+  background: var(--line-strong);
+  transition: transform var(--dur-1) var(--ease-out);
+}
+.evs-ticks i[data-phase="changed"] {
+  background: var(--index);
+  block-size: 18px;
+}
+.evs-index-link:hover .evs-ticks i,
+.evs-index-link:focus-visible .evs-ticks i {
+  transform: scaleY(1.25);
+}
+
+/* ── Chapters ───────────────────────────────────────────────── */
+.evs-chapters {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-8);
+}
+.evs-chapter {
+  scroll-margin-block-start: calc(var(--nav-h) + var(--s-4));
+  border-block-start: var(--hairline);
+  padding-block-start: var(--s-5);
+}
+.evs-ch-head {
+  display: grid;
+  gap: var(--s-2);
+  margin-block-end: var(--s-5);
+}
+.evs-ch-no {
+  font-family: var(--font-display);
+  font-size: var(--display-md);
+  line-height: 1;
+  color: var(--index);
+}
+.evs-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+}
+.evs-all > .evs-events {
+  padding-block-end: var(--s-5);
+}
+.evs-events {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-5);
+}
+
+/* Desktop: the chapter's heading holds its place beside its transitions (an editorial spread). */
+@media (min-width: 1024px) {
+  .evs-chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--s-7);
+    align-items: start;
+  }
+  .evs-ch-head {
+    position: sticky;
+    inset-block-start: calc(var(--nav-h) + var(--s-5));
+    margin-block-end: 0;
+  }
+}
+.evs-event {
+  display: grid;
+  gap: var(--s-2);
+  padding-inline-start: var(--s-4);
+  border-inline-start: 1px solid var(--line);
+}
+.evs-event[data-phase="changed"] {
+  border-inline-start-color: var(--index);
+}
+.evs-event[data-unsettled="1"] {
+  border-inline-start-style: dashed;
+  border-inline-start-color: var(--line-strong);
+}
+.evs-meta {
+  color: var(--text-3);
+}
+.evs-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+}
+.evs-title a {
+  color: var(--text);
+}
+.evs-text {
+  color: var(--text-2);
+  max-width: var(--reading-max);
+}
+.evs-ba {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--radius-sm);
+  max-width: var(--reading-max);
+}
+.evs-ba p + p {
+  border-block-start: var(--hairline);
+  padding-block-start: var(--s-2);
+}
+.evs-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.evs-evidence {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+.evs-unknown {
+  margin-block-start: var(--s-5);
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  max-width: var(--reading-max);
+}
+
+/* ── Owner corrections (folded; no modal) ───────────────────── */
+.evs-notes .evs-fix {
+  margin-inline-start: auto;
+}
+.evs-notes .evs-fix[open] {
+  flex-basis: 100%;
+  margin-inline-start: 0;
+}
+.evs-fix summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.evs-fix summary:hover,
+.evs-fix summary:focus-visible {
+  color: var(--text);
+}
+.evs-fix-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s-3);
+  margin-block: var(--s-2);
+}
+.evs-fix-form label,
+.evs-compare-form label {
+  display: grid;
+  gap: var(--s-1);
+}
+
+/* ── Trends, patterns, compare, record ──────────────────────── */
+.evs-more {
+  border-block-end: var(--hairline);
+}
+.evs-section {
+  scroll-margin-block-start: calc(var(--nav-h) + var(--s-4));
+}
+.evs-section > :not(summary) {
+  margin-block-end: var(--s-5);
+}
+.evs-trends,
+.evs-insights,
+.evs-record,
+.evs-cmp ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+  max-width: var(--reading-max);
+}
+.evs-basis-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-2);
+  font-size: var(--text-sm);
+  color: var(--text-3);
+}
+.evs-basis-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  min-inline-size: var(--tap);
+  justify-content: center;
+}
+.evs-compare-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s-4);
+}
+.evs-mode {
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+}
+.evs-mode legend {
+  margin-block-end: var(--s-1);
+}
+.evs-mode label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+}
+.evs-cmp {
+  display: grid;
+  gap: var(--s-5);
+}
+.evs-cmp-domain {
+  display: grid;
+  gap: var(--s-2);
+}
+.evs-status {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  color: var(--index);
+}
+.evs-cmp li[data-status="continued"] .evs-status {
+  color: var(--text-3);
+}
+.evs-state,
+.evs-cmp-ba {
+  color: var(--text-2);
+}
+.evs-cmp-ba {
+  display: block;
+  font-size: var(--text-sm);
+}
+
+.evs .mem-link,
+.evs .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evs-ticks i {
+    transition: none;
+  }
+  .evs-index-link:hover .evs-ticks i,
+  .evs-index-link:focus-visible .evs-ticks i {
+    transform: none;
+  }
+}
+
+/* The index already rules the top of the first chapter. */
+.evs-chapters > .evs-chapter:first-child {
+  border-block-start: 0;
+  padding-block-start: 0;
+}

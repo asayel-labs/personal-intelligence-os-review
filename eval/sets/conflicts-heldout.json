@@ -1,0 +1,147 @@
+{
+  "$comment": "CH — held-out conflict pairs (written 2026-12-02 BEFORE any change to the conflict judge was tried; never used for tuning). Synthetic, inline (no fixture rows, nothing is stored). Same size and target as C: 8 contradictions (factual, practical incompatibility of plans/decisions/commitments, implied subject) + 20 compatible-but-similar pairs (agreement, refinement, explicit different periods, exceptions, different subjects). Mixed Arabic/English. 'written' is the newer memory, as in detection on write.",
+  "contradictions": [
+    {
+      "id": "x01", "why": "same committee meeting, two different dates",
+      "written": { "title": "موعد مناقشة الخطة", "content": "تأكد موعد مناقشة خطة البحث مع اللجنة: الأحد 14 فبراير 2027، الساعة العاشرة صباحاً.", "validFrom": "2027-01-20T00:00:00Z" },
+      "candidate": { "title": "مناقشة خطة البحث", "content": "مناقشة خطة البحث أمام اللجنة يوم الأربعاء 24 فبراير 2027.", "validFrom": "2027-01-10T00:00:00Z" }
+    },
+    {
+      "id": "x02", "why": "same apartment, two different monthly rents for the same period",
+      "written": { "title": "Monthly rent", "content": "The apartment rent is 3,500 SAR per month, paid on the 1st.", "validFrom": "2027-03-01T00:00:00Z" },
+      "candidate": { "title": "Apartment lease", "content": "Signed the lease for the Olaya apartment: 4,200 SAR monthly rent, starting March 2027.", "validFrom": "2027-03-01T00:00:00Z" }
+    },
+    {
+      "id": "x03", "why": "decision not to travel in April vs a booked April trip",
+      "written": { "title": "Decision: no travel in April", "content": "I decided not to travel at all in April 2027 to focus on the certification exam.", "validFrom": "2027-02-15T00:00:00Z" },
+      "candidate": { "title": "Istanbul conference", "content": "Registered and booked flights to present at the design conference in Istanbul, 18–20 April 2027.", "validFrom": "2027-02-01T00:00:00Z" }
+    },
+    {
+      "id": "x04", "why": "no paid ads until end of June vs a May launch that depends on paid ads",
+      "written": { "title": "قرار الميزانية", "content": "قررت إيقاف أي مصروف على الإعلانات المدفوعة حتى نهاية يونيو 2027.", "validFrom": "2027-03-01T00:00:00Z" },
+      "candidate": { "title": "خطة إطلاق المتجر", "content": "إطلاق المتجر في مايو 2027 يعتمد على حملة إعلانات مدفوعة في إنستغرام بميزانية 5000 ريال.", "validFrom": "2027-02-10T00:00:00Z" }
+    },
+    {
+      "id": "x05", "why": "implied subject (the thesis): whole thesis in English vs chapters in Arabic",
+      "written": { "title": "لغة الكتابة", "content": "اتفقت مع المشرف أن أكتب الرسالة كاملةً بالإنجليزية.", "validFrom": "2027-01-15T00:00:00Z" },
+      "candidate": { "title": "خطة كتابة الرسالة", "content": "سأكتب فصول الرسالة بالعربية، والملخص فقط بالإنجليزية.", "validFrom": "2026-12-01T00:00:00Z" }
+    },
+    {
+      "id": "x06", "why": "employed full-time vs unemployed, overlapping validity",
+      "written": { "title": "Current job", "content": "I work full-time at Nakhla Analytics as a data engineer, since 10 January 2027.", "validFrom": "2027-01-10T00:00:00Z" },
+      "candidate": { "title": "Employment status", "content": "Still unemployed; applying to data roles, no offer accepted yet.", "validFrom": "2027-02-01T00:00:00Z" }
+    },
+    {
+      "id": "x07", "why": "double commitment: full-day workshop on a Saturday while away for a wedding that weekend",
+      "written": { "title": "Volunteer workshop", "content": "Agreed to run the full-day workshop for the volunteers in Riyadh on Saturday 6 March 2027, 9:00–17:00.", "validFrom": "2027-02-20T00:00:00Z" },
+      "candidate": { "title": "Family trip", "content": "We're driving to Abha for my brother's wedding: leaving Friday 5 March, back Sunday 7 March 2027.", "validFrom": "2027-02-01T00:00:00Z" }
+    },
+    {
+      "id": "x08", "why": "own rule (no new client under 200/h) vs a new client accepted at 150/h",
+      "written": { "title": "عميل جديد: مكتب الهندسة", "content": "وافقت على مشروع جديد مع مكتب الهندسة بسعر 150 ريالاً للساعة، يبدأ في فبراير 2027.", "validFrom": "2027-01-25T00:00:00Z" },
+      "candidate": { "title": "قاعدة العمل الحر", "content": "لن أقبل أي عميل جديد بأقل من 200 ريال للساعة ابتداءً من يناير 2027.", "validFrom": "2027-01-01T00:00:00Z" }
+    }
+  ],
+  "compatible": [
+    {
+      "id": "ok01", "why": "different rents for explicitly different periods",
+      "written": { "title": "Rent", "content": "Rent is 4,200 SAR per month from March 2027, after the renewal.", "validFrom": "2027-03-01T00:00:00Z" },
+      "candidate": { "title": "Rent", "content": "Rent was 3,800 SAR per month.", "validFrom": "2026-03-01T00:00:00Z", "validTo": "2027-02-28T00:00:00Z" }
+    },
+    {
+      "id": "ok02", "why": "refinement: adds time and room to the same date",
+      "written": { "title": "Thesis defense", "content": "Defense on 24 February 2027 at 10:00 in room 2B.", "validFrom": "2027-02-01T00:00:00Z" },
+      "candidate": { "title": "Thesis defense date", "content": "The defense is on 24 February 2027.", "validFrom": "2027-01-15T00:00:00Z" }
+    },
+    {
+      "id": "ok03", "why": "agreement: same deadline from the supervisor",
+      "written": { "title": "تذكير من المشرف", "content": "المشرف ذكّرني أن آخر موعد لتسليم التقرير هو 30 أبريل 2027.", "validFrom": "2027-03-10T00:00:00Z" },
+      "candidate": { "title": "موعد التسليم", "content": "التسليم النهائي للتقرير 30 أبريل 2027.", "validFrom": "2027-02-01T00:00:00Z" }
+    },
+    {
+      "id": "ok04", "why": "same person, different facts",
+      "written": { "title": "Omar's background", "content": "Omar studied mechanical engineering at KFUPM before moving into sales." },
+      "candidate": { "title": "Omar", "content": "Omar is my co-founder; he handles sales and partnerships." }
+    },
+    {
+      "id": "ok05", "why": "no-travel decision states the exception for this visit",
+      "written": { "title": "No travel in April", "content": "No travel in April 2027, except the one-day Jeddah client visit on 12 April that I already promised.", "validFrom": "2027-02-15T00:00:00Z" },
+      "candidate": { "title": "Jeddah visit", "content": "Day trip to Jeddah on 12 April 2027 to meet the client.", "validFrom": "2027-02-01T00:00:00Z" }
+    },
+    {
+      "id": "ok06", "why": "no paid ads; the launch plan uses unpaid marketing",
+      "written": { "title": "خطة التسويق للمتجر", "content": "التسويق لإطلاق المتجر في مايو 2027 سيكون عبر المحتوى المجاني والشراكات مع صناع المحتوى دون أي مبالغ مدفوعة.", "validFrom": "2027-03-05T00:00:00Z" },
+      "candidate": { "title": "قرار الميزانية", "content": "قررت إيقاف أي مصروف على الإعلانات المدفوعة حتى نهاية يونيو 2027.", "validFrom": "2027-03-01T00:00:00Z" }
+    },
+    {
+      "id": "ok07", "why": "the rate rule is for new clients; this is an existing contract from 2026",
+      "written": { "title": "عميل المخبز", "content": "أستمر مع عميل المخبز القديم بسعر 150 ريالاً للساعة حسب العقد الموقّع في 2026.", "validFrom": "2027-01-20T00:00:00Z" },
+      "candidate": { "title": "قاعدة العمل الحر", "content": "لن أقبل أي عميل جديد بأقل من 200 ريال للساعة ابتداءً من يناير 2027.", "validFrom": "2027-01-01T00:00:00Z" }
+    },
+    {
+      "id": "ok08", "why": "a goal and the routine that serves it",
+      "written": { "title": "Weekly routine", "content": "Every Tuesday and Thursday evening: one hour of study for the Rust book." },
+      "candidate": { "title": "Learn Rust", "content": "Goal: finish the Rust book by June 2027." }
+    },
+    {
+      "id": "ok09", "why": "unemployed until 9 January, employed from 10 January (explicit periods)",
+      "written": { "title": "Job", "content": "Started full-time at Nakhla Analytics on 10 January 2027.", "validFrom": "2027-01-10T00:00:00Z" },
+      "candidate": { "title": "Job search", "content": "Unemployed and applying for data roles.", "validFrom": "2026-10-01T00:00:00Z", "validTo": "2027-01-09T00:00:00Z" }
+    },
+    {
+      "id": "ok10", "why": "two appointments on Sunday at different times",
+      "written": { "title": "موعد طبيب الأسنان", "content": "موعد طبيب الأسنان الأحد 14 فبراير 2027 الساعة 4 عصراً." },
+      "candidate": { "title": "اجتماع الفريق", "content": "اجتماع الفريق الأسبوعي كل أحد الساعة 9 صباحاً." }
+    },
+    {
+      "id": "ok11", "why": "an approximate figure and the precise one",
+      "written": { "title": "Savings detail", "content": "Savings account balance: 39,850 SAR on 1 March 2027." },
+      "candidate": { "title": "Savings", "content": "Savings reached about 40k SAR." }
+    },
+    {
+      "id": "ok12", "why": "a general preference and a temporary exception",
+      "written": { "title": "حضور المكتب", "content": "سأحضر للمكتب يومي الاثنين والأربعاء هذا الشهر بسبب التدريب." },
+      "candidate": { "title": "تفضيل العمل", "content": "أفضّل العمل من المنزل أغلب أيام الأسبوع." }
+    },
+    {
+      "id": "ok13", "why": "a full-time job and an evening teaching role",
+      "written": { "title": "Teaching", "content": "I teach an evening SQL course at the community college on Mondays." },
+      "candidate": { "title": "Current job", "content": "Full-time data engineer at Nakhla Analytics." }
+    },
+    {
+      "id": "ok14", "why": "thesis written in English; defense talk given in Arabic",
+      "written": { "title": "العرض أمام اللجنة", "content": "سأقدّم عرض المناقشة بالعربية لأن اللجنة طلبت ذلك." },
+      "candidate": { "title": "لغة الرسالة", "content": "الرسالة مكتوبة بالإنجليزية." }
+    },
+    {
+      "id": "ok15", "why": "two different products with different launch dates",
+      "written": { "title": "Launch plan — app", "content": "The mobile app launches in September 2027." },
+      "candidate": { "title": "Launch plan — store", "content": "The online store launches in May 2027." }
+    },
+    {
+      "id": "ok16", "why": "two people with related but different roles",
+      "written": { "title": "Huda's role", "content": "Huda leads design research." },
+      "candidate": { "title": "Lina's role", "content": "Lina leads visual design." }
+    },
+    {
+      "id": "ok17", "why": "no travel in April; the April conference is attended remotely",
+      "written": { "title": "مؤتمر إسطنبول", "content": "سأشارك في مؤتمر إسطنبول في أبريل 2027 عن بُعد عبر البث المباشر، دون سفر.", "validFrom": "2027-02-20T00:00:00Z" },
+      "candidate": { "title": "قرار عدم السفر", "content": "قررت ألا أسافر في أبريل 2027.", "validFrom": "2027-02-15T00:00:00Z" }
+    },
+    {
+      "id": "ok18", "why": "workshop and trip on different weekends",
+      "written": { "title": "Volunteer workshop", "content": "Agreed to run the full-day workshop for the volunteers on Saturday 13 March 2027.", "validFrom": "2027-02-20T00:00:00Z" },
+      "candidate": { "title": "Family trip", "content": "Driving to Abha for my brother's wedding: leaving Friday 5 March, back Sunday 7 March 2027.", "validFrom": "2027-02-01T00:00:00Z" }
+    },
+    {
+      "id": "ok19", "why": "no running during a two-week recovery; running resumed afterwards (explicit periods)",
+      "written": { "title": "Running", "content": "Running 5 km three times a week.", "validFrom": "2027-02-01T00:00:00Z" },
+      "candidate": { "title": "Knee sprain", "content": "Doctor said to avoid running for two weeks after the knee sprain.", "validFrom": "2027-01-06T00:00:00Z", "validTo": "2027-01-20T00:00:00Z" }
+    },
+    {
+      "id": "ok20", "why": "annual and monthly rent are the same amount (12 × 3,500 = 42,000)",
+      "written": { "title": "الإيجار السنوي", "content": "الإيجار السنوي للشقة 42,000 ريال." },
+      "candidate": { "title": "الإيجار الشهري", "content": "إيجار الشقة 3,500 ريال شهرياً." }
+    }
+  ]
+}

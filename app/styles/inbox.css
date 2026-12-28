@@ -1,0 +1,775 @@
+/* Knowledge Inbox. Tokens only; logical properties; Arabic label rules come from
+   .label (no tracking/uppercase, +2px). Source text and quotes sit on cream "paper". */
+
+.ibx {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-8);
+  align-items: start;
+}
+.ibx {
+  gap: var(--s-7);
+}
+.ibx-intake,
+.ibx-intake-form,
+.ibx-sources,
+.ibx-pending,
+.ibx-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  align-content: start;
+}
+
+/* ── Intake ─────────────────────────────────────────────────── */
+.ibx-or {
+  margin: 0;
+  text-align: center;
+}
+.ibx-file {
+  display: grid;
+  gap: var(--s-2);
+}
+.ibx-drop {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 72px;
+  padding: var(--s-4) var(--s-5);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-2);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out);
+}
+.ibx-drop > span {
+  display: grid;
+  gap: var(--s-1);
+}
+.ibx-drop-label {
+  color: var(--text);
+}
+.ibx-drop:hover {
+  border-color: var(--text-3);
+  background: var(--line-soft);
+}
+.ibx-drop:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.ibx-drop[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ibx-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ibx-submit {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+}
+.ibx-intake-form .field-error:empty {
+  display: none;
+}
+
+/* ── Progress ───────────────────────────────────────────────── */
+.ibx-progress {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  padding-block-start: var(--s-5);
+  border-block-start: var(--hairline);
+}
+.ibx-progress h3 {
+  margin: 0;
+}
+.ibx-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+  inline-size: 100%;
+}
+.ibx-step {
+  display: grid;
+  grid-template-columns: 2.25em minmax(0, 1fr) auto;
+  column-gap: var(--s-3);
+  row-gap: var(--s-1);
+  align-items: baseline;
+  color: var(--text-3);
+}
+.ibx-step-name {
+  color: var(--text-2);
+}
+.ibx-step-note {
+  grid-column: 2 / -1;
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.ibx-step[data-state="active"] .ibx-step-name,
+.ibx-step[data-state="done"] .ibx-step-name {
+  color: var(--text);
+}
+.ibx-step[data-state="active"] .ibx-step-state {
+  color: var(--signal);
+}
+.ibx-step[data-state="done"] .ibx-step-state {
+  color: var(--index);
+}
+.ibx-step[data-state="failed"] .ibx-step-state,
+.ibx-step[data-state="failed"] .ibx-step-note {
+  color: var(--rose);
+}
+
+/* ── Side column: AI note, pending batches, sources ─────────── */
+.ibx-ai-note {
+  margin: 0;
+  padding: var(--s-4) var(--s-5);
+  border-inline-start: 2px solid var(--brass);
+  color: var(--text-2);
+  max-width: var(--reading-max);
+}
+.ibx-inline-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--brass-line);
+  text-underline-offset: 0.25em;
+  display: inline-block;
+  min-height: var(--tap);
+  line-height: var(--tap);
+}
+.ibx-pending-list,
+.ibx-source-list,
+.ibx-dependents {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ibx-pending-link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  min-height: var(--tap);
+  padding-block: var(--s-3);
+  border-block-end: var(--hairline);
+  color: var(--text);
+  text-decoration: none;
+  transition: color var(--dur-1) var(--ease-out);
+}
+.ibx-pending-link:hover .ibx-pending-title {
+  text-decoration: underline;
+  text-decoration-color: var(--brass-line);
+  text-underline-offset: 0.25em;
+}
+.ibx-pending-link .label {
+  color: var(--signal);
+}
+.ibx-live {
+  margin: 0;
+  color: var(--text-2);
+}
+.ibx-live:empty {
+  display: none;
+}
+.ibx-source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  padding-block: var(--s-5);
+  border-block-end: var(--hairline);
+}
+@media (min-width: 640px) {
+  .ibx-source {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
+.ibx-source-main {
+  display: grid;
+  gap: var(--s-1);
+  min-width: 0;
+}
+.ibx-source-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.ibx-source-meta,
+.ibx-source-status,
+.ibx-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  margin: 0;
+}
+.ibx-source-status {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.ibx-source-status [data-tone="warn"] {
+  color: var(--brass-light);
+}
+.ibx-source-status [data-tone="pending"] {
+  color: var(--signal);
+}
+.ibx-source-actions,
+.ibx-confirm-actions,
+.ibx-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+/* Destructive confirmation (inline, not a modal: only deletion asks twice). */
+.ibx-confirm {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border: 1px solid var(--rose);
+  border-radius: var(--radius-md);
+  max-width: var(--reading-max);
+}
+.ibx-confirm p {
+  margin: 0;
+}
+.ibx-confirm-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.ibx-confirm-title:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.ibx-dependents li {
+  padding-block: var(--s-1);
+  padding-inline-start: var(--s-4);
+  border-inline-start: 1px solid var(--line-strong);
+}
+.btn-solid.ibx-danger {
+  background: var(--rose);
+  --btn-fg: var(--ink-text);
+}
+.btn-solid.ibx-danger:hover:not(:disabled) {
+  background: var(--paper-bg);
+}
+
+/* ── Review batch (cream reading surface) ───────────────────── */
+.ibx-back {
+  justify-self: start;
+}
+.ibx-back .icon {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .ibx-back .icon {
+  transform: none;
+}
+.ibx-batch {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-6) clamp(var(--s-4), 4vw, var(--s-7));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-paper);
+}
+.ibx-batch-head {
+  display: grid;
+  gap: var(--s-2);
+  max-width: var(--reading-max);
+}
+.ibx-batch-head h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ibx-from {
+  color: var(--text-2);
+}
+.ibx-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.ibx-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.ibx-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  padding-block: var(--s-5);
+  border-block-start: 1px solid var(--paper-line);
+}
+.ibx-item[data-status="rejected"],
+.ibx-item[data-status="redacted"],
+.ibx-item[data-status="pending"]:not([data-selected]) {
+  opacity: 0.62;
+}
+.ibx-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+.ibx-include {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  margin-inline-start: calc(var(--s-3) * -1);
+}
+.ibx-include input {
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+  accent-color: var(--ink-0);
+  cursor: pointer;
+}
+.ibx-include input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.ibx-status {
+  color: var(--paper-index);
+}
+.ibx-edit {
+  margin-inline-start: auto;
+}
+.ibx-item-body {
+  display: grid;
+  gap: var(--s-2);
+  max-width: var(--reading-max);
+  padding-inline-start: calc(var(--tap) - var(--s-3));
+}
+.ibx-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.ibx-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+}
+.ibx-rel {
+  color: var(--paper-index);
+}
+.ibx-content {
+  margin: 0;
+  color: var(--text);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.ibx-edit-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  max-width: var(--reading-max);
+  padding-inline-start: calc(var(--tap) - var(--s-3));
+}
+.ibx-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--s-4);
+}
+.ibx-edit-form select.field-control {
+  min-height: var(--tap);
+}
+.ibx-quotes {
+  display: grid;
+  gap: var(--s-3);
+  max-width: var(--reading-max);
+  padding-inline-start: calc(var(--tap) - var(--s-3));
+}
+.ibx-quote {
+  margin: 0;
+  display: grid;
+  gap: var(--s-1);
+  padding-inline-start: var(--s-4);
+  border-inline-start: 2px solid var(--paper-index);
+}
+.ibx-quote blockquote {
+  margin: 0;
+}
+.ibx-quote p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--paper-text-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.ibx-item .field-hint[data-tone="warn"] {
+  color: var(--rose-deep);
+}
+.ibx-review-actions {
+  padding-block-start: var(--s-5);
+  border-block-start: 1px solid var(--paper-line);
+}
+.ibx-result {
+  flex-basis: 100%;
+  margin: 0;
+}
+.ibx-result:empty {
+  display: none;
+}
+
+.ibx-date-notes {
+  list-style: none;
+  padding: 0;
+  margin-block-start: var(--s-2);
+  font-size: var(--text-sm);
+  color: var(--paper-text-2);
+  border-inline-start: 2px solid var(--paper-index);
+  padding-inline-start: var(--s-3);
+}
+
+/* ── ChatGPT import: progressive disclosure under the intake form ── */
+.ibx-import {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: var(--s-5);
+}
+.ibx-import > summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  min-height: 44px;
+  cursor: pointer;
+  list-style-position: inside;
+}
+.ibx-import-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+.ibx-import-body {
+  display: grid;
+  gap: var(--s-5);
+  padding-block-start: var(--s-4);
+}
+.ibx-import-status:empty {
+  display: none;
+}
+.ibx-import-check {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+}
+.ibx-import-check > span {
+  display: grid;
+  gap: var(--s-1);
+}
+.ibx-import-check input,
+.ibx-import-list input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.2rem;
+  accent-color: var(--signal);
+}
+.ibx-import-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.ibx-import-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-block-size: 28rem;
+  overflow-y: auto;
+  border-block: 1px solid var(--line);
+}
+.ibx-import-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--s-3);
+  align-items: start;
+  padding-block: var(--s-3);
+  border-block-end: 1px solid var(--line);
+}
+.ibx-import-list li:last-child {
+  border-block-end: 0;
+}
+.ibx-import-list li[data-done] {
+  opacity: 0.6;
+}
+.ibx-import-list label {
+  display: grid;
+  gap: var(--s-1);
+  cursor: pointer;
+}
+.ibx-import-name {
+  overflow-wrap: anywhere;
+}
+.ibx-import-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.ibx-import-sensitive {
+  color: var(--brass);
+}
+.ibx-import-preview pre {
+  margin: 0;
+  padding: var(--s-4);
+  max-block-size: 20rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+}
+/* Knowledge pack preview */
+.ibx-pack {
+  display: grid;
+  gap: var(--s-3);
+}
+.ibx-pack-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin: 0;
+}
+.ibx-pack-list li {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.ibx-pack-list li > span:first-child {
+  display: grid;
+  gap: var(--s-1);
+}
+.ibx-pack-list li[data-review] > .label {
+  color: var(--brass);
+}
+.ibx-pack-content {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.ibx-pack-rel,
+.ibx-pack-errors {
+  margin: 0;
+  padding-inline-start: var(--s-5);
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--text-sm);
+}
+
+/* ── The desk (DD6) ─────────────────────────────────────────── */
+/* What is being written sits on a cream sheet; what is stored stays on the ink around it. */
+.ibx-intake.paper {
+  padding: var(--s-5);
+  border-radius: var(--radius-sm);
+}
+@media (min-width: 961px) {
+  .ibx-intake.paper {
+    padding: var(--s-6);
+  }
+}
+.ibx-source[data-later] {
+  display: none;
+}
+.ibx-more {
+  justify-self: start;
+}
+/*
+ * Draft → verified. A proposal is pencil (a dashed graphite rule) until the server reports it
+ * approved; only then does its rule turn to ink. The state comes from the database after the
+ * action refreshes the page, never from the click, so a failed write never looks approved.
+ */
+.ibx-item[data-status="pending"] .ibx-item-body {
+  border-inline-start: 1px dashed var(--line-strong);
+}
+.ibx-item[data-status="approved"] .ibx-item-body {
+  border-inline-start: 2px solid var(--signal-deep);
+  animation: ibx-ink var(--dur-3) var(--ease-out);
+}
+@keyframes ibx-ink {
+  from {
+    border-inline-start-color: var(--line-strong);
+    transform: translateY(-3px);
+    opacity: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ibx-item[data-status="approved"] .ibx-item-body {
+    animation: none;
+  }
+}
+
+/* Proposals first: every pending batch on one paper, one approve, one reject. */
+.ibx-pending-review {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-6) clamp(var(--s-4), 4vw, var(--s-7));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-paper);
+}
+.ibx-pr-batch {
+  display: grid;
+  gap: var(--s-2);
+}
+.ibx-pr-from {
+  padding-block-start: var(--s-4);
+  color: var(--paper-label);
+}
+.ibx-quotes-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-block-size: var(--tap);
+  padding-inline-start: calc(var(--tap) - var(--s-3));
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--paper-text-2);
+  list-style: none;
+}
+.ibx-quotes-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.ibx-quotes-fold > summary::before {
+  content: "+";
+  font-family: var(--font-plex-mono), monospace;
+  color: var(--paper-index);
+  margin-inline-end: var(--s-1);
+}
+.ibx-quotes-fold[open] > summary::before {
+  content: "−";
+}
+
+/* Every import behind one action. */
+.ibx-add {
+  display: grid;
+  gap: var(--s-5);
+}
+.ibx-add-btn {
+  justify-self: start;
+  list-style: none;
+  cursor: pointer;
+}
+.ibx-add-btn::-webkit-details-marker {
+  display: none;
+}
+.ibx-add[open] > .ibx-add-btn {
+  background: transparent;
+  color: var(--text);
+}
+.ibx-add-body {
+  display: grid;
+  gap: var(--s-7);
+  padding-block: var(--s-5);
+  border-block: var(--hairline);
+}
+
+/* An imported change: what is recorded now, what it would become, and how to read it. */
+.ibx-was {
+  color: var(--paper-text-2);
+}
+.ibx-reading {
+  display: grid;
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.ibx-reading label {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-3);
+  min-block-size: calc(var(--tap) + 1px);
+  cursor: pointer;
+}
+.ibx-reading input {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--signal-deep);
+}
+
+/* ── What arrived from outside: one card, one decision ─ */
+.arr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  justify-items: start;
+}
+.arr-head {
+  display: grid;
+  gap: var(--s-1);
+}
+.arr-notice:empty {
+  position: absolute;
+}
+.arr-notice:focus {
+  outline: none; /* focus is moved here by script to announce the result; it is not a tab stop */
+}
+.arr-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  align-items: start;
+  gap: var(--s-4);
+  inline-size: 100%;
+  list-style: none;
+  padding: 0;
+}
+.arr-card.ibx-item[data-status] {
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border: 0;
+  border-radius: var(--radius-md);
+  opacity: 1;
+}
+.arr-card .ibx-quotes-fold > summary {
+  padding-inline-start: 0;
+}
+.arr-head .index {
+  margin-inline: var(--s-3);
+}
+.arr-text,
+.arr-was {
+  overflow-wrap: anywhere;
+}
+.arr-was {
+  color: var(--paper-text-2);
+}
+.arr-card .ibx-review-actions {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+.arr-edit,
+.arr-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+.arr-edit .ibx-edit-form {
+  padding-inline-start: 0;
+}
+.arr-log {
+  inline-size: 100%;
+}
+.arr-log .st-log li {
+  padding-block: var(--s-2);
+  border-block-end: 1px solid var(--line-soft);
+}
+.arr-log [data-status="rejected"] {
+  color: var(--text-3);
+}

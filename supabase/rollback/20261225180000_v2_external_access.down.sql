@@ -1,0 +1,24 @@
+-- Rollback of external access. Ends every outside grant; knowledge itself is untouched.
+drop function public.mcp_changes(text, text, timestamptz, timestamptz, integer);
+drop function public.mcp_fetch(text, text, uuid, timestamptz, timestamptz);
+drop function public.mcp_search(text, text, text, public.memory_kind[], public.memory_kind[], timestamptz, timestamptz, integer);
+drop function private.mcp_item(public.memory_versions);
+drop function private.mcp_visible(uuid, timestamptz, timestamptz);
+drop function private.mcp_log(public.mcp_grants, text, text, uuid[]);
+drop function private.mcp_over_limit(uuid);
+drop function public.mcp_status(text, text);
+drop function private.mcp_grant(text, text);
+drop function public.revoke_mcp_grant(uuid);
+drop function public.mcp_forget(text);
+drop function public.mcp_refresh(text, text, text, text);
+drop function public.mcp_exchange(text, text, text, text, text, text, text);
+drop function public.mcp_consent(text, text, text, text, text, text, text[], text);
+drop function private.mcp_end(uuid);
+drop table private.mcp_tokens;
+drop table private.mcp_codes;
+drop table public.mcp_requests;
+drop table public.mcp_grants;
+drop trigger close_when_private on public.memories;
+drop function private.close_when_private();
+drop index public.memories_shared;
+alter table public.memories drop constraint memories_private_not_shared, drop column external_access;

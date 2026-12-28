@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="t d">
+  <title id="t">Personal Intelligence OS — system architecture</title>
+  <desc id="d">Browser talks to one Next.js app on Vercel. All AI calls and writes run in server code. The app reaches Supabase (Postgres with RLS and pgvector, Auth, private Storage) with the user's JWT, and OpenAI with server-side keys. AI output becomes proposals that only a user action applies.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8fb4ff"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#bfa15a"/></marker>
+    <style>
+      .ink{fill:#05070a}.raised{fill:#0d1117;stroke:rgba(255,255,255,.18)}.paper{fill:#f2eee6;stroke:#ab9e7e}
+      .h{font:400 30px 'Instrument Serif',Georgia,serif;fill:#fff}.hp{font:400 24px 'Instrument Serif',Georgia,serif;fill:#0b0d12}
+      .lab{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;fill:#bfa15a;letter-spacing:.12em}
+      .labp{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;fill:#7a6127;letter-spacing:.12em}
+      .t{font:400 13px 'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif;fill:rgba(255,255,255,.78)}
+      .tp{font:400 13px 'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif;fill:#0b0d12}
+      .tm{font:400 12px 'IBM Plex Mono',ui-monospace,monospace;fill:#1e2b4d}
+      .s{font:400 12px 'Archivo',system-ui,sans-serif;fill:#8fb4ff}
+      .sb{font:400 12px 'Archivo',system-ui,sans-serif;fill:#d9c08a}
+      .line{stroke:#8fb4ff;stroke-width:1.4;fill:none}.lineb{stroke:#bfa15a;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+      .hair{stroke:rgba(255,255,255,.12)}.hairp{stroke:rgba(11,13,18,.14)}
+    </style>
+  </defs>
+  <rect class="ink" width="1200" height="780"/>
+  <text class="lab" x="48" y="56">01 · SYSTEM</text>
+  <text class="h" x="48" y="94">One app, one database, one AI provider</text>
+  <line class="hair" x1="48" y1="114" x2="1152" y2="114"/>
+
+  <!-- Browser -->
+  <rect class="raised" x="48" y="146" width="220" height="250" rx="2"/>
+  <text class="lab" x="66" y="174">BROWSER</text>
+  <text class="t" x="66" y="204">Arabic RTL by default,</text>
+  <text class="t" x="66" y="222">English available</text>
+  <text class="t" x="66" y="252">Today · Living Brain</text>
+  <text class="t" x="66" y="270">Memory Evolution</text>
+  <text class="t" x="66" y="288">Council Room · Dream</text>
+  <text class="t" x="66" y="306">Knowledge Inbox</text>
+  <text class="t" x="66" y="324">Settings · Assistant</text>
+  <text class="t" x="66" y="354">No keys, no AI calls,</text>
+  <text class="t" x="66" y="372">no service-role key</text>
+
+  <!-- Next.js -->
+  <rect class="paper" x="318" y="146" width="470" height="470" rx="2"/>
+  <text class="labp" x="340" y="174">VERCEL · NEXT.JS 16 APP ROUTER · TYPESCRIPT STRICT</text>
+  <text class="hp" x="340" y="208">Server actions &amp; route handlers</text>
+  <line class="hairp" x1="340" y1="224" x2="766" y2="224"/>
+  <g>
+    <text class="tm" x="340" y="252">lib/memory</text><text class="tp" x="478" y="252">versions, as-of, diff, conflicts</text>
+    <text class="tm" x="340" y="278">lib/retrieval</text><text class="tp" x="478" y="278">hybrid search + graph expansion</text>
+    <text class="tm" x="340" y="304">lib/evidence</text><text class="tp" x="478" y="304">claims, citation integrity</text>
+    <text class="tm" x="340" y="330">lib/assistant</text><text class="tp" x="478" y="330">answers + AI support check</text>
+    <text class="tm" x="340" y="356">lib/council</text><text class="tp" x="478" y="356">bounded 10-call protocol</text>
+    <text class="tm" x="340" y="382">lib/dream</text><text class="tp" x="478" y="382">consolidation → proposals</text>
+    <text class="tm" x="340" y="408">lib/ingest</text><text class="tp" x="478" y="408">paste / txt · md · pdf → chunks</text>
+    <text class="tm" x="340" y="434">lib/auth · lib/export</text><text class="tp" x="514" y="434">re-auth, deletion, export</text>
+    <text class="tm" x="340" y="460">lib/ai</text><text class="tp" x="478" y="460">server-only, zod, timeouts, usage</text>
+  </g>
+  <line class="hairp" x1="340" y1="484" x2="766" y2="484"/>
+  <text class="labp" x="340" y="510">INVARIANTS</text>
+  <text class="tp" x="340" y="536">AI output → proposals; only a user action applies them</text>
+  <text class="tp" x="340" y="558">Untrusted text wrapped in boundaries; no tools for extraction</text>
+  <text class="tp" x="340" y="580">Rate limits from usage_events; input size limits everywhere</text>
+
+  <!-- Supabase -->
+  <rect class="raised" x="838" y="146" width="314" height="330" rx="2"/>
+  <text class="lab" x="858" y="174">SUPABASE</text>
+  <text class="t" x="858" y="204">Postgres + pgvector</text>
+  <text class="t" x="858" y="222">RLS on every table, user_id not null</text>
+  <text class="t" x="858" y="240">Append-only, bitemporal versions</text>
+  <text class="t" x="858" y="258">Guard triggers, audit (ids only)</text>
+  <text class="t" x="858" y="276">RPCs: as-of queries, approval,</text>
+  <text class="t" x="858" y="294">deletion, conflicts, demo reset</text>
+  <line class="hair" x1="858" y1="314" x2="1132" y2="314"/>
+  <text class="t" x="858" y="340">Auth · email + password</text>
+  <text class="t" x="858" y="358">re-auth checked from the token's amr</text>
+  <line class="hair" x1="858" y1="378" x2="1132" y2="378"/>
+  <text class="t" x="858" y="404">Storage · private bucket</text>
+  <text class="t" x="858" y="422">originals write-only for the app</text>
+  <text class="t" x="858" y="440">(never served, so never cached)</text>
+
+  <!-- OpenAI -->
+  <rect class="raised" x="838" y="516" width="314" height="168" rx="2"/>
+  <text class="lab" x="858" y="544">OPENAI (SERVER-SIDE KEY)</text>
+  <text class="t" x="858" y="574">reasoning · answers, Council, synthesis</text>
+  <text class="t" x="858" y="594">fast · extraction, conflicts, review</text>
+  <text class="t" x="858" y="614">judge · support (entailment) checks</text>
+  <text class="t" x="858" y="634">embeddings · text-embedding-3-small</text>
+  <text class="t" x="858" y="664">Structured output, max_tokens, timeout</text>
+
+  <!-- arrows -->
+  <path class="line" d="M268 270 H318" marker-end="url(#a)"/>
+  <text class="s" x="270" y="260">HTTPS</text>
+  <path class="line" d="M788 300 H838" marker-end="url(#a)"/>
+  <text class="s" x="790" y="290">user JWT</text>
+  <path class="lineb" d="M788 590 H838" marker-end="url(#b)"/>
+  <text class="sb" x="790" y="580">API key</text>
+
+  <!-- lifecycle strip -->
+  <line class="hair" x1="48" y1="660" x2="788" y2="660"/>
+  <text class="lab" x="48" y="690">02 · KNOWLEDGE LIFECYCLE</text>
+  <text class="t" x="48" y="722">source → chunks (stored at once) → extraction → proposals in one review batch → user approves →</text>
+  <text class="t" x="48" y="742">memory version (append-only, valid time ≠ record time) → links + evidence → retrieval as of t → claims with citations</text>
+</svg>

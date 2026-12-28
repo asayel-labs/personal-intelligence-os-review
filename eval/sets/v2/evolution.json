@@ -1,0 +1,652 @@
+{
+ "$comment": "Gold set for Personal Evolution (EV/EC/ET/EI). Synthetic persona only (no real person, place of work or contact). Gold labels were written from the story before the classifier was run. `at` = record time (strictly increasing); valid_from/valid_to = valid time. Ops replay the database's record_change semantics (lib/evolution/replay.ts), and the same ops are replayed through the real RPCs on a local database (scripts/v2/replay-check.sh) to prove the replay matches. Every update carries the reason its author would write (reasons are mandatory in the product).",
+ "persona": "نورة (اصطناعية) — 2024 إلى 2026",
+ "now": "2026-12-21T00:00:00Z",
+ "ops": [
+  {
+   "at": "2024-01-20T09:00:00Z",
+   "op": "memory",
+   "key": "role",
+   "kind": "fact",
+   "title": "عملي الحالي",
+   "content": "متدربة تصميم واجهات في استوديو ناشئ.",
+   "valid_from": "2024-01-15"
+  },
+  {
+   "at": "2024-01-20T09:01:00Z",
+   "op": "memory",
+   "key": "figma",
+   "kind": "skill",
+   "title": "Figma",
+   "content": "مستوى متوسط في تصميم الواجهات والنماذج الأولية.",
+   "valid_from": "2024-01-15"
+  },
+  {
+   "at": "2024-01-20T09:02:00Z",
+   "op": "memory",
+   "key": "int-ixd",
+   "kind": "interest",
+   "title": "تصميم الأنظمة التفاعلية",
+   "content": "يشدني كيف تتصرف الواجهات مع المستخدم.",
+   "valid_from": "2024-01-10"
+  },
+  {
+   "at": "2024-02-05T10:00:00Z",
+   "op": "memory",
+   "key": "goal-gov",
+   "kind": "goal",
+   "title": "وظيفة حكومية",
+   "content": "أن أحصل على وظيفة حكومية مستقرة في التصميم.",
+   "valid_from": "2024-02-01"
+  },
+  {
+   "at": "2024-02-10T10:00:00Z",
+   "op": "change",
+   "memory": "role",
+   "type": "correct",
+   "title": "عملي الحالي",
+   "content": "متدربة تصميم تجربة المستخدم في استوديو ناشئ.",
+   "valid_from": "2024-01-15",
+   "reason": "المسمى الصحيح: تجربة المستخدم لا الواجهات.",
+   "gold": "correction"
+  },
+  {
+   "at": "2024-03-12T10:00:00Z",
+   "op": "memory",
+   "key": "clinic",
+   "kind": "project",
+   "title": "تطبيق حجوزات العيادة",
+   "content": "تصميم واجهات تطبيق حجوزات لعيادة أسنان، قيد التنفيذ.",
+   "valid_from": "2024-03-10"
+  },
+  {
+   "at": "2024-03-12T10:01:00Z",
+   "op": "link",
+   "key": "clinic-figma",
+   "from": "clinic",
+   "to": "figma",
+   "relation": "requires_skill",
+   "reason": "صممت الواجهات في Figma.",
+   "valid_from": "2024-03-10"
+  },
+  {
+   "at": "2024-05-20T10:00:00Z",
+   "op": "memory",
+   "key": "pref-remote",
+   "kind": "preference",
+   "title": "مكان العمل",
+   "content": "أفضّل العمل عن بعد بالكامل.",
+   "valid_from": "2024-05-15"
+  },
+  {
+   "at": "2024-06-03T10:00:00Z",
+   "op": "memory",
+   "key": "goal-ai",
+   "kind": "goal",
+   "title": "العمل في الذكاء الاصطناعي",
+   "content": "أن أعمل في تصميم منتجات الذكاء الاصطناعي.",
+   "valid_from": "2024-06-01"
+  },
+  {
+   "at": "2024-08-20T10:00:00Z",
+   "op": "change",
+   "memory": "clinic",
+   "type": "update",
+   "title": "تطبيق حجوزات العيادة",
+   "content": "تم تسليم التطبيق للعيادة واستخدمته في الحجوزات.",
+   "valid_from": "2024-08-15",
+   "gold": "status_change"
+  },
+  {
+   "at": "2024-09-05T10:00:00Z",
+   "op": "change",
+   "memory": "role",
+   "type": "update",
+   "title": "عملي الحالي",
+   "content": "مصممة منتجات بدوام جزئي في الاستوديو نفسه.",
+   "valid_from": "2024-09-01",
+   "gold": "world_change",
+   "reason": "انتقلت من التدريب إلى وظيفة بدوام جزئي."
+  },
+  {
+   "at": "2024-10-12T10:00:00Z",
+   "op": "memory",
+   "key": "nextjs",
+   "kind": "skill",
+   "title": "Next.js",
+   "content": "أبني واجهات بسيطة باستخدام Next.js.",
+   "valid_from": "2024-10-01"
+  },
+  {
+   "at": "2024-11-20T10:00:00Z",
+   "op": "change",
+   "memory": "goal-gov",
+   "type": "retract",
+   "valid_from": "2024-11-15",
+   "reason": "لم يعد هدفًا.",
+   "gold": "retraction"
+  },
+  {
+   "at": "2025-01-15T10:00:00Z",
+   "op": "change",
+   "memory": "figma",
+   "type": "update",
+   "title": "Figma",
+   "content": "مستوى متقدم: أبني أنظمة تصميم كاملة وأدرّب زميلاتي عليها.",
+   "valid_from": "2025-01-10",
+   "gold": "world_change"
+  },
+  {
+   "at": "2025-02-18T10:00:00Z",
+   "op": "change",
+   "memory": "nextjs",
+   "type": "update",
+   "title": "Next.js",
+   "content": "أبني واجهات بسيطة بـ Next.js.",
+   "valid_from": "2025-02-15",
+   "gold": "rewording"
+  },
+  {
+   "at": "2025-03-10T10:00:00Z",
+   "op": "change",
+   "memory": "goal-ai",
+   "type": "update",
+   "title": "العمل في الذكاء الاصطناعي",
+   "content": "أن أعمل في تصميم منتجات الذكاء الاصطناعي، خصوصًا المساعدات العربية وتجارب البحث الدلالي للطلاب.",
+   "valid_from": "2025-03-01",
+   "gold": "elaboration"
+  },
+  {
+   "at": "2025-06-05T10:00:00Z",
+   "op": "change",
+   "memory": "role",
+   "type": "update",
+   "title": "عملي الحالي",
+   "content": "مصممة ومطوّرة منتجات بعمل حر لعملاء صغار.",
+   "valid_from": "2025-06-01",
+   "gold": "world_change",
+   "reason": "تركت الاستوديو وبدأت العمل الحر."
+  },
+  {
+   "at": "2025-07-08T10:00:00Z",
+   "op": "memory",
+   "key": "estore",
+   "kind": "project",
+   "title": "متجر إلكتروني لعميلة",
+   "content": "متجر إلكتروني لمنتجات يدوية، أعمل عليه بعقد حر.",
+   "valid_from": "2025-07-01",
+   "valid_to": "2025-12-20"
+  },
+  {
+   "at": "2025-07-08T10:01:00Z",
+   "op": "link",
+   "key": "estore-figma",
+   "from": "estore",
+   "to": "figma",
+   "relation": "requires_skill",
+   "reason": "صممت المتجر في Figma.",
+   "valid_from": "2025-07-01"
+  },
+  {
+   "at": "2025-07-08T10:02:00Z",
+   "op": "link",
+   "key": "estore-next",
+   "from": "estore",
+   "to": "nextjs",
+   "relation": "requires_skill",
+   "reason": "بنيت الواجهة بـ Next.js.",
+   "valid_from": "2025-07-01"
+  },
+  {
+   "at": "2025-07-20T10:00:00Z",
+   "op": "memory",
+   "key": "goal-product",
+   "kind": "goal",
+   "title": "منتجي الخاص",
+   "content": "أن أطلق منتجًا رقميًا خاصًا بي قبل نهاية 2026.",
+   "valid_from": "2025-07-15"
+  },
+  {
+   "at": "2025-09-08T10:00:00Z",
+   "op": "memory",
+   "key": "masters",
+   "kind": "fact",
+   "title": "الدراسة",
+   "content": "طالبة ماجستير في تفاعل الإنسان مع الحاسب في الجامعة.",
+   "valid_from": "2025-09-01"
+  },
+  {
+   "at": "2025-10-12T10:00:00Z",
+   "op": "memory",
+   "key": "grad",
+   "kind": "project",
+   "title": "مشروع التخرج",
+   "content": "مساعد محادثة يجيب عن أسئلة تسجيل المقررات، نشط.",
+   "valid_from": "2025-10-01"
+  },
+  {
+   "at": "2025-10-12T10:01:00Z",
+   "op": "link",
+   "key": "grad-next",
+   "from": "grad",
+   "to": "nextjs",
+   "relation": "requires_skill",
+   "reason": "الواجهة مبنية بـ Next.js.",
+   "valid_from": "2025-10-01"
+  },
+  {
+   "at": "2025-11-15T10:00:00Z",
+   "op": "memory",
+   "key": "lesson-docs",
+   "kind": "lesson",
+   "title": "التوثيق أولًا",
+   "content": "أكتب التوثيق قبل الكود، فهو يوفر علي إعادة العمل.",
+   "valid_from": "2025-11-10"
+  },
+  {
+   "at": "2026-01-05T10:00:00Z",
+   "op": "change",
+   "memory": "estore",
+   "type": "update",
+   "title": "متجر إلكتروني لعميلة",
+   "content": "متجر إلكتروني لمنتجات يدوية، أعمل عليه بعقد حر.",
+   "valid_from": "2025-12-20",
+   "reason": "تجربة مكتملة تبقى صحيحة.",
+   "gold": "restatement"
+  },
+  {
+   "at": "2026-02-10T10:00:00Z",
+   "op": "memory",
+   "key": "riyadh",
+   "kind": "fact",
+   "title": "الانتقال إلى الرياض",
+   "content": "انتقلت إلى الرياض في مارس 2026.",
+   "valid_from": "2026-03-01"
+  },
+  {
+   "at": "2026-02-12T10:00:00Z",
+   "op": "change",
+   "memory": "riyadh",
+   "type": "correct",
+   "title": "الانتقال إلى الرياض",
+   "content": "انتقلت إلى الرياض في فبراير 2026.",
+   "valid_from": "2026-02-01",
+   "reason": "التاريخ الصحيح فبراير.",
+   "gold": "correction"
+  },
+  {
+   "at": "2026-05-12T10:00:00Z",
+   "op": "memory",
+   "key": "int-nlp",
+   "kind": "interest",
+   "title": "معالجة اللغة العربية",
+   "content": "صرت أتابع أبحاث معالجة اللغة العربية.",
+   "valid_from": "2026-05-01"
+  },
+  {
+   "at": "2026-06-05T10:00:00Z",
+   "op": "memory",
+   "key": "nlp",
+   "kind": "skill",
+   "title": "معالجة اللغة العربية (NLP)",
+   "content": "مبتدئة: أعرف الأساسيات النظرية فقط.",
+   "valid_from": "2026-06-01"
+  },
+  {
+   "at": "2026-06-05T10:01:00Z",
+   "op": "link",
+   "key": "grad-nlp",
+   "from": "grad",
+   "to": "nlp",
+   "relation": "requires_skill",
+   "reason": "البحث الدلالي يحتاج NLP.",
+   "valid_from": "2026-06-01"
+  },
+  {
+   "at": "2026-08-08T10:00:00Z",
+   "op": "change",
+   "memory": "grad",
+   "type": "update",
+   "title": "مشروع التخرج",
+   "content": "بحث دلالي في لوائح القسم بدل مساعد المحادثة، بتوجيه المشرفة.",
+   "valid_from": "2026-08-05",
+   "gold": "world_change"
+  },
+  {
+   "at": "2026-09-14T10:00:00Z",
+   "op": "change",
+   "memory": "goal-product",
+   "type": "update",
+   "title": "منتجي الخاص",
+   "content": "أجّلت إطلاق منتجي الخاص لأركز على وظيفة في شركة تقنية.",
+   "valid_from": "2026-09-10",
+   "gold": "status_change"
+  },
+  {
+   "at": "2026-10-20T10:00:00Z",
+   "op": "change",
+   "memory": "nlp",
+   "type": "update",
+   "title": "معالجة اللغة العربية (NLP)",
+   "content": "متوسطة: بنيت نموذج بحث دلالي عربي في مشروع التخرج وقيّمته على 200 سؤال.",
+   "valid_from": "2026-10-15",
+   "gold": "world_change"
+  },
+  {
+   "at": "2026-11-12T10:00:00Z",
+   "op": "change",
+   "memory": "grad",
+   "type": "update",
+   "title": "مشروع التخرج",
+   "content": "بحث دلالي في لوائح القسم، متوقف مؤقتًا حتى موعد المناقشة.",
+   "valid_from": "2026-11-10",
+   "gold": "status_change"
+  },
+  {
+   "at": "2026-11-20T10:00:00Z",
+   "op": "change",
+   "memory": "pref-remote",
+   "type": "update",
+   "title": "مكان العمل",
+   "content": "صرت أفضّل العمل الهجين: يومان في المكتب للتعلم من الفريق.",
+   "valid_from": "2026-11-15",
+   "gold": "world_change"
+  },
+  {
+   "at": "2026-12-04T10:00:00Z",
+   "op": "change",
+   "memory": "role",
+   "type": "update",
+   "title": "عملي الحالي",
+   "content": "مصممة منتجات ذكاء اصطناعي في شركة تقنية بالرياض.",
+   "valid_from": "2026-12-01",
+   "gold": "world_change",
+   "reason": "حصلت على وظيفة جديدة في شركة تقنية."
+  },
+  {
+   "at": "2026-12-05T10:00:00Z",
+   "op": "change",
+   "memory": "lesson-docs",
+   "type": "update",
+   "title": "التوثيق أولًا",
+   "content": "أكتب التوثيق قبل الكود، فهو يوفر علي إعادة العمل.",
+   "valid_from": "2026-12-01",
+   "gold": "restatement"
+  }
+ ],
+ "gold": {
+  "evolution_events": {
+   "$comment": "Events that must appear as personal evolution as known now (memory key, phase, label for 'changed', valid date). Anything not listed here (corrections, rewording, restatement) must NOT appear as evolution. Memories in the 'other' domain (e.g. the move to Riyadh) are context, not part of the story.",
+   "must": [
+    [
+     "role",
+     "began",
+     null,
+     "2024-01-15"
+    ],
+    [
+     "role",
+     "changed",
+     "world_change",
+     "2024-09-01"
+    ],
+    [
+     "role",
+     "changed",
+     "world_change",
+     "2025-06-01"
+    ],
+    [
+     "role",
+     "changed",
+     "world_change",
+     "2026-12-01"
+    ],
+    [
+     "figma",
+     "began",
+     null,
+     "2024-01-15"
+    ],
+    [
+     "figma",
+     "changed",
+     "world_change",
+     "2025-01-10"
+    ],
+    [
+     "clinic",
+     "began",
+     null,
+     "2024-03-10"
+    ],
+    [
+     "clinic",
+     "changed",
+     "status_change",
+     "2024-08-15"
+    ],
+    [
+     "goal-gov",
+     "began",
+     null,
+     "2024-02-01"
+    ],
+    [
+     "goal-gov",
+     "ended",
+     null,
+     "2024-11-15"
+    ],
+    [
+     "goal-ai",
+     "began",
+     null,
+     "2024-06-01"
+    ],
+    [
+     "estore",
+     "began",
+     null,
+     "2025-07-01"
+    ],
+    [
+     "estore",
+     "ended",
+     null,
+     "2025-12-20"
+    ],
+    [
+     "grad",
+     "began",
+     null,
+     "2025-10-01"
+    ],
+    [
+     "grad",
+     "changed",
+     "world_change",
+     "2026-08-05"
+    ],
+    [
+     "grad",
+     "changed",
+     "status_change",
+     "2026-11-10"
+    ],
+    [
+     "goal-product",
+     "began",
+     null,
+     "2025-07-15"
+    ],
+    [
+     "goal-product",
+     "changed",
+     "status_change",
+     "2026-09-10"
+    ],
+    [
+     "nlp",
+     "began",
+     null,
+     "2026-06-01"
+    ],
+    [
+     "nlp",
+     "changed",
+     "world_change",
+     "2026-10-15"
+    ],
+    [
+     "pref-remote",
+     "began",
+     null,
+     "2024-05-15"
+    ],
+    [
+     "pref-remote",
+     "changed",
+     "world_change",
+     "2026-11-15"
+    ],
+    [
+     "masters",
+     "began",
+     null,
+     "2025-09-01"
+    ],
+    [
+     "nextjs",
+     "began",
+     null,
+     "2024-10-01"
+    ],
+    [
+     "int-nlp",
+     "began",
+     null,
+     "2026-05-01"
+    ],
+    [
+     "lesson-docs",
+     "began",
+     null,
+     "2025-11-10"
+    ],
+    [
+     "int-ixd",
+     "began",
+     null,
+     "2024-01-10"
+    ]
+   ],
+   "must_not_be_evolution": [
+    [
+     "nextjs",
+     "2025-02-15",
+     "rewording"
+    ],
+    [
+     "lesson-docs",
+     "2026-12-01",
+     "restatement"
+    ],
+    [
+     "goal-ai",
+     "2025-03-01",
+     "elaboration"
+    ],
+    [
+     "estore",
+     "2025-12-20",
+     "restatement"
+    ]
+   ]
+  },
+  "domains": {
+   "role": "career",
+   "masters": "education",
+   "figma": "skills",
+   "nextjs": "skills",
+   "nlp": "skills",
+   "clinic": "projects",
+   "estore": "projects",
+   "grad": "projects",
+   "goal-gov": "goals",
+   "goal-ai": "goals",
+   "goal-product": "goals",
+   "pref-remote": "preferences",
+   "int-ixd": "interests",
+   "int-nlp": "interests",
+   "lesson-docs": "working_style",
+   "riyadh": "other"
+  },
+  "compare": {
+   "$comment": "A = 2024, B = 2026, as known now. Status per memory key (story domains only).",
+   "a": {
+    "start": "2024-01-01T00:00:00Z",
+    "end": "2025-01-01T00:00:00Z"
+   },
+   "b": {
+    "start": "2026-01-01T00:00:00Z",
+    "end": "2027-01-01T00:00:00Z"
+   },
+   "status": {
+    "role": "changed",
+    "figma": "changed",
+    "nextjs": "continued",
+    "clinic": "continued",
+    "goal-gov": "ended",
+    "goal-ai": "continued",
+    "pref-remote": "changed",
+    "int-ixd": "continued",
+    "grad": "began",
+    "goal-product": "began",
+    "masters": "began",
+    "nlp": "began",
+    "int-nlp": "began",
+    "lesson-docs": "began"
+   },
+   "unknown_in_a": [
+    "education",
+    "working_style"
+   ],
+   "unknown_in_b": [],
+   "state": {
+    "clinic": "done",
+    "grad": "paused"
+   },
+   "absent": [
+    "estore",
+    "riyadh"
+   ]
+  },
+  "insights": {
+   "persistent_goal": [
+    "goal-ai"
+   ],
+   "changed_goal": [
+    "goal-gov",
+    "goal-product"
+   ],
+   "skill_across_projects": {
+    "figma": [
+     "clinic",
+     "estore"
+    ],
+    "nextjs": [
+     "estore",
+     "grad"
+    ]
+   }
+  },
+  "as_known_then": {
+   "$comment": "Leak probe: at record time 2026-02-11 (after the Riyadh note, before its correction) the move reads March; known now it reads February.",
+   "sys": "2026-02-11T00:00:00Z",
+   "memory": "riyadh",
+   "began_then": "2026-03-01",
+   "began_now": "2026-02-01"
+  }
+ }
+}

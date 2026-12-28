@@ -1,0 +1,428 @@
+/*
+ * Onboarding (b) and the Today invitation. Tokens only (no raw colors), logical
+ * properties throughout. Editorial rhythm from one question per screen on the
+ * ink canvas, serif display prompt, brass step index "01 / 05", hairline progress, review on paper,
+ * the brain forming node by node — and the final layout at once under reduced motion.
+ */
+
+.onb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+}
+
+/* ── Progress ─────────────────────────────────────────────── */
+.onb-head {
+  display: grid;
+  gap: var(--s-4);
+}
+.onb-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.onb-progress {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+.onb-progress-step {
+  display: grid;
+  align-content: start;
+  gap: var(--s-1);
+  padding-block-start: var(--s-3);
+  border-block-start: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--text-sm);
+  transition:
+    color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+.onb-progress-step .index {
+  color: var(--text-3);
+}
+.onb-progress-step[data-status="done"] {
+  color: var(--text-2);
+}
+.onb-progress-step[data-status="done"] .index,
+.onb-progress-step[data-status="current"] .index {
+  color: var(--index);
+}
+.onb-progress-step[data-status="current"] {
+  color: var(--text);
+  border-block-start-color: var(--accent);
+}
+.onb-progress-name {
+  line-height: 1.4;
+}
+.onb-progress-status {
+  font-size: calc(10px + var(--label-boost));
+}
+/* One hairline for the whole journey, filled with brass from the inline start. */
+.onb-line {
+  position: relative;
+  block-size: 1px;
+  background: var(--line-soft);
+}
+.onb-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--underline);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+  transition: transform var(--dur-4) var(--ease-out);
+}
+[dir="rtl"] .onb-line::after {
+  transform-origin: right center;
+}
+
+/* ── One step ─────────────────────────────────────────────── */
+.onb-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  animation: rise var(--dur-4) var(--ease-out) both;
+}
+.onb-step-head {
+  display: grid;
+  gap: var(--s-3);
+  max-width: var(--reading-max);
+}
+.onb-step-head h1:focus {
+  outline: none;
+}
+.onb-step-head h1:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+}
+.onb-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+}
+.onb-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  max-width: 760px;
+}
+.onb-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+}
+.onb-form .field-error:empty,
+.onb-controls-error:empty {
+  display: none;
+}
+.onb-note {
+  max-width: var(--reading-max);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+.onb-note[data-tone="warn"] {
+  color: var(--brass-light);
+}
+.onb-skip-note {
+  max-width: var(--reading-max);
+}
+
+/* Language choice: two pills, the chosen one outlined in signal blue. */
+.onb-choice-group {
+  display: grid;
+  gap: var(--s-2);
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.onb-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.onb-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--tap);
+  padding-inline: var(--s-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+.onb-choice:has(input:checked) {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.onb-choice input {
+  accent-color: var(--signal);
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+/* ── Step controls ────────────────────────────────────────── */
+.onb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block-start: var(--s-5);
+  border-block-start: var(--hairline);
+}
+.onb-controls-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+.onb-skip-all {
+  margin-inline-start: auto;
+}
+.onb-controls-error {
+  inline-size: 100%;
+}
+
+/* ── Step 2: goals & projects ─────────────────────────────── */
+.onb-rows,
+.onb-links {
+  display: grid;
+  gap: var(--s-4);
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+.onb-row-list,
+.onb-link-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-4);
+}
+.onb-row,
+.onb-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  padding-block-start: var(--s-4);
+  border-block-start: var(--hairline);
+}
+.onb-row-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.onb-row-kind {
+  inline-size: min(14rem, 100%);
+}
+.onb-row-kind select,
+.onb-link select {
+  color-scheme: dark;
+}
+.onb-row-head .onb-remove,
+.onb-row-head .onb-saved {
+  margin-inline-start: auto;
+}
+.onb-row[data-saved] .field-control {
+  color: var(--text-2);
+  border-block-end-style: dotted;
+}
+.onb-saved {
+  color: var(--index);
+}
+.onb-link .onb-remove {
+  justify-self: start;
+}
+.onb-link-ends {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--s-4);
+}
+.onb-link-rel {
+  padding-block-end: var(--s-3);
+  color: var(--index);
+}
+.onb-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+/* ── Step 3: the Inbox intake, on one column ──────────────── */
+.onb-import {
+  max-width: 760px;
+}
+
+/* ── Step 4: one review on paper ──────────────────────────── */
+.onb-review-group {
+  display: grid;
+  gap: var(--s-3);
+  padding-block-start: var(--s-4);
+  border-block-start: var(--hairline);
+}
+.onb-review-from {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-lg);
+  line-height: var(--lh-display);
+}
+.onb-review-from .label {
+  margin-inline-end: var(--s-2);
+}
+.onb-leftover {
+  max-width: var(--reading-max);
+}
+
+/* ── Step 5: the brain forming ────────────────────────────── */
+.onb-brain {
+  /* One beat per revealed item; long lists are compressed so the whole reveal stays under ~14 s. */
+  --onb-beat: min(700ms, calc(14s / var(--steps, 1)));
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+@media (min-width: 1101px) {
+  .onb-brain {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: var(--s-6);
+  }
+}
+.onb-brain .brain-node[data-reveal] {
+  animation: fade-in var(--dur-4) var(--ease-out) both;
+  animation-delay: calc(var(--reveal, 0) * var(--onb-beat));
+}
+.onb-brain .brain-edge-group[data-reveal] {
+  animation: fade-in var(--dur-4) var(--ease-out) both;
+  animation-delay: calc(var(--reveal, 0) * var(--onb-beat) + var(--dur-2));
+}
+/* Glow only on the newest node. */
+.onb-brain .brain-node[data-newest="1"] .brain-dot {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--signal-strong) 70%, transparent));
+}
+.brain-edge-reason {
+  font-family: var(--font-body);
+  font-size: calc(12px + var(--label-boost));
+  fill: var(--text-3);
+}
+.onb-story {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+}
+.onb-story-sub {
+  margin-block-start: var(--s-4);
+}
+.onb-story-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.onb-story-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  padding-block: var(--s-2);
+  border-block-end: 1px solid var(--line-soft);
+}
+.onb-story-title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.onb-story-link {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-2);
+  border-block-end: 1px solid var(--line-soft);
+}
+.onb-story-ends .label {
+  margin-inline: var(--s-1);
+  color: var(--index);
+}
+.onb-story-reason {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.onb-story-item[data-reveal],
+.onb-story-link[data-reveal] {
+  animation: rise var(--dur-3) var(--ease-out) both;
+  animation-delay: calc(var(--reveal, 0) * var(--onb-beat));
+}
+.onb-replay {
+  justify-self: start;
+}
+
+/* ── Finished ─────────────────────────────────────────────── */
+.onb-finished {
+  max-width: var(--reading-max);
+}
+.onb-finished-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.onb-restart .field-error:empty {
+  display: none;
+}
+
+/* ── Today: the first-run invitation ──────────────────────── */
+.onb-banner {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  max-width: 880px;
+  margin-block-end: var(--s-8);
+  padding-block: var(--s-5);
+  border-block: var(--hairline);
+}
+.onb-banner-text {
+  max-width: var(--reading-max);
+  color: var(--text-2);
+}
+
+@media (max-width: 860px) {
+  .onb-progress {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .onb-progress-step {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--s-3);
+    padding-block: var(--s-2);
+  }
+  .onb-link-ends {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2);
+  }
+  .onb-link-rel {
+    padding-block-end: 0;
+  }
+  .onb-skip-all {
+    margin-inline-start: 0;
+  }
+}
+
+/* Reduced motion: no staged reveal, no step transition — the final layout at once. */
+@media (prefers-reduced-motion: reduce) {
+  .onb-step,
+  .onb-brain .brain-node[data-reveal],
+  .onb-brain .brain-edge-group[data-reveal],
+  .onb-story-item[data-reveal],
+  .onb-story-link[data-reveal] {
+    animation: none;
+  }
+  .onb-replay {
+    display: none;
+  }
+  .onb-line::after {
+    transition: none;
+  }
+}

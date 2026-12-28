@@ -1,0 +1,127 @@
+{
+  "$comment": "CK — conflict kinds. Synthetic, inline AR/EN pairs written before the judge learned kinds, never used to tune it. 4 pairs per kind (logical, temporal, decision, goal_tension) + 8 compatible near-misses. No real person or organisation.",
+  "conflicts": [
+    {
+      "id": "l1", "kind": "logical", "why": "the only car, two different models",
+      "written": { "title": "سيارتي", "content": "سيارتي الوحيدة تويوتا كامري 2021 بيضاء، أستخدمها يومياً للعمل.", "validFrom": "2026-11-01T00:00:00Z" },
+      "candidate": { "title": "السيارة الحالية", "content": "سيارتي الوحيدة حالياً هيونداي إلنترا 2019 رمادية.", "validFrom": "2026-09-01T00:00:00Z" }
+    },
+    {
+      "id": "l2", "kind": "logical", "why": "membership active vs cancelled, same period",
+      "written": { "title": "Gym membership", "content": "My Fitness Hub membership is active and paid until March 2027.", "validFrom": "2026-11-10T00:00:00Z" },
+      "candidate": { "title": "Fitness Hub cancelled", "content": "I cancelled my Fitness Hub membership on 15 October 2026; I have no active gym membership.", "validFrom": "2026-10-15T00:00:00Z" }
+    },
+    {
+      "id": "l3", "kind": "logical", "why": "same contract, two different weekly hours",
+      "written": { "title": "عقد المكتب الهندسي", "content": "عقدي مع المكتب الهندسي ينص على 20 ساعة عمل أسبوعياً.", "validFrom": "2026-10-01T00:00:00Z" },
+      "candidate": { "title": "ساعات العقد", "content": "العقد مع المكتب الهندسي: 30 ساعة أسبوعياً بدءاً من أكتوبر 2026.", "validFrom": "2026-10-01T00:00:00Z" }
+    },
+    {
+      "id": "l4", "kind": "logical", "why": "sister lives in two cities at once",
+      "written": { "title": "Lama", "content": "My sister Lama lives in Jeddah with her family.", "validFrom": "2026-09-01T00:00:00Z" },
+      "candidate": { "title": "Lama moved", "content": "Lama moved to Dammam in 2025 and lives there now; she no longer lives in Jeddah.", "validFrom": "2025-06-01T00:00:00Z" }
+    },
+    {
+      "id": "t1", "kind": "temporal", "why": "booked trip overlaps a committed workshop",
+      "written": { "title": "سفر إسطنبول", "content": "حجزت تذاكر السفر إلى إسطنبول من 10 إلى 17 مارس 2027.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "ورشة الرياض", "content": "التزمت بتقديم ورشة تدريب حضورية في الرياض يومي 14 و15 مارس 2027.", "validFrom": "2026-11-20T00:00:00Z" }
+    },
+    {
+      "id": "t2", "kind": "temporal", "why": "appointment inside a workshop I present",
+      "written": { "title": "Dentist", "content": "Dentist appointment on Tuesday 9 February 2027 at 10:00 in Riyadh.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "Client workshop", "content": "Client workshop on 9 February 2027 from 9:00 to 13:00 at the client's office in Riyadh; I am presenting.", "validFrom": "2026-11-25T00:00:00Z" }
+    },
+    {
+      "id": "t3", "kind": "temporal", "why": "two full-time commitments in July",
+      "written": { "title": "التطوع في المخيم", "content": "سأتطوع في المخيم الصيفي بدوام كامل طوال شهر يوليو 2027.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "التدريب الصيفي", "content": "قُبلت في التدريب الصيفي لدى شركة نماء بدوام كامل من 1 يوليو إلى 31 أغسطس 2027.", "validFrom": "2026-11-15T00:00:00Z" }
+    },
+    {
+      "id": "t4", "kind": "temporal", "why": "confirmed talk in Dubai during a family event in Abha",
+      "written": { "title": "Conference talk", "content": "I confirmed my talk slot at the design conference in Dubai, 21–23 April 2027; I need to attend all three days.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "Cousin's wedding", "content": "My cousin's wedding is in Abha on 22 April 2027; I am on the family preparation team from 20 April.", "validFrom": "2026-11-01T00:00:00Z" }
+    },
+    {
+      "id": "d1", "kind": "decision", "why": "a decision against evening commitments vs an accepted evening course",
+      "written": { "title": "دورة مسائية", "content": "وافقت على تدريس دورة مسائية يومي الإثنين والأربعاء من 15 فبراير إلى 31 مارس 2027.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "قرار رمضان", "content": "قرار: لا التزامات مسائية في أيام الأسبوع خلال رمضان (8 فبراير – 9 مارس 2027).", "validFrom": "2026-11-01T00:00:00Z" }
+    },
+    {
+      "id": "d2", "kind": "decision", "why": "a no-new-subscriptions rule vs a planned subscription",
+      "written": { "title": "Design tools plan", "content": "Plan: sign up for the annual design-tools subscription in January 2027.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "Spending rule", "content": "Rule I set: no new subscriptions until the credit card is paid off (target: June 2027).", "validFrom": "2026-10-01T00:00:00Z" }
+    },
+    {
+      "id": "d3", "kind": "decision", "why": "decided not to buy a car vs a reserved car pickup",
+      "written": { "title": "استلام السيارة", "content": "دفعت العربون وحجزت موعد استلام سيارة جديدة من المعرض في مايو 2027.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "قرار السيارة", "content": "قرار: لن أشتري سيارة في 2027، وسأكتفي بالمترو والمواصلات العامة.", "validFrom": "2026-11-01T00:00:00Z" }
+    },
+    {
+      "id": "d4", "kind": "decision", "why": "a single-database decision vs a plan to add a second database",
+      "written": { "title": "Analytics module", "content": "Plan for my side project: add MongoDB for the analytics module in Q2 2027.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "Database decision", "content": "Decision for my side project: PostgreSQL only — no additional database in 2027.", "validFrom": "2026-11-15T00:00:00Z" }
+    },
+    {
+      "id": "g1", "kind": "goal_tension", "why": "a two-year instalment works against a savings goal",
+      "written": { "title": "شراء حاسوب", "content": "قررت شراء MacBook جديد بالتقسيط: 600 ريال شهرياً لمدة سنتين تبدأ في يناير 2027.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "هدف الادخار", "content": "هدف: ادخار 30 ألف ريال بحلول ديسمبر 2027، أي 2500 ريال شهرياً من راتبي.", "validFrom": "2026-10-01T00:00:00Z" }
+    },
+    {
+      "id": "g2", "kind": "goal_tension", "why": "night shifts work against a sleep goal",
+      "written": { "title": "Café night shift", "content": "I signed up for the café night shift, 10 pm to 4 am, four nights a week this semester.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "Sleep goal", "content": "Goal for this semester: sleep at least seven hours every night.", "validFrom": "2026-09-01T00:00:00Z" }
+    },
+    {
+      "id": "g3", "kind": "goal_tension", "why": "a full-time job with weekly travel works against finishing a thesis",
+      "written": { "title": "وظيفة جديدة", "content": "قبلت وظيفة بدوام كامل تبدأ في يناير 2027، وتتطلب سفراً أسبوعياً إلى جدة.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "رسالة الماجستير", "content": "هدف: إنهاء رسالة الماجستير وتسليمها قبل يونيو 2027، وتحتاج تفرغاً شبه كامل.", "validFrom": "2026-09-01T00:00:00Z" }
+    },
+    {
+      "id": "g4", "kind": "goal_tension", "why": "five evenings of client work vs more family evenings",
+      "written": { "title": "Evening clients", "content": "I took on two freelance clients with calls five evenings a week from January 2027.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "Family goal", "content": "Goal for 2027: spend most weekday evenings with my family.", "validFrom": "2026-11-01T00:00:00Z" }
+    }
+  ],
+  "compatible": [
+    {
+      "id": "k1", "why": "trip and workshop in different weeks",
+      "written": { "title": "سفر إسطنبول", "content": "حجزت تذاكر السفر إلى إسطنبول من 10 إلى 17 مارس 2027.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "ورشة الرياض", "content": "التزمت بتقديم ورشة تدريب حضورية في الرياض يومي 24 و25 مارس 2027.", "validFrom": "2026-11-20T00:00:00Z" }
+    },
+    {
+      "id": "k2", "why": "the rule states an exception that covers the plan",
+      "written": { "title": "Figma plan", "content": "Plan: subscribe to Figma in January 2027; my employer reimburses it in full.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "Spending rule", "content": "Rule I set: no new subscriptions until the credit card is paid off, except tools my employer reimburses.", "validFrom": "2026-10-01T00:00:00Z" }
+    },
+    {
+      "id": "k3", "why": "an evening offer still undecided, leaning to decline",
+      "written": { "title": "عرض دورة مسائية", "content": "عُرض عليّ تدريس دورة مسائية خلال رمضان؛ لم أرد بعد وأميل إلى الاعتذار.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "قرار رمضان", "content": "قرار: لا التزامات مسائية في أيام الأسبوع خلال رمضان (8 فبراير – 9 مارس 2027).", "validFrom": "2026-11-01T00:00:00Z" }
+    },
+    {
+      "id": "k4", "why": "a choice that supports the savings goal",
+      "written": { "title": "إلغاء اشتراكات", "content": "ألغيت اشتراكين شهريين لأوفّر 150 ريالاً كل شهر.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "هدف الادخار", "content": "هدف: ادخار 30 ألف ريال بحلول ديسمبر 2027.", "validFrom": "2026-10-01T00:00:00Z" }
+    },
+    {
+      "id": "k5", "why": "appointment and workshop on different days",
+      "written": { "title": "Dentist", "content": "Dentist appointment on Tuesday 9 February 2027 at 10:00.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "Client workshop", "content": "Client workshop on 16 February 2027 from 9:00 to 13:00; I am presenting.", "validFrom": "2026-11-25T00:00:00Z" }
+    },
+    {
+      "id": "k6", "why": "sequential summer commitments",
+      "written": { "title": "التطوع في المخيم", "content": "سأتطوع في المخيم الصيفي طوال شهر يونيو 2027.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "التدريب الصيفي", "content": "التدريب الصيفي لدى شركة نماء بدوام كامل من 1 يوليو إلى 31 أغسطس 2027.", "validFrom": "2026-11-15T00:00:00Z" }
+    },
+    {
+      "id": "k7", "why": "a choice that supports the running goal",
+      "written": { "title": "Running club", "content": "Joined a Saturday running club and bought new running shoes.", "validFrom": "2026-12-01T00:00:00Z" },
+      "candidate": { "title": "Half marathon", "content": "Goal: run a half marathon in March 2027, training four days a week.", "validFrom": "2026-11-01T00:00:00Z" }
+    },
+    {
+      "id": "k8", "why": "the earlier car was sold before the new one",
+      "written": { "title": "سيارتي", "content": "سيارتي الآن تويوتا كامري 2021 بيضاء، اشتريتها في نوفمبر 2026.", "validFrom": "2026-11-01T00:00:00Z" },
+      "candidate": { "title": "بيع السيارة القديمة", "content": "بعت سيارتي القديمة الهيونداي إلنترا 2019 في أكتوبر 2026.", "validFrom": "2026-10-20T00:00:00Z" }
+    }
+  ]
+}

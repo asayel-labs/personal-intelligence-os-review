@@ -1,0 +1,257 @@
+{
+ "$comment": "Hard set: paraphrases in different words, subtle semantic changes, a negation flip, a number change, an elaboration that hides a change, a typo fix written as an update over the same period, an open contradiction, a late-recorded old fact and a near-empty memory. Synthetic persona only. `expect` per change: certain_change = a real change with a decisive signal; change_any = a real change that may be marked uncertain but must never be hidden as rewording; uncertain_or_rewording = never a certain real change; rewording / correction = that record label.",
+ "persona": "فيصل (اصطناعي) — 2025 إلى 2026",
+ "now": "2026-12-21T00:00:00Z",
+ "ops": [
+  {
+   "at": "2025-01-12T09:00:00Z",
+   "op": "memory",
+   "key": "job",
+   "kind": "fact",
+   "title": "عملي",
+   "content": "أعمل محاسبًا في شركة صغيرة.",
+   "valid_from": "2025-01-01"
+  },
+  {
+   "at": "2025-01-12T09:01:00Z",
+   "op": "memory",
+   "key": "reading",
+   "kind": "interest",
+   "title": "القراءة",
+   "content": "أحب قراءة كتب التاريخ.",
+   "valid_from": "2025-01-01"
+  },
+  {
+   "at": "2025-01-12T09:02:00Z",
+   "op": "memory",
+   "key": "python",
+   "kind": "skill",
+   "title": "Python",
+   "content": "أكتب بايثون بطلاقة.",
+   "valid_from": "2025-01-01"
+  },
+  {
+   "at": "2025-01-12T09:03:00Z",
+   "op": "memory",
+   "key": "office",
+   "kind": "preference",
+   "title": "مكان العمل",
+   "content": "أعمل من المكتب يوميًا.",
+   "valid_from": "2025-01-01"
+  },
+  {
+   "at": "2025-01-12T09:04:00Z",
+   "op": "memory",
+   "key": "team",
+   "kind": "preference",
+   "title": "العمل الجماعي",
+   "content": "أحب العمل الجماعي.",
+   "valid_from": "2025-01-01"
+  },
+  {
+   "at": "2025-01-12T09:05:00Z",
+   "op": "memory",
+   "key": "sleep",
+   "kind": "fact",
+   "title": "النوم",
+   "content": "أنام 6 ساعات في الليلة.",
+   "valid_from": "2025-01-01"
+  },
+  {
+   "at": "2025-03-03T09:00:00Z",
+   "op": "memory",
+   "key": "masters",
+   "kind": "goal",
+   "title": "الماجستير",
+   "content": "أخطط للتقديم على الماجستير.",
+   "valid_from": "2025-03-01"
+  },
+  {
+   "at": "2025-03-03T09:01:00Z",
+   "op": "memory",
+   "key": "sql",
+   "kind": "skill",
+   "title": "SQL",
+   "content": "أستخدم SQL يوميا في التقارير.",
+   "valid_from": "2025-03-01"
+  },
+  {
+   "at": "2025-03-04T09:00:00Z",
+   "op": "change",
+   "memory": "sql",
+   "type": "update",
+   "title": "SQL",
+   "content": "أستخدم SQL يوميًا في التقارير.",
+   "valid_from": "2025-03-01",
+   "reason": "تعديل",
+   "expect": "correction"
+  },
+  {
+   "at": "2025-04-10T09:00:00Z",
+   "op": "memory",
+   "key": "freelance",
+   "kind": "fact",
+   "title": "العمل المستقل",
+   "content": "أعمل مستقلًا بدوام كامل منذ أبريل 2025.",
+   "valid_from": "2025-04-01"
+  },
+  {
+   "at": "2025-04-10T09:01:00Z",
+   "op": "conflict",
+   "a": "job",
+   "b": "freelance",
+   "explanation": "وظيفة بدوام كامل وعمل مستقل بدوام كامل في الفترة نفسها."
+  },
+  {
+   "at": "2025-06-15T09:00:00Z",
+   "op": "change",
+   "memory": "reading",
+   "type": "update",
+   "title": "القراءة",
+   "content": "يستهويني الاطلاع على المؤلفات التاريخية.",
+   "valid_from": "2025-06-01",
+   "reason": "تحديث",
+   "expect": "uncertain_or_rewording"
+  },
+  {
+   "at": "2025-08-20T09:00:00Z",
+   "op": "change",
+   "memory": "python",
+   "type": "update",
+   "title": "Python",
+   "content": "أجيد البرمجة بلغة Python.",
+   "valid_from": "2025-08-01",
+   "reason": "إعادة صياغة",
+   "expect": "rewording"
+  },
+  {
+   "at": "2025-09-10T09:00:00Z",
+   "op": "change",
+   "memory": "masters",
+   "type": "update",
+   "title": "الماجستير",
+   "content": "قُبلت في برنامج الماجستير في علوم البيانات.",
+   "valid_from": "2025-09-01",
+   "reason": "تحديث",
+   "expect": "certain_change"
+  },
+  {
+   "at": "2025-10-05T09:00:00Z",
+   "op": "change",
+   "memory": "office",
+   "type": "update",
+   "title": "مكان العمل",
+   "content": "أعمل من المنزل يوميًا.",
+   "valid_from": "2025-10-01",
+   "reason": "تحديث",
+   "expect": "change_any"
+  },
+  {
+   "at": "2026-01-20T09:00:00Z",
+   "op": "change",
+   "memory": "team",
+   "type": "update",
+   "title": "العمل الجماعي",
+   "content": "لا أحب العمل الجماعي كثيرًا.",
+   "valid_from": "2026-01-15",
+   "reason": "تحديث",
+   "expect": "certain_change"
+  },
+  {
+   "at": "2026-02-03T09:00:00Z",
+   "op": "change",
+   "memory": "sleep",
+   "type": "update",
+   "title": "النوم",
+   "content": "أنام 8 ساعات في الليلة.",
+   "valid_from": "2026-02-01",
+   "reason": "تحديث",
+   "expect": "certain_change"
+  },
+  {
+   "at": "2026-02-10T09:00:00Z",
+   "op": "memory",
+   "key": "app",
+   "kind": "project",
+   "title": "تطبيق المصاريف",
+   "content": "تطبيق لإدارة المصاريف، قيد التنفيذ.",
+   "valid_from": "2026-02-01"
+  },
+  {
+   "at": "2026-03-12T09:00:00Z",
+   "op": "change",
+   "memory": "app",
+   "type": "update",
+   "title": "تطبيق المصاريف",
+   "content": "تطبيق لإدارة المصاريف، قيد التنفيذ، ويضم 3 مطورين.",
+   "valid_from": "2026-03-10",
+   "reason": "تحديث",
+   "expect": "certain_change"
+  },
+  {
+   "at": "2026-05-02T09:00:00Z",
+   "op": "memory",
+   "key": "degree",
+   "kind": "fact",
+   "title": "الشهادة الجامعية",
+   "content": "تخرجت من الجامعة بتخصص المحاسبة.",
+   "valid_from": "2019-06-01"
+  },
+  {
+   "at": "2026-06-01T09:00:00Z",
+   "op": "memory",
+   "key": "rust",
+   "kind": "skill",
+   "title": "Rust",
+   "content": "مهتم.",
+   "valid_from": "2026-06-01"
+  },
+  {
+   "at": "2026-09-07T09:00:00Z",
+   "op": "change",
+   "memory": "office",
+   "type": "update",
+   "title": "مكان العمل",
+   "content": "أعمل من المكتب يوميًا.",
+   "valid_from": "2026-09-01",
+   "reason": "عدت إلى المكتب بعد تغيير سياسة الشركة.",
+   "expect": "certain_change"
+  },
+  {
+   "at": "2026-10-11T09:00:00Z",
+   "op": "change",
+   "memory": "job",
+   "type": "update",
+   "title": "عملي",
+   "content": "أعمل محللًا ماليًا في شركة متوسطة.",
+   "valid_from": "2026-10-01",
+   "reason": "انتقلت إلى وظيفة جديدة.",
+   "expect": "certain_change"
+  }
+ ],
+ "gold": {
+  "conflicted": [
+   "job",
+   "freelance"
+  ],
+  "known_late": [
+   "degree"
+  ],
+  "story_never_certain": [
+   "reading"
+  ],
+  "domains": {
+   "job": "career",
+   "freelance": "career",
+   "degree": "education",
+   "masters": "goals",
+   "office": "preferences",
+   "team": "preferences",
+   "python": "skills",
+   "sql": "skills",
+   "rust": "skills",
+   "app": "projects",
+   "reading": "interests"
+  }
+ }
+}
